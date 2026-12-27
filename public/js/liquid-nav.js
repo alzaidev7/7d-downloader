@@ -46,10 +46,8 @@
     fab.className = "nbl-dock-fab";
     fab.title = "Kembali ke atas";
     fab.setAttribute("aria-label", "Kembali ke atas");
-    fab.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>`;
-    fab.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
+    fab.innerHTML = `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>`;
+    fab.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
     wrap.appendChild(fab);
 
     const syncFab = () => fab.classList.toggle("is-visible", window.scrollY > 100);
@@ -73,16 +71,33 @@
     lens.setAttribute("aria-hidden", "true");
     nav.prepend(lens);
 
+    let lastX = null;
+    let fluidTimer = null;
+
     function moveLens(targetBtn, instant = false) {
       if (!targetBtn) return;
       const x = targetBtn.offsetLeft;
       const w = targetBtn.offsetWidth;
-      lens.style.transition = instant ? "none" : "";
-      lens.style.width = `${w}px`;
-      lens.style.transform = `translateX(${x}px)`;
-      if (instant) {
+
+      if (instant || lastX === null) {
+        lens.style.transition = "none";
+        lens.style.width = `${w}px`;
+        lens.style.transform = `translate3d(${x}px, 0, 0) scale(1, 1)`;
         requestAnimationFrame(() => { lens.style.transition = ""; });
+      } else {
+        const dist = Math.abs(x - lastX);
+        const sx = Math.min(1.22, 1 + dist / 460);
+        const sy = Math.min(1.16, 1 + dist / 680);
+        lens.classList.add("is-fluid");
+        lens.style.width = `${w}px`;
+        lens.style.transform = `translate3d(${x}px, 0, 0) scale(${sx}, ${sy})`;
+        clearTimeout(fluidTimer);
+        fluidTimer = setTimeout(() => {
+          lens.style.transform = `translate3d(${x}px, 0, 0) scale(1, 1)`;
+          lens.classList.remove("is-fluid");
+        }, 210);
       }
+      lastX = x;
     }
 
     const getActive = () => tabs.find((b) => b.classList.contains("active")) || tabs[0];
@@ -100,6 +115,37 @@
           }
         });
       });
+    });
+
+    // Touch / drag scrubbing ala Liquid Glass video referensi
+    let dragging = false;
+    nav.addEventListener("pointerdown", () => {
+      dragging = true;
+      lens.classList.add("is-fluid");
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const rect = nav.getBoundingClientRect();
+      const relX = e.clientX - rect.left;
+      if (relX < 0 || relX > rect.width) return;
+      const hovered = tabs.find((b) => relX >= b.offsetLeft && relX <= b.offsetLeft + b.offsetWidth);
+      if (hovered) {
+        lens.style.width = `${hovered.offsetWidth}px`;
+        lens.style.transform = `translate3d(${hovered.offsetLeft}px, 0, 0) scale(1.1, 1.14)`;
+      }
+    });
+    window.addEventListener("pointerup", (e) => {
+      if (!dragging) return;
+      dragging = false;
+      lens.classList.remove("is-fluid");
+      const rect = nav.getBoundingClientRect();
+      const relX = e.clientX - rect.left;
+      const released = tabs.find((b) => relX >= b.offsetLeft && relX <= b.offsetLeft + b.offsetWidth);
+      if (released && !released.classList.contains("active")) {
+        released.click();
+      } else {
+        moveLens(getActive(), false);
+      }
     });
   }
 
