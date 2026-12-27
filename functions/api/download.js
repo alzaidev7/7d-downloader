@@ -175,9 +175,8 @@ async function fetchInstagramEmbedCarousel(shortcode) {
 
 async function fetchInstagramViaInstaFix(shortcode, kind) {
   const hosts = [
-    "https://www.ddinstagram.com",
-    "https://www.kkinstagram.com",
     "https://www.eeinstagram.com",
+    "https://www.kkinstagram.com",
   ];
 
   for (const base of hosts) {
