@@ -1,0 +1,398 @@
+/* ==========================================================================
+   7Downloader — Neumorphism + Brutalism + Liquid Glass (Zero-Break Layer)
+   Tidak mengubah ID/logic modul JS existing.
+   ========================================================================== */
+
+:root {
+  --nbl-bg: #0c0e11;
+  --nbl-surface: rgba(20, 23, 28, 0.72);
+  --nbl-surface-solid: #15181e;
+  --nbl-text: #f3f5f7;
+  --nbl-muted: #98a2b3;
+  --nbl-border: rgba(255, 255, 255, 0.16);
+  --nbl-border-brutal: #2c333f;
+  --nbl-accent: #10d88b;
+  --nbl-accent-dark: #07a86b;
+  --nbl-accent-ink: #041b11;
+  --nbl-neo-hi: rgba(255, 255, 255, 0.055);
+  --nbl-neo-lo: rgba(0, 0, 0, 0.62);
+  --nbl-brutal-shadow: #050608;
+  --nbl-glass-bg: rgba(18, 22, 28, 0.62);
+  --nbl-glass-lens: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04));
+  --nbl-glass-rim: rgba(255, 255, 255, 0.28);
+}
+
+[data-theme="light"] {
+  --nbl-bg: #e7ebf0;
+  --nbl-surface: rgba(242, 245, 249, 0.78);
+  --nbl-surface-solid: #edf1f6;
+  --nbl-text: #0b0f14;
+  --nbl-muted: #4b5563;
+  --nbl-border: rgba(11, 15, 20, 0.16);
+  --nbl-border-brutal: #111827;
+  --nbl-accent: #0fd184;
+  --nbl-accent-dark: #0aa86a;
+  --nbl-accent-ink: #041b11;
+  --nbl-neo-hi: rgba(255, 255, 255, 0.92);
+  --nbl-neo-lo: rgba(140, 154, 174, 0.42);
+  --nbl-brutal-shadow: #111827;
+  --nbl-glass-bg: rgba(245, 248, 252, 0.68);
+  --nbl-glass-lens: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.32));
+  --nbl-glass-rim: rgba(255, 255, 255, 0.9);
+}
+
+/* --- Ambient Liquid Background --- */
+body {
+  background: var(--nbl-bg) !important;
+  color: var(--nbl-text) !important;
+  padding-bottom: 108px !important;
+  position: relative;
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(85px);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.36;
+  animation: nblFloatBlob 14s ease-in-out infinite alternate;
+}
+
+body::before {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  left: -90px;
+  background: radial-gradient(circle, var(--nbl-accent), transparent 70%);
+}
+
+body::after {
+  width: 300px;
+  height: 300px;
+  right: -80px;
+  bottom: 40px;
+  background: radial-gradient(circle, #38bdf8, transparent 70%);
+  animation-delay: -6s;
+}
+
+[data-theme="light"] body::before,
+[data-theme="light"] body::after {
+  opacity: 0.28;
+}
+
+@keyframes nblFloatBlob {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(28px, 34px, 0) scale(1.12); }
+}
+
+/* --- Topbar: Glass + Brutalist Bottom Line --- */
+.topbar {
+  background: var(--nbl-glass-bg) !important;
+  backdrop-filter: blur(20px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+  border-bottom: 2px solid var(--nbl-border-brutal) !important;
+  box-shadow: 0 8px 24px -12px var(--nbl-neo-lo) !important;
+}
+
+.brand {
+  letter-spacing: -0.02em;
+  font-weight: 800 !important;
+}
+
+.brand-logo {
+  border: 2px solid var(--nbl-border-brutal);
+  box-shadow: 2px 2px 0 var(--nbl-accent);
+}
+
+.btn-icon,
+.btn-ghost-sm {
+  background: var(--nbl-surface-solid) !important;
+  color: var(--nbl-text) !important;
+  border: 2px solid var(--nbl-border-brutal) !important;
+  border-radius: 14px !important;
+  box-shadow:
+    -3px -3px 8px var(--nbl-neo-hi),
+    4px 4px 10px var(--nbl-neo-lo),
+    2px 2px 0 var(--nbl-brutal-shadow) !important;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease !important;
+}
+
+.btn-icon:active,
+.btn-ghost-sm:active {
+  transform: translate(2px, 2px) scale(0.95) !important;
+  box-shadow:
+    inset 2px 2px 6px var(--nbl-neo-lo),
+    inset -2px -2px 6px var(--nbl-neo-hi) !important;
+}
+
+/* --- Workspace Cards: Neumorphism + Brutalism + Glass --- */
+.workspace-card {
+  background: var(--nbl-surface) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  border: 2px solid var(--nbl-border-brutal) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    inset 0 1px 0 var(--nbl-glass-rim),
+    -6px -6px 18px var(--nbl-neo-hi),
+    10px 12px 28px var(--nbl-neo-lo),
+    5px 5px 0 var(--nbl-brutal-shadow) !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.workspace-card h1,
+.workspace-card h2 {
+  letter-spacing: -0.025em;
+  font-weight: 800 !important;
+}
+
+/* --- Inputs: Inset Neumorphism + Brutal Outline --- */
+input[type="text"],
+input[type="url"],
+textarea,
+select,
+.input-with-paste {
+  background: var(--nbl-surface-solid) !important;
+  color: var(--nbl-text) !important;
+  border: 2px solid var(--nbl-border-brutal) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 4px 4px 10px var(--nbl-neo-lo),
+    inset -3px -3px 8px var(--nbl-neo-hi) !important;
+}
+
+.input-with-paste input {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* --- Primary Buttons: Tactile Brutal-Neo Emerald --- */
+.btn-emerald,
+.btn-emerald-sm,
+.dl-btn-row.mp4 {
+  background: linear-gradient(145deg, #24eba0, var(--nbl-accent) 55%, var(--nbl-accent-dark)) !important;
+  color: var(--nbl-accent-ink) !important;
+  font-weight: 800 !important;
+  border: 2px solid var(--nbl-border-brutal) !important;
+  border-radius: 16px !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
+    0 6px 18px rgba(16, 216, 139, 0.28),
+    4px 4px 0 var(--nbl-brutal-shadow) !important;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease !important;
+}
+
+.btn-emerald:active,
+.btn-emerald-sm:active,
+.dl-btn-row.mp4:active {
+  transform: translate(3px, 3px) scale(0.98) !important;
+  box-shadow: 1px 1px 0 var(--nbl-brutal-shadow) !important;
+}
+
+.dl-btn-row.mp3 {
+  border: 2px solid var(--nbl-border-brutal) !important;
+  border-radius: 16px !important;
+  box-shadow: 3px 3px 0 var(--nbl-brutal-shadow) !important;
+}
+
+/* --- Accordion / FAQ / Footer --- */
+details {
+  background: var(--nbl-surface) !important;
+  border: 2px solid var(--nbl-border-brutal) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    -3px -3px 10px var(--nbl-neo-hi),
+    5px 5px 14px var(--nbl-neo-lo),
+    3px 3px 0 var(--nbl-brutal-shadow) !important;
+}
+
+.site-footer {
+  width: 100%;
+  background: var(--nbl-surface) !important;
+  backdrop-filter: blur(14px);
+  border-top: 2px solid var(--nbl-border-brutal) !important;
+  margin-top: 40px !important;
+  padding: 28px 16px 36px !important;
+}
+
+/* ==========================================================================
+   FLOATING LIQUID GLASS DOCK MENU (Referensi Video UM VIP Liquid Glass)
+   ========================================================================== */
+.nbl-dock-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(94vw, 520px);
+  justify-content: center;
+  pointer-events: none;
+}
+
+.tabs-nav,
+.nbl-dock-pill {
+  pointer-events: auto;
+  position: relative;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px !important;
+  flex: 1 1 auto;
+  padding: 6px !important;
+  margin: 0 !important;
+  border-radius: 999px !important;
+  background: var(--nbl-glass-bg) !important;
+  backdrop-filter: blur(24px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  border: 1.5px solid var(--nbl-glass-rim) !important;
+  box-shadow:
+    inset 0 1px 1px var(--nbl-glass-rim),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.25),
+    0 14px 36px rgba(0, 0, 0, 0.45),
+    0 0 0 2px var(--nbl-border-brutal) !important;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Sliding Elastic Liquid Lens Indicator */
+.nbl-liquid-lens {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: 80px;
+  border-radius: 999px;
+  z-index: 0;
+  background: var(--nbl-glass-lens);
+  border: 1.5px solid rgba(16, 216, 139, 0.45);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.5),
+    inset 0 -2px 6px rgba(16, 216, 139, 0.2),
+    0 6px 18px rgba(16, 216, 139, 0.22);
+  transition:
+    transform 0.48s cubic-bezier(0.34, 1.48, 0.48, 1),
+    width 0.42s cubic-bezier(0.34, 1.48, 0.48, 1),
+    border-radius 0.3s ease;
+  pointer-events: none;
+  will-change: transform, width;
+}
+
+.nbl-liquid-lens.is-moving {
+  transform-origin: center;
+  filter: brightness(1.12);
+}
+
+/* Specular shimmer inside lens */
+.nbl-liquid-lens::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 14%;
+  right: 14%;
+  height: 36%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
+  opacity: 0.7;
+}
+
+/* Tab Pills inside Liquid Dock */
+.tabs-nav .tab-pill,
+.nbl-dock-pill .tab-pill {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 0;
+  display: inline-flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--nbl-muted) !important;
+  font-size: 0.7rem !important;
+  font-weight: 700 !important;
+  white-space: nowrap;
+  transition: color 0.24s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.tabs-nav .tab-pill .nbl-tab-ico,
+.nbl-dock-pill .tab-pill .nbl-tab-ico {
+  width: 19px;
+  height: 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tabs-nav .tab-pill.active,
+.nbl-dock-pill .tab-pill.active {
+  color: var(--nbl-accent) !important;
+}
+
+.tabs-nav .tab-pill.active .nbl-tab-ico,
+.nbl-dock-pill .tab-pill.active .nbl-tab-ico {
+  transform: translateY(-1px) scale(1.14);
+  filter: drop-shadow(0 0 8px rgba(16, 216, 139, 0.55));
+}
+
+.tabs-nav .tab-pill:active {
+  transform: scale(0.92) !important;
+}
+
+/* Circular Emerald Action Button (seperti tombol < / + di video referensi) */
+.nbl-dock-fab {
+  pointer-events: auto;
+  flex: 0 0 54px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #27f0a4, var(--nbl-accent) 55%, var(--nbl-accent-dark));
+  color: var(--nbl-accent-ink);
+  border: 2px solid var(--nbl-border-brutal);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    0 10px 24px rgba(16, 216, 139, 0.38),
+    3px 3px 0 var(--nbl-brutal-shadow);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.nbl-dock-fab:hover {
+  transform: scale(1.06);
+}
+
+.nbl-dock-fab:active {
+  transform: translate(2px, 2px) scale(0.92);
+  box-shadow: 1px 1px 0 var(--nbl-brutal-shadow);
+}
+
+/* Subtle Pop Animation on Tab Content Switch */
+.workspace-card:not(.hidden) {
+  animation: nblCardPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes nblCardPop {
+  0% { opacity: 0.45; transform: translateY(10px) scale(0.985); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 420px) {
+  .nbl-dock-wrap { gap: 8px; width: 96vw; }
+  .nbl-dock-fab { flex: 0 0 48px; width: 48px; height: 48px; }
+  .tabs-nav .tab-pill { font-size: 0.64rem !important; padding: 7px 4px !important; }
+}
