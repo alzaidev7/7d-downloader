@@ -72,8 +72,8 @@ async function triggerDirectFileDownload(url, fallbackFilename) {
     if (!res.ok) throw new Error("CORS");
     const blob = await res.blob();
     let finalName = fallbackFilename;
-    if (finalName.endsWith(".mp3") && /mp4|m4a/i.test(blob.type || "")) {
-      finalName = finalName.slice(0, -4) + ".m4a";
+    if (/\.(mp3|m4a)$/i.test(finalName) && /mp4/i.test(blob.type || "")) {
+      finalName = finalName.replace(/\.(mp3|m4a)$/i, ".mp4");
     }
     const objUrl = URL.createObjectURL(blob);
     const a = document.createElement("a");
