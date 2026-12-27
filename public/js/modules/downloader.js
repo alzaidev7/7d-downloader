@@ -73,7 +73,7 @@ async function triggerDirectFileDownload(url, fallbackFilename) {
     const blob = await res.blob();
     const isAudio = /\.(mp3|m4a)$/i.test(fallbackFilename);
     const outBlob = isAudio && /mp4/i.test(blob.type || "")
-      ? new Blob([blob], { type: "audio/mp4" })
+      ? new Blob([blob], { type: "application/octet-stream" })
       : blob;
     const finalName = isAudio && /mp4/i.test(blob.type || "")
       ? fallbackFilename.replace(/\.(mp3|m4a)$/i, ".m4a")

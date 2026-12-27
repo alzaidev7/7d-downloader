@@ -3,7 +3,7 @@ import {
   guardActionAgainstAdblock,
   refreshAdSlotsOnTabSwitch,
 } from "./adblock.js?v=9";
-import { initDownloaderModule } from "./modules/downloader.js?v=9";
+import { initDownloaderModule } from "./modules/downloader.js?v=10";
 import { initRemoveBgModule } from "./modules/removebg.js?v=9";
 import { initQrModule } from "./modules/qrstudio.js?v=9";
 import { initBratModule } from "./modules/brat.js?v=9";
