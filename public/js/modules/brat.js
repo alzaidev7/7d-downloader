@@ -1,4 +1,4 @@
-import { guardActionAgainstAdblock, saveLocalHistory } from "../app.js?v=8";
+import { guardActionAgainstAdblock } from "../adblock.js"; const saveLocalHistory = () => {};
 
 
 export function initBratModule() {

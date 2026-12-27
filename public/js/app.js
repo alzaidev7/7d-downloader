@@ -2,11 +2,11 @@ import {
   initAdSystem,
   guardActionAgainstAdblock,
   refreshAdSlotsOnTabSwitch,
-} from "./adblock.js?v=9";
+} from "./adblock.js?v=11";
 import { initDownloaderModule } from "./modules/downloader.js?v=10";
-import { initRemoveBgModule } from "./modules/removebg.js?v=9";
-import { initQrModule } from "./modules/qrstudio.js?v=9";
-import { initBratModule } from "./modules/brat.js?v=9";
+import { initRemoveBgModule } from "./modules/removebg.js?v=11";
+import { initQrModule } from "./modules/qrstudio.js?v=11";
+import { initBratModule } from "./modules/brat.js?v=11";
 
 // 1. Pengalih Tema Dark / Light Mode (Dijalankan Pertama)
 const btnTheme = document.getElementById("btnThemeToggle");
