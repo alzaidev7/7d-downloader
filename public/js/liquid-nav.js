@@ -6,7 +6,28 @@
     brat: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h14"/></svg>`,
   };
 
+  const UNDO_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`;
+  const REDO_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>`;
+
+  function enhanceUndoRedo() {
+    const scope = document.getElementById("tab-removebg") || document;
+    scope.querySelectorAll("button").forEach((btn) => {
+      if (btn.dataset.nblEnhanced === "1") return;
+      const txt = btn.textContent.trim().toLowerCase();
+      if (txt === "undo" || txt === "redo") {
+        btn.dataset.nblEnhanced = "1";
+        btn.classList.add("nbl-undo-redo");
+        btn.setAttribute("aria-label", txt === "undo" ? "Urungkan (Undo)" : "Ulangi (Redo)");
+        btn.innerHTML = txt === "undo"
+          ? `${UNDO_SVG}<span>Undo</span>`
+          : `<span>Redo</span>${REDO_SVG}`;
+      }
+    });
+  }
+
   function setupLiquidDock() {
+    enhanceUndoRedo();
+
     const tabs = Array.from(document.querySelectorAll(".tab-pill"));
     if (!tabs.length) return;
 
@@ -31,10 +52,7 @@
     });
     wrap.appendChild(fab);
 
-    const syncFab = () => {
-      const show = window.scrollY > 100;
-      fab.classList.toggle("is-visible", show);
-    };
+    const syncFab = () => fab.classList.toggle("is-visible", window.scrollY > 100);
     window.addEventListener("scroll", syncFab, { passive: true });
     syncFab();
 
@@ -55,51 +73,34 @@
     lens.setAttribute("aria-hidden", "true");
     nav.prepend(lens);
 
-    let prevX = null;
-    let moveTimer = null;
-
     function moveLens(targetBtn, instant = false) {
       if (!targetBtn) return;
-      const navRect = nav.getBoundingClientRect();
-      const btnRect = targetBtn.getBoundingClientRect();
-      const x = btnRect.left - navRect.left;
-      const w = btnRect.width;
-
-      if (instant || prevX === null) {
-        lens.style.transition = "none";
-        lens.style.width = `${w}px`;
-        lens.style.transform = `translateX(${x - 5}px) scaleX(1) scaleY(1)`;
-        requestAnimationFrame(() => {
-          lens.style.transition = "";
-        });
-      } else {
-        const dist = Math.abs(x - prevX);
-        const stretch = Math.min(1.24, 1 + dist / 420);
-        lens.style.width = `${w}px`;
-        lens.style.transform = `translateX(${x - 5}px) scaleX(${stretch}) scaleY(0.92)`;
-        clearTimeout(moveTimer);
-        moveTimer = setTimeout(() => {
-          lens.style.transform = `translateX(${x - 5}px) scaleX(1) scaleY(1)`;
-        }, 200);
+      const x = targetBtn.offsetLeft;
+      const w = targetBtn.offsetWidth;
+      lens.style.transition = instant ? "none" : "";
+      lens.style.width = `${w}px`;
+      lens.style.transform = `translateX(${x}px)`;
+      if (instant) {
+        requestAnimationFrame(() => { lens.style.transition = ""; });
       }
-      prevX = x;
     }
 
     const getActive = () => tabs.find((b) => b.classList.contains("active")) || tabs[0];
     requestAnimationFrame(() => moveLens(getActive(), true));
+    window.addEventListener("load", () => moveLens(getActive(), true));
+    window.addEventListener("resize", () => moveLens(getActive(), true));
 
     tabs.forEach((btn) => {
       btn.addEventListener("click", () => {
         requestAnimationFrame(() => {
           moveLens(btn, false);
+          enhanceUndoRedo();
           if (window.scrollY > 40) {
             window.scrollTo({ top: 0, behavior: "smooth" });
           }
         });
       });
     });
-
-    window.addEventListener("resize", () => moveLens(getActive(), true));
   }
 
   if (document.readyState === "loading") {
