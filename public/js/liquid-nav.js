@@ -15,7 +15,6 @@
     nav.dataset.nblMounted = "1";
     nav.classList.add("nbl-dock-pill");
 
-    // Bungkus nav dalam floating dock + tombol lingkaran emerald di samping
     const wrap = document.createElement("div");
     wrap.className = "nbl-dock-wrap";
     nav.parentNode.insertBefore(wrap, nav);
@@ -24,15 +23,21 @@
     const fab = document.createElement("button");
     fab.type = "button";
     fab.className = "nbl-dock-fab";
-    fab.title = "Ke atas";
+    fab.title = "Kembali ke atas";
     fab.setAttribute("aria-label", "Kembali ke atas");
-    fab.innerHTML = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>`;
+    fab.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>`;
     fab.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
     wrap.appendChild(fab);
 
-    // Tambah ikon SVG di setiap tab tanpa menghapus event listener lama
+    const syncFab = () => {
+      const show = window.scrollY > 100;
+      fab.classList.toggle("is-visible", show);
+    };
+    window.addEventListener("scroll", syncFab, { passive: true });
+    syncFab();
+
     tabs.forEach((btn) => {
       const key = btn.dataset.tab || "";
       const label = btn.textContent.trim();
@@ -45,7 +50,6 @@
       btn.append(ico, txt);
     });
 
-    // Buat lensa kaca geser (sliding liquid indicator)
     const lens = document.createElement("span");
     lens.className = "nbl-liquid-lens";
     lens.setAttribute("aria-hidden", "true");
@@ -64,22 +68,19 @@
       if (instant || prevX === null) {
         lens.style.transition = "none";
         lens.style.width = `${w}px`;
-        lens.style.transform = `translateX(${x - 6}px) scaleX(1) scaleY(1)`;
+        lens.style.transform = `translateX(${x - 5}px) scaleX(1) scaleY(1)`;
         requestAnimationFrame(() => {
           lens.style.transition = "";
         });
       } else {
-        // Efek melar elastis seperti tetesan kaca cair
         const dist = Math.abs(x - prevX);
-        const stretch = Math.min(1.26, 1 + dist / 420);
-        lens.classList.add("is-moving");
+        const stretch = Math.min(1.24, 1 + dist / 420);
         lens.style.width = `${w}px`;
-        lens.style.transform = `translateX(${x - 6}px) scaleX(${stretch}) scaleY(0.92)`;
+        lens.style.transform = `translateX(${x - 5}px) scaleX(${stretch}) scaleY(0.92)`;
         clearTimeout(moveTimer);
         moveTimer = setTimeout(() => {
-          lens.style.transform = `translateX(${x - 6}px) scaleX(1) scaleY(1)`;
-          lens.classList.remove("is-moving");
-        }, 210);
+          lens.style.transform = `translateX(${x - 5}px) scaleX(1) scaleY(1)`;
+        }, 200);
       }
       prevX = x;
     }
@@ -89,7 +90,12 @@
 
     tabs.forEach((btn) => {
       btn.addEventListener("click", () => {
-        requestAnimationFrame(() => moveLens(btn, false));
+        requestAnimationFrame(() => {
+          moveLens(btn, false);
+          if (window.scrollY > 40) {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
       });
     });
 

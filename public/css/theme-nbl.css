@@ -1,54 +1,57 @@
 /* ==========================================================================
-   7Downloader — Neumorphism + Brutalism + Liquid Glass (Zero-Break Layer)
-   Tidak mengubah ID/logic modul JS existing.
+   7Downloader — Refined Hybrid (Subtle Neo + Selective Brutal + Liquid Glass)
+   v2: Identitas dot-grid khas, shadow ringan, variasi layout, dark mode tajam
    ========================================================================== */
 
 :root {
-  --nbl-bg: #0c0e11;
-  --nbl-surface: rgba(20, 23, 28, 0.72);
-  --nbl-surface-solid: #15181e;
-  --nbl-text: #f3f5f7;
-  --nbl-muted: #98a2b3;
-  --nbl-border: rgba(255, 255, 255, 0.16);
-  --nbl-border-brutal: #2c333f;
+  --nbl-bg: #080b0f;
+  --nbl-grid: rgba(16, 216, 139, 0.085);
+  --nbl-surface: rgba(18, 22, 29, 0.84);
+  --nbl-surface-solid: #141921;
+  --nbl-text: #f3f6f8;
+  --nbl-muted: #9aa4b2;
+  --nbl-border-brutal: rgba(255, 255, 255, 0.22);
+  --nbl-border-soft: rgba(255, 255, 255, 0.1);
   --nbl-accent: #10d88b;
   --nbl-accent-dark: #07a86b;
-  --nbl-accent-ink: #041b11;
-  --nbl-neo-hi: rgba(255, 255, 255, 0.055);
-  --nbl-neo-lo: rgba(0, 0, 0, 0.62);
-  --nbl-brutal-shadow: #050608;
-  --nbl-glass-bg: rgba(18, 22, 28, 0.62);
-  --nbl-glass-lens: linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.04));
-  --nbl-glass-rim: rgba(255, 255, 255, 0.28);
+  --nbl-accent-ink: #031910;
+  --nbl-brutal-shadow: rgba(16, 216, 139, 0.28);
+  --nbl-neo-hi: rgba(255, 255, 255, 0.05);
+  --nbl-neo-lo: rgba(0, 0, 0, 0.45);
+  --nbl-glass-bg: rgba(16, 20, 26, 0.68);
+  --nbl-glass-lens: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(16, 216, 139, 0.12));
+  --nbl-glass-rim: rgba(255, 255, 255, 0.26);
 }
 
 [data-theme="light"] {
-  --nbl-bg: #e7ebf0;
-  --nbl-surface: rgba(242, 245, 249, 0.78);
-  --nbl-surface-solid: #edf1f6;
+  --nbl-bg: #eef2f6;
+  --nbl-grid: rgba(15, 23, 42, 0.075);
+  --nbl-surface: rgba(255, 255, 255, 0.86);
+  --nbl-surface-solid: #f4f7fa;
   --nbl-text: #0b0f14;
   --nbl-muted: #4b5563;
-  --nbl-border: rgba(11, 15, 20, 0.16);
   --nbl-border-brutal: #111827;
+  --nbl-border-soft: rgba(17, 24, 39, 0.12);
   --nbl-accent: #0fd184;
-  --nbl-accent-dark: #0aa86a;
-  --nbl-accent-ink: #041b11;
-  --nbl-neo-hi: rgba(255, 255, 255, 0.92);
-  --nbl-neo-lo: rgba(140, 154, 174, 0.42);
-  --nbl-brutal-shadow: #111827;
-  --nbl-glass-bg: rgba(245, 248, 252, 0.68);
-  --nbl-glass-lens: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.32));
-  --nbl-glass-rim: rgba(255, 255, 255, 0.9);
+  --nbl-accent-dark: #09a466;
+  --nbl-accent-ink: #031910;
+  --nbl-brutal-shadow: rgba(17, 24, 39, 0.18);
+  --nbl-neo-hi: rgba(255, 255, 255, 0.9);
+  --nbl-neo-lo: rgba(15, 23, 42, 0.08);
+  --nbl-glass-bg: rgba(255, 255, 255, 0.72);
+  --nbl-glass-lens: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(15, 209, 132, 0.16));
+  --nbl-glass-rim: rgba(255, 255, 255, 0.92);
 }
 
-/* --- Ambient Liquid Background --- */
+/* --- Signature Technical Dot-Grid + Liquid Ambient --- */
 body {
-  background: var(--nbl-bg) !important;
+  background-color: var(--nbl-bg) !important;
+  background-image: radial-gradient(var(--nbl-grid) 1.2px, transparent 1.2px) !important;
+  background-size: 20px 20px !important;
   color: var(--nbl-text) !important;
-  padding-bottom: 108px !important;
-  position: relative;
+  padding-bottom: 92px !important;
   overflow-x: hidden;
-  transition: background 0.3s ease, color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 body::before,
@@ -56,102 +59,89 @@ body::after {
   content: "";
   position: fixed;
   border-radius: 50%;
-  filter: blur(85px);
+  filter: blur(90px);
   pointer-events: none;
   z-index: -1;
-  opacity: 0.36;
-  animation: nblFloatBlob 14s ease-in-out infinite alternate;
+  opacity: 0.26;
 }
 
 body::before {
-  width: 340px;
-  height: 340px;
-  top: -80px;
+  width: 300px;
+  height: 300px;
+  top: -100px;
   left: -90px;
   background: radial-gradient(circle, var(--nbl-accent), transparent 70%);
 }
 
 body::after {
-  width: 300px;
-  height: 300px;
+  width: 260px;
+  height: 260px;
   right: -80px;
-  bottom: 40px;
+  bottom: 20px;
   background: radial-gradient(circle, #38bdf8, transparent 70%);
-  animation-delay: -6s;
 }
 
-[data-theme="light"] body::before,
-[data-theme="light"] body::after {
-  opacity: 0.28;
-}
-
-@keyframes nblFloatBlob {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  100% { transform: translate3d(28px, 34px, 0) scale(1.12); }
-}
-
-/* --- Topbar: Glass + Brutalist Bottom Line --- */
+/* --- Topbar: Bersih, Ringan, Kaca Transparan --- */
 .topbar {
   background: var(--nbl-glass-bg) !important;
-  backdrop-filter: blur(20px) saturate(160%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
-  border-bottom: 2px solid var(--nbl-border-brutal) !important;
-  box-shadow: 0 8px 24px -12px var(--nbl-neo-lo) !important;
+  backdrop-filter: blur(18px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+  border-bottom: 1px solid var(--nbl-border-soft) !important;
+  box-shadow: none !important;
 }
 
 .brand {
-  letter-spacing: -0.02em;
   font-weight: 800 !important;
+  letter-spacing: -0.03em;
 }
 
 .brand-logo {
-  border: 2px solid var(--nbl-border-brutal);
-  box-shadow: 2px 2px 0 var(--nbl-accent);
+  border: 1.5px solid var(--nbl-accent);
+  box-shadow: 0 0 12px rgba(16, 216, 139, 0.24);
 }
 
 .btn-icon,
 .btn-ghost-sm {
   background: var(--nbl-surface-solid) !important;
   color: var(--nbl-text) !important;
-  border: 2px solid var(--nbl-border-brutal) !important;
-  border-radius: 14px !important;
-  box-shadow:
-    -3px -3px 8px var(--nbl-neo-hi),
-    4px 4px 10px var(--nbl-neo-lo),
-    2px 2px 0 var(--nbl-brutal-shadow) !important;
-  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease !important;
+  border: 1px solid var(--nbl-border-soft) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 6px var(--nbl-neo-lo) !important;
+  transition: transform 0.16s ease, border-color 0.2s ease !important;
+}
+
+.btn-icon:hover,
+.btn-ghost-sm:hover {
+  border-color: var(--nbl-accent) !important;
 }
 
 .btn-icon:active,
 .btn-ghost-sm:active {
-  transform: translate(2px, 2px) scale(0.95) !important;
-  box-shadow:
-    inset 2px 2px 6px var(--nbl-neo-lo),
-    inset -2px -2px 6px var(--nbl-neo-hi) !important;
+  transform: scale(0.94) !important;
 }
 
-/* --- Workspace Cards: Neumorphism + Brutalism + Glass --- */
+/* --- Kartu Utama: Satu-satunya Elemen Brutal-Accent (Fokus Visual) --- */
 .workspace-card {
+  position: relative;
   background: var(--nbl-surface) !important;
-  backdrop-filter: blur(18px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
-  border: 2px solid var(--nbl-border-brutal) !important;
-  border-radius: 26px !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border: 1.5px solid var(--nbl-border-brutal) !important;
+  border-left: 5px solid var(--nbl-accent) !important;
+  border-radius: 20px !important;
   box-shadow:
-    inset 0 1px 0 var(--nbl-glass-rim),
-    -6px -6px 18px var(--nbl-neo-hi),
-    10px 12px 28px var(--nbl-neo-lo),
-    5px 5px 0 var(--nbl-brutal-shadow) !important;
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    inset 0 1px 0 var(--nbl-neo-hi),
+    4px 4px 0 var(--nbl-brutal-shadow) !important;
 }
 
 .workspace-card h1,
 .workspace-card h2 {
-  letter-spacing: -0.025em;
+  font-size: clamp(1.45rem, 4vw, 1.85rem) !important;
+  letter-spacing: -0.03em;
   font-weight: 800 !important;
 }
 
-/* --- Inputs: Inset Neumorphism + Brutal Outline --- */
+/* --- Inputs: Inset Halus Tanpa Shadow Berlapis --- */
 input[type="text"],
 input[type="url"],
 textarea,
@@ -159,11 +149,17 @@ select,
 .input-with-paste {
   background: var(--nbl-surface-solid) !important;
   color: var(--nbl-text) !important;
-  border: 2px solid var(--nbl-border-brutal) !important;
-  border-radius: 16px !important;
-  box-shadow:
-    inset 4px 4px 10px var(--nbl-neo-lo),
-    inset -3px -3px 8px var(--nbl-neo-hi) !important;
+  border: 1.5px solid var(--nbl-border-soft) !important;
+  border-radius: 14px !important;
+  box-shadow: inset 0 2px 5px var(--nbl-neo-lo) !important;
+  transition: border-color 0.2s ease !important;
+}
+
+.input-with-paste:focus-within,
+input[type="text"]:focus,
+input[type="url"]:focus,
+textarea:focus {
+  border-color: var(--nbl-accent) !important;
 }
 
 .input-with-paste input {
@@ -172,68 +168,92 @@ select,
   box-shadow: none !important;
 }
 
-/* --- Primary Buttons: Tactile Brutal-Neo Emerald --- */
+/* --- Tombol Utama: Tegas, Tactile, Tidak Norak --- */
 .btn-emerald,
 .btn-emerald-sm,
 .dl-btn-row.mp4 {
-  background: linear-gradient(145deg, #24eba0, var(--nbl-accent) 55%, var(--nbl-accent-dark)) !important;
+  background: linear-gradient(135deg, #24eba0, var(--nbl-accent) 60%, var(--nbl-accent-dark)) !important;
   color: var(--nbl-accent-ink) !important;
   font-weight: 800 !important;
-  border: 2px solid var(--nbl-border-brutal) !important;
-  border-radius: 16px !important;
-  box-shadow:
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.55),
-    0 6px 18px rgba(16, 216, 139, 0.28),
-    4px 4px 0 var(--nbl-brutal-shadow) !important;
-  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease !important;
+  border: 1.5px solid var(--nbl-border-brutal) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 3px 0 var(--nbl-brutal-shadow) !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease !important;
 }
 
 .btn-emerald:active,
 .btn-emerald-sm:active,
 .dl-btn-row.mp4:active {
-  transform: translate(3px, 3px) scale(0.98) !important;
-  box-shadow: 1px 1px 0 var(--nbl-brutal-shadow) !important;
+  transform: translateY(2px) !important;
+  box-shadow: 0 1px 0 var(--nbl-brutal-shadow) !important;
 }
 
 .dl-btn-row.mp3 {
-  border: 2px solid var(--nbl-border-brutal) !important;
-  border-radius: 16px !important;
-  box-shadow: 3px 3px 0 var(--nbl-brutal-shadow) !important;
+  border: 1px solid var(--nbl-border-soft) !important;
+  border-radius: 14px !important;
+  box-shadow: none !important;
 }
 
-/* --- Accordion / FAQ / Footer --- */
+/* --- Variasi Layout: FAQ Tanpa Kotak Bertumpuk (Editorial Clean) --- */
+.seo-faq details,
 details {
-  background: var(--nbl-surface) !important;
-  border: 2px solid var(--nbl-border-brutal) !important;
-  border-radius: 18px !important;
-  box-shadow:
-    -3px -3px 10px var(--nbl-neo-hi),
-    5px 5px 14px var(--nbl-neo-lo),
-    3px 3px 0 var(--nbl-brutal-shadow) !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--nbl-border-soft) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-left: 2px !important;
+  padding-right: 2px !important;
 }
 
+details:first-of-type {
+  border-top: 1px solid var(--nbl-border-soft) !important;
+}
+
+details summary {
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+}
+
+/* --- Footer: Padat & Rapi --- */
 .site-footer {
   width: 100%;
-  background: var(--nbl-surface) !important;
-  backdrop-filter: blur(14px);
-  border-top: 2px solid var(--nbl-border-brutal) !important;
-  margin-top: 40px !important;
-  padding: 28px 16px 36px !important;
+  background: transparent !important;
+  border-top: 1px solid var(--nbl-border-soft) !important;
+  margin-top: 24px !important;
+  padding: 18px 16px 20px !important;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0 auto 10px !important;
+  font-size: 0.74rem !important;
+  line-height: 1.45 !important;
+}
+
+.site-footer > div:nth-of-type(2) {
+  margin-bottom: 8px !important;
+  gap: 10px !important;
+}
+
+.site-footer a {
+  width: 34px !important;
+  height: 34px !important;
 }
 
 /* ==========================================================================
-   FLOATING LIQUID GLASS DOCK MENU (Referensi Video UM VIP Liquid Glass)
+   FLOATING LIQUID GLASS DOCK MENU
    ========================================================================== */
 .nbl-dock-wrap {
   position: fixed;
   left: 50%;
-  bottom: max(14px, env(safe-area-inset-bottom));
+  bottom: max(12px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   z-index: 60;
   display: flex;
   align-items: center;
-  gap: 10px;
-  width: min(94vw, 520px);
+  gap: 8px;
+  width: min(94vw, 500px);
   justify-content: center;
   pointer-events: none;
 }
@@ -247,64 +267,38 @@ details {
   justify-content: space-between;
   gap: 2px !important;
   flex: 1 1 auto;
-  padding: 6px !important;
+  padding: 5px !important;
   margin: 0 !important;
   border-radius: 999px !important;
   background: var(--nbl-glass-bg) !important;
-  backdrop-filter: blur(24px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
   border: 1.5px solid var(--nbl-glass-rim) !important;
   box-shadow:
     inset 0 1px 1px var(--nbl-glass-rim),
-    inset 0 -1px 2px rgba(0, 0, 0, 0.25),
-    0 14px 36px rgba(0, 0, 0, 0.45),
-    0 0 0 2px var(--nbl-border-brutal) !important;
+    0 10px 28px rgba(0, 0, 0, 0.28) !important;
   overflow: hidden;
   isolation: isolate;
 }
 
-/* Sliding Elastic Liquid Lens Indicator */
 .nbl-liquid-lens {
   position: absolute;
-  top: 6px;
-  bottom: 6px;
-  left: 6px;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
   width: 80px;
   border-radius: 999px;
   z-index: 0;
   background: var(--nbl-glass-lens);
-  border: 1.5px solid rgba(16, 216, 139, 0.45);
-  box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.5),
-    inset 0 -2px 6px rgba(16, 216, 139, 0.2),
-    0 6px 18px rgba(16, 216, 139, 0.22);
+  border: 1px solid rgba(16, 216, 139, 0.45);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
   transition:
-    transform 0.48s cubic-bezier(0.34, 1.48, 0.48, 1),
-    width 0.42s cubic-bezier(0.34, 1.48, 0.48, 1),
-    border-radius 0.3s ease;
+    transform 0.46s cubic-bezier(0.34, 1.48, 0.48, 1),
+    width 0.4s cubic-bezier(0.34, 1.48, 0.48, 1);
   pointer-events: none;
   will-change: transform, width;
 }
 
-.nbl-liquid-lens.is-moving {
-  transform-origin: center;
-  filter: brightness(1.12);
-}
-
-/* Specular shimmer inside lens */
-.nbl-liquid-lens::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 14%;
-  right: 14%;
-  height: 36%;
-  border-radius: 999px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent);
-  opacity: 0.7;
-}
-
-/* Tab Pills inside Liquid Dock */
 .tabs-nav .tab-pill,
 .nbl-dock-pill .tab-pill {
   position: relative;
@@ -315,26 +309,26 @@ details {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  padding: 8px 6px !important;
+  padding: 7px 6px !important;
   border-radius: 999px !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
   color: var(--nbl-muted) !important;
-  font-size: 0.7rem !important;
+  font-size: 0.68rem !important;
   font-weight: 700 !important;
   white-space: nowrap;
-  transition: color 0.24s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+  transition: color 0.22s ease, transform 0.22s ease !important;
 }
 
 .tabs-nav .tab-pill .nbl-tab-ico,
 .nbl-dock-pill .tab-pill .nbl-tab-ico {
-  width: 19px;
-  height: 19px;
+  width: 18px;
+  height: 18px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .tabs-nav .tab-pill.active,
@@ -344,55 +338,57 @@ details {
 
 .tabs-nav .tab-pill.active .nbl-tab-ico,
 .nbl-dock-pill .tab-pill.active .nbl-tab-ico {
-  transform: translateY(-1px) scale(1.14);
-  filter: drop-shadow(0 0 8px rgba(16, 216, 139, 0.55));
+  transform: translateY(-1px) scale(1.1);
 }
 
-.tabs-nav .tab-pill:active {
-  transform: scale(0.92) !important;
-}
-
-/* Circular Emerald Action Button (seperti tombol < / + di video referensi) */
+/* Tombol Scroll-to-Top Pintar: Sembunyi saat di atas, muncul saat scroll */
 .nbl-dock-fab {
-  pointer-events: auto;
-  flex: 0 0 54px;
-  width: 54px;
-  height: 54px;
+  pointer-events: none;
+  flex: 0 0 0;
+  width: 0;
+  height: 48px;
+  opacity: 0;
+  transform: scale(0.6);
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(145deg, #27f0a4, var(--nbl-accent) 55%, var(--nbl-accent-dark));
+  overflow: hidden;
+  background: linear-gradient(135deg, #27f0a4, var(--nbl-accent) 60%, var(--nbl-accent-dark));
   color: var(--nbl-accent-ink);
-  border: 2px solid var(--nbl-border-brutal);
-  box-shadow:
-    inset 0 2px 3px rgba(255, 255, 255, 0.55),
-    0 10px 24px rgba(16, 216, 139, 0.38),
-    3px 3px 0 var(--nbl-brutal-shadow);
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+  border: 0 solid var(--nbl-border-brutal);
+  box-shadow: 0 6px 16px rgba(16, 216, 139, 0.28);
+  transition:
+    opacity 0.24s ease,
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    width 0.24s ease,
+    flex-basis 0.24s ease,
+    border-width 0.2s ease;
 }
 
-.nbl-dock-fab:hover {
-  transform: scale(1.06);
+.nbl-dock-fab.is-visible {
+  pointer-events: auto;
+  flex: 0 0 48px;
+  width: 48px;
+  opacity: 1;
+  transform: scale(1);
+  border-width: 1.5px;
 }
 
 .nbl-dock-fab:active {
-  transform: translate(2px, 2px) scale(0.92);
-  box-shadow: 1px 1px 0 var(--nbl-brutal-shadow);
+  transform: scale(0.9);
 }
 
-/* Subtle Pop Animation on Tab Content Switch */
 .workspace-card:not(.hidden) {
-  animation: nblCardPop 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: nblCardPop 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes nblCardPop {
-  0% { opacity: 0.45; transform: translateY(10px) scale(0.985); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% { opacity: 0.5; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
 }
 
 @media (max-width: 420px) {
-  .nbl-dock-wrap { gap: 8px; width: 96vw; }
-  .nbl-dock-fab { flex: 0 0 48px; width: 48px; height: 48px; }
-  .tabs-nav .tab-pill { font-size: 0.64rem !important; padding: 7px 4px !important; }
+  .nbl-dock-wrap { width: 95vw; }
+  .tabs-nav .tab-pill { font-size: 0.63rem !important; padding: 7px 3px !important; }
 }
