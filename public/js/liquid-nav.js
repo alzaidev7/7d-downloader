@@ -53,6 +53,7 @@
       const label = btn.textContent.trim().replace(" Maker", "").replace(" Studio", "");
       btn.textContent = "";
       const ico = document.createElement("span");
+      ico.className = "nbl-tab-ico";
       ico.innerHTML = ICONS[key] || ICONS.downloader;
       const txt = document.createElement("span");
       txt.textContent = label;
@@ -64,12 +65,33 @@
     lens.setAttribute("aria-hidden", "true");
     nav.prepend(lens);
 
+    let lastX = null;
+    let fluidTimer = null;
+
     function moveLens(btn, instant = false) {
       if (!btn) return;
-      lens.style.transition = instant ? "none" : "";
-      lens.style.width = `${btn.offsetWidth}px`;
-      lens.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
-      if (instant) requestAnimationFrame(() => { lens.style.transition = ""; });
+      const x = btn.offsetLeft;
+      const w = btn.offsetWidth;
+
+      if (instant || lastX === null) {
+        lens.style.transition = "none";
+        lens.style.width = `${w}px`;
+        lens.style.transform = `translate3d(${x}px, 0, 0) scale(1, 1)`;
+        requestAnimationFrame(() => { lens.style.transition = ""; });
+      } else {
+        const dist = Math.abs(x - lastX);
+        const sx = Math.min(1.18, 1 + dist / 520);
+        const sy = Math.min(1.1, 1 + dist / 760);
+        lens.classList.add("is-fluid");
+        lens.style.width = `${w}px`;
+        lens.style.transform = `translate3d(${x}px, 0, 0) scale(${sx}, ${sy})`;
+        clearTimeout(fluidTimer);
+        fluidTimer = setTimeout(() => {
+          lens.style.transform = `translate3d(${x}px, 0, 0) scale(1, 1)`;
+          lens.classList.remove("is-fluid");
+        }, 190);
+      }
+      lastX = x;
     }
 
     const active = () => tabs.find((b) => b.classList.contains("active")) || tabs[0];
