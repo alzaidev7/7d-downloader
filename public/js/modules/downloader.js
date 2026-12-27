@@ -71,10 +71,14 @@ async function triggerDirectFileDownload(url, fallbackFilename) {
     const res = await fetch(url);
     if (!res.ok) throw new Error("CORS");
     const blob = await res.blob();
+    let finalName = fallbackFilename;
+    if (finalName.endsWith(".mp3") && /mp4|m4a/i.test(blob.type || "")) {
+      finalName = finalName.slice(0, -4) + ".m4a";
+    }
     const objUrl = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = objUrl;
-    a.download = fallbackFilename;
+    a.download = finalName;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -627,8 +631,8 @@ export function initDownloaderModule() {
           if (typeof window.trigger7DAdSlot5 === "function") {
             window.trigger7DAdSlot5();
           }
-          const ext = item.type === "mp3" ? "mp3" : "mp4";
-          await triggerDirectFileDownload(item.url, `7d-media-${Date.now()}.${ext}`);
+          const ext = item.type === "mp3" ? "m4a" : "mp4";
+          await triggerDirectFileDownload(item.url, `7downloader-${Date.now()}.${ext}`);
         }
       });
 
