@@ -764,21 +764,7 @@ export function initDownloaderModule() {
           body: JSON.stringify({ url: cleanUrl }),
         });
         data = await res.json();
-        if (!data?.ok && data?.directFallback) {
-          const fb = data.directFallback;
-          const headers = { "Accept": "application/json", "Content-Type": "application/json" };
-          if (fb.apiKey) headers["Authorization"] = "Api-Key " + fb.apiKey;
-          const directRes = await fetch(fb.endpoint, {
-            method: "POST",
-            headers,
-            body: JSON.stringify({ url: fb.url }),
-          });
-          const directJson = await directRes.json().catch(() => null);
-          if (!directRes.ok || !directJson?.links?.length) {
-            throw new Error(directJson?.detail || "Gagal mengambil media dari server ekstraktor.");
-          }
-          data = directJson;
-        } else if (!res.ok || !data?.ok) {
+        if (!res.ok || !data?.ok) {
           throw new Error(data?.error || "Gagal mengambil tautan media.");
         }
       }
@@ -790,12 +776,7 @@ export function initDownloaderModule() {
       alert(sanitizeDownloaderError(err.message, cleanUrl));
     } finally {
       if (succeeded) {
-        successDownloadCount += 1;
-        if (successDownloadCount >= 3) {
-          startAntiSpamCooldown(15, true);
-        } else {
-          startAntiSpamCooldown(10, false);
-        }
+        startAntiSpamCooldown(2, false);
       } else {
         btnRun.disabled = false;
         btnRun.textContent = "Download";

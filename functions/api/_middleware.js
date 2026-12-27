@@ -32,25 +32,20 @@ export async function onRequest(context) {
 
     try {
       const row = await env.DB.prepare(
-        "SELECT count FROM rate_limits WHERE bucket_key = ?1"
+        `INSERT INTO rate_limits (bucket_key, count, reset_at)
+         VALUES (?1, 1, ?2)
+         ON CONFLICT(bucket_key) DO UPDATE SET count = count + 1
+         RETURNING count`
       )
-        .bind(bucketKey)
+        .bind(bucketKey, (windowBucket + 1) * 60)
         .first();
 
-      if (row && row.count >= 25) {
+      if (row && row.count > 25) {
         return Response.json(
           { ok: false, error: "Terlalu banyak permintaan. Coba lagi 1 menit lagi." },
           { status: 429 }
         );
       }
-
-      await env.DB.prepare(
-        `INSERT INTO rate_limits (bucket_key, count, reset_at)
-         VALUES (?1, 1, ?2)
-         ON CONFLICT(bucket_key) DO UPDATE SET count = count + 1`
-      )
-        .bind(bucketKey, (windowBucket + 1) * 60)
-        .run();
     } catch {
       // Tetap lanjut jika D1 sedang sibuk
     }

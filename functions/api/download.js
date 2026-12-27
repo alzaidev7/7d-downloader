@@ -5,10 +5,10 @@ const ALLOWED_HOSTS = new Set([
 ]);
 
 function parseAllowedUrl(raw) {
-  const match = String(raw || "").match(/https:\/\/[^\s"'<>]+/);
-  if (!match) return null;
+  const text = String(raw || "").trim();
+  if (!text) return null;
   try {
-    const parsed = new URL(match[0]);
+    const parsed = new URL(text);
     if (parsed.protocol !== "https:") return null;
     const host = parsed.hostname.toLowerCase();
     if (!ALLOWED_HOSTS.has(host)) return null;
@@ -46,6 +46,7 @@ function formatDuration(sec) {
 async function fetchFacebookDirect(fullUrl) {
   const res = await fetch(fullUrl, {
     redirect: "follow",
+    signal: AbortSignal.timeout(8000),
     headers: {
       "User-Agent":
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -113,7 +114,9 @@ async function fetchInstagramEmbedCarousel(shortcode) {
 
   for (const target of embedUrls) {
     try {
-      const res = await fetch(target, { redirect: "follow", headers });
+      const res = await fetch(target, {
+        redirect: "follow",
+        signal: AbortSignal.timeout(8000), headers, signal: AbortSignal.timeout(8000) });
       if (!res.ok) continue;
       const html = await res.text();
 
@@ -246,16 +249,6 @@ async function fetchInstagramViaInstaFix(shortcode, kind) {
 
       // 2. Jika postingan foto / carousel (/p/)
       if (kind === "p") {
-        // Coba ambil seluruh slide dari embed Instagram terlebih dahulu agar carousel lengkap
-        const embedCarousel = await fetchInstagramEmbedCarousel(shortcode);
-        if (embedCarousel && embedCarousel.slides.length >= imageUrls.length) {
-          return {
-            ...embedCarousel,
-            title: title || embedCarousel.title,
-            author: { name: authorName, username: authorUser },
-          };
-        }
-
         if (imageUrls.length > 0) {
           return {
             title: title || "Instagram Photo Post",
@@ -290,10 +283,8 @@ async function fetchInstagramDirect(parsedUrl) {
   const proxyResult = await fetchInstagramViaInstaFix(shortcode, kind);
   if (proxyResult) return proxyResult;
 
-  if (kind === "p") {
-    const embedResult = await fetchInstagramEmbedCarousel(shortcode);
-    if (embedResult) return embedResult;
-  }
+  const embedResult = await fetchInstagramEmbedCarousel(shortcode);
+  if (embedResult) return embedResult;
 
   return null;
 }
@@ -335,6 +326,7 @@ export async function onRequestPost(context) {
           method: "POST",
           headers,
           body: JSON.stringify({ url: fullUrl }),
+          signal: AbortSignal.timeout(8000),
         });
 
         const rawText = await res.text();
@@ -384,8 +376,9 @@ export async function onRequestPost(context) {
 
     return Response.json({ ok: true, ...result });
   } catch (err) {
+    console.error("download.js error:", err);
     return Response.json(
-      { ok: false, error: `Terjadi kesalahan server: ${err?.message || "unknown"}` },
+      { ok: false, error: "Terjadi kesalahan server." },
       { status: 500 }
     );
   }
