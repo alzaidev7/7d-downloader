@@ -392,3 +392,105 @@ details:first-of-type { border-top: 1px solid var(--border) !important; }
 .tabs-nav .tab-pill.active > span:first-child {
   transform: translateY(-1px) scale(1.12);
 }
+
+/* ==========================================================================
+   v7 Patch: Color-Coded Accent per Tool (Hijau, Biru, Kuning, Merah)
+   ========================================================================== */
+
+/* 1. Token warna per tab (Dark Mode) */
+#tab-downloader,
+.tab-pill[data-tab="downloader"].active {
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.16);
+  --accent-ink: #041b11;
+}
+
+#tab-removebg,
+.tab-pill[data-tab="removebg"].active {
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+  --accent-ink: #ffffff;
+}
+
+#tab-qrstudio,
+.tab-pill[data-tab="qrstudio"].active {
+  --accent: #f59e0b;
+  --accent-soft: rgba(245, 158, 11, 0.16);
+  --accent-ink: #1c1300;
+}
+
+#tab-brat,
+.tab-pill[data-tab="brat"].active {
+  --accent: #ef4444;
+  --accent-soft: rgba(239, 68, 68, 0.16);
+  --accent-ink: #ffffff;
+}
+
+/* 2. Kontras tinggi untuk Light Mode */
+[data-theme="light"] #tab-downloader,
+[data-theme="light"] .tab-pill[data-tab="downloader"].active {
+  --accent: #059669;
+  --accent-soft: #d1fae5;
+  --accent-ink: #ffffff;
+}
+
+[data-theme="light"] #tab-removebg,
+[data-theme="light"] .tab-pill[data-tab="removebg"].active {
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --accent-ink: #ffffff;
+}
+
+[data-theme="light"] #tab-qrstudio,
+[data-theme="light"] .tab-pill[data-tab="qrstudio"].active {
+  --accent: #d97706;
+  --accent-soft: #fef3c7;
+  --accent-ink: #ffffff;
+}
+
+[data-theme="light"] #tab-brat,
+[data-theme="light"] .tab-pill[data-tab="brat"].active {
+  --accent: #dc2626;
+  --accent-soft: #fee2e2;
+  --accent-ink: #ffffff;
+}
+
+/* 3. Terapkan warna aksen ke border fokus input, kartu & tombol Undo/Redo */
+.workspace-card input[type="text"]:focus,
+.workspace-card input[type="url"]:focus,
+.workspace-card textarea:focus,
+.workspace-card .input-with-paste:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-soft), inset 2px 2px 5px var(--neo-lo) !important;
+}
+
+[data-theme="light"] .nbl-undo-redo {
+  color: var(--accent) !important;
+}
+
+/* 4. Lensa Liquid Glass di dock ikut berubah warna sesuai tab aktif */
+.nbl-dock-pill:has(.tab-pill[data-tab="downloader"].active) .nbl-liquid-lens {
+  border-color: rgba(16, 185, 129, 0.55) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.4), rgba(16, 185, 129, 0.2) 65%, rgba(255, 255, 255, 0.08)) !important;
+}
+
+.nbl-dock-pill:has(.tab-pill[data-tab="removebg"].active) .nbl-liquid-lens {
+  border-color: rgba(59, 130, 246, 0.55) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.4), rgba(59, 130, 246, 0.22) 65%, rgba(255, 255, 255, 0.08)) !important;
+}
+
+.nbl-dock-pill:has(.tab-pill[data-tab="qrstudio"].active) .nbl-liquid-lens {
+  border-color: rgba(245, 158, 11, 0.6) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.4), rgba(245, 158, 11, 0.22) 65%, rgba(255, 255, 255, 0.08)) !important;
+}
+
+.nbl-dock-pill:has(.tab-pill[data-tab="brat"].active) .nbl-liquid-lens {
+  border-color: rgba(239, 68, 68, 0.55) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.4), rgba(239, 68, 68, 0.22) 65%, rgba(255, 255, 255, 0.08)) !important;
+}
+
+/* Pastikan warna teks tombol aktif tetap kontras di Light Mode */
+[data-theme="light"] .tabs-nav .tab-pill.active,
+[data-theme="light"] .brat-theme-btn.active {
+  color: var(--accent) !important;
+}
