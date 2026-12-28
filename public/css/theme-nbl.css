@@ -1901,3 +1901,16 @@ html[data-theme="dark"] .tools-standalone .tl-chip.active {
   font-family: inherit;
   line-height: 1.45;
 }
+
+/* === DARK MODE BLUE BUTTON HARMONY === */
+html[data-theme="dark"] .tools-standalone .tl-cta-outline,
+html[data-theme="dark"] .tools-standalone .tl-link-btn {
+  background: rgba(37, 99, 235, 0.14) !important;
+  color: #dbeafe !important;
+  border-color: rgba(59, 130, 246, 0.55) !important;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.65) !important;
+}
+html[data-theme="dark"] .tools-standalone .tl-cta-outline:active,
+html[data-theme="dark"] .tools-standalone .tl-link-btn:active {
+  background: rgba(37, 99, 235, 0.28) !important;
+}

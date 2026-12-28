@@ -281,7 +281,7 @@
     const ocrInfo = document.getElementById("ocrInfo");
     const ocrDl = document.getElementById("ocrDownloadBtn");
 
-    let ocrFile = null;
+    let ocrDataUrl = null;
     let origUrl = null;
     let lang = "ind+eng";
     let activeWorker = null;
@@ -304,10 +304,12 @@
       showErr(ocrErr, "");
       if (!f.type.startsWith("image/")) return showErr(ocrErr, "Pilih file gambar JPG, PNG, atau WebP.");
       if (f.size > MAX_IMG_BYTES) return showErr(ocrErr, "Ukuran gambar melebihi batas 10 MB.");
-      ocrFile = f;
       if (origUrl) URL.revokeObjectURL(origUrl);
       origUrl = URL.createObjectURL(f);
       if (ocrPreview) ocrPreview.src = origUrl;
+      const rd = new FileReader();
+      rd.onload = (ev) => { ocrDataUrl = ev.target.result; };
+      rd.readAsDataURL(f);
       ocrEmpty.classList.add("is-hidden");
       ocrStage.classList.remove("is-hidden");
       if (ocrOut) ocrOut.value = "";
@@ -324,7 +326,8 @@
     });
 
     ocrBtn?.addEventListener("click", async () => {
-      if (!ocrFile) return showErr(ocrErr, "Pilih foto terlebih dahulu.");
+      const ocrSrc = ocrDataUrl || ocrPreview?.src;
+      if (!ocrSrc) return showErr(ocrErr, "Pilih foto terlebih dahulu.");
       cancelled = false;
       showErr(ocrErr, "");
       if (ocrInfo) ocrInfo.textContent = "";
@@ -361,7 +364,7 @@
           throw new Error("CANCELLED");
         }
 
-        const { data } = await worker.recognize(ocrFile);
+        const { data } = await worker.recognize(ocrSrc);
         await worker.terminate();
         activeWorker = null;
 
@@ -409,144 +412,7 @@
   }
 
   // ============================================================
-  // 4. VIDEO KE MP3 — FFMPEG.WASM (/video-ke-mp3/)
-  // ============================================================
-  const v2mInput = document.getElementById("v2mInput");
-  if (v2mInput) {
-    const v2mPick = document.getElementById("v2mPickBtn");
-    const v2mChange = document.getElementById("v2mChangeBtn");
-    const v2mEmpty = document.getElementById("v2mEmpty");
-    const v2mStage = document.getElementById("v2mStage");
-    const v2mName = document.getElementById("v2mFileName");
-    const v2mMeta = document.getElementById("v2mFileMeta");
-    const v2mBtn = document.getElementById("v2mRunBtn");
-    const v2mCancel = document.getElementById("v2mCancelBtn");
-    const v2mProg = document.getElementById("v2mProgress");
-    const v2mBar = document.getElementById("v2mProgressBar");
-    const v2mTxt = document.getElementById("v2mProgressText");
-    const v2mErr = document.getElementById("v2mError");
-    const v2mInfo = document.getElementById("v2mInfo");
-    const v2mDl = document.getElementById("v2mDownload");
-
-    let vidFile = null;
-    let outUrl = null;
-    let bitrate = "128k";
-    let cancelled = false;
-    let activeFfmpeg = null;
-
-    document.querySelectorAll("#v2mBitrateChips .tl-chip").forEach((c) => {
-      c.addEventListener("click", () => {
-        document.querySelectorAll("#v2mBitrateChips .tl-chip").forEach((x) => x.classList.remove("active"));
-        c.classList.add("active");
-        bitrate = c.dataset.bitrate || "128k";
-      });
-    });
-
-    v2mPick?.addEventListener("click", () => v2mInput.click());
-    v2mChange?.addEventListener("click", () => v2mInput.click());
-    v2mInput.addEventListener("change", () => {
-      const f = v2mInput.files[0];
-      v2mInput.value = "";
-      if (!f) return;
-      showErr(v2mErr, "");
-      v2mDl?.classList.add("is-hidden");
-      if (!f.type.startsWith("video/") && !/\.(mp4|webm|mov|mkv)$/i.test(f.name)) {
-        return showErr(v2mErr, "File harus berupa video (MP4, WebM, MOV, MKV).");
-      }
-      if (f.size > MAX_VID_BYTES) {
-        return showErr(v2mErr, "Ukuran video melebihi batas 25 MB agar browser HP tidak hang.");
-      }
-      vidFile = f;
-      if (v2mName) v2mName.textContent = f.name;
-      if (v2mMeta) v2mMeta.textContent = fmtSize(f.size);
-      v2mEmpty.classList.add("is-hidden");
-      v2mStage.classList.remove("is-hidden");
-      if (v2mInfo) v2mInfo.textContent = "";
-    });
-
-    v2mCancel?.addEventListener("click", () => {
-      cancelled = true;
-      try {
-        activeFfmpeg?.terminate?.();
-      } catch {}
-      activeFfmpeg = null;
-    });
-
-    v2mBtn?.addEventListener("click", async () => {
-      if (!vidFile) return showErr(v2mErr, "Pilih file video terlebih dahulu.");
-      cancelled = false;
-      showErr(v2mErr, "");
-      v2mDl?.classList.add("is-hidden");
-      v2mBtn.disabled = true;
-      v2mCancel?.classList.remove("is-hidden");
-      setProgress(v2mProg, v2mBar, v2mTxt, 5, "Memuat ffmpeg.wasm dari CDN (±25 MB pertama kali)...");
-
-      try {
-        if (!window.FFmpegWASM) {
-          await loadScript("https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js");
-        }
-        if (cancelled) throw new Error("CANCELLED");
-
-        const { FFmpeg } = window.FFmpegWASM;
-        const ffmpeg = new FFmpeg();
-        activeFfmpeg = ffmpeg;
-
-        ffmpeg.on("progress", ({ progress }) => {
-          if (cancelled || typeof progress !== "number") return;
-          setProgress(
-            v2mProg,
-            v2mBar,
-            v2mTxt,
-            25 + Math.round(progress * 70),
-            `Mengonversi ke MP3... ${Math.round(progress * 100)}%`
-          );
-        });
-
-        setProgress(v2mProg, v2mBar, v2mTxt, 15, "Menyiapkan mesin audio ffmpeg...");
-        const coreBase = "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd";
-        await ffmpeg.load({
-          coreURL: `${coreBase}/ffmpeg-core.js`,
-          wasmURL: `${coreBase}/ffmpeg-core.wasm`,
-        });
-        if (cancelled) throw new Error("CANCELLED");
-
-        const inExt = (vidFile.name.split(".").pop() || "mp4").replace(/[^a-z0-9]/gi, "").toLowerCase();
-        const inName = `input.${inExt}`;
-        const outName = "output.mp3";
-        const buf = new Uint8Array(await vidFile.arrayBuffer());
-        await ffmpeg.writeFile(inName, buf);
-        await ffmpeg.exec(["-i", inName, "-vn", "-ab", bitrate, "-ar", "44100", outName]);
-
-        if (cancelled) throw new Error("CANCELLED");
-        const data = await ffmpeg.readFile(outName);
-        const blob = new Blob([data.buffer], { type: "audio/mpeg" });
-        if (outUrl) URL.revokeObjectURL(outUrl);
-        outUrl = URL.createObjectURL(blob);
-
-        const baseName = vidFile.name.replace(/\.[^.]+$/, "");
-        v2mDl.href = outUrl;
-        v2mDl.download = `${baseName}.mp3`;
-        v2mDl.classList.remove("is-hidden");
-        if (v2mInfo) v2mInfo.textContent = `Selesai! MP3 ${bitrate} • ${fmtSize(blob.size)}`;
-        setProgress(v2mProg, v2mBar, v2mTxt, 100, "MP3 siap diunduh.");
-        try { ffmpeg.terminate?.(); } catch {}
-        activeFfmpeg = null;
-      } catch (err) {
-        hideProgress(v2mProg);
-        if (err.message === "CANCELLED") {
-          if (v2mInfo) v2mInfo.textContent = "Konversi dibatalkan.";
-        } else {
-          showErr(v2mErr, "Gagal mengonversi video: " + err.message);
-        }
-      } finally {
-        v2mBtn.disabled = false;
-        v2mCancel?.classList.add("is-hidden");
-      }
-    });
-  }
-
-  // ============================================================
-  // 5. KOMPRES PDF (HASIL TERBATAS) (/kompres-pdf/)
+  // 4. KOMPRES PDF (HASIL TERBATAS) (/kompres-pdf/)
   // ============================================================
   const cpInput = document.getElementById("cpInput");
   if (cpInput) {

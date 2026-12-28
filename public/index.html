@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="/logo.png?v=2" />
   <link rel="stylesheet" href="css/style.css?v=22" />
   <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
-  <link rel="stylesheet" href="css/theme-nbl.css?v=27" />
+  <link rel="stylesheet" href="css/theme-nbl.css?v=28" />
   <link rel="canonical" href="https://7d-downloader.pages.dev/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="7Downloader — Download Video TikTok, IG, FB & Alat Media Gratis" />
@@ -624,49 +624,6 @@
       </div>
     </section>
 
-    <!-- WORKSPACE: VIDEO KE MP3 (FFMPEG.WASM) -->
-    <section id="tab-video-mp3" class="workspace-card tools-standalone hidden">
-      <div class="card-header">
-        <h1>Video ke MP3</h1>
-        <p>Ubah file video pendek menjadi audio MP3 langsung di browser (ffmpeg.wasm).</p>
-      </div>
-      <div class="tools-panel">
-        <input type="file" id="v2mInput" accept="video/*" class="tl-file-hidden" />
-        <div id="v2mEmpty" class="tl-dropzone">
-          <button type="button" id="v2mPickBtn" class="tl-cta-pick">Pilih File Video</button>
-          <p class="tl-hint">MP4, WebM, MOV • Maks. 25 MB • ffmpeg.wasm dimuat saat proses</p>
-        </div>
-        <div id="v2mStage" class="tl-stage is-hidden">
-          <div class="tl-pdf-row">
-            <div class="tl-pdf-meta">
-              <strong id="v2mFileName">video.mp4</strong>
-              <span id="v2mFileMeta">-</span>
-            </div>
-            <button type="button" id="v2mChangeBtn" class="tl-link-btn">Ganti</button>
-          </div>
-          <div class="tl-field">
-            <div class="tl-label"><span>Bitrate Audio</span></div>
-            <div class="tl-chips tl-chips-3" id="v2mBitrateChips">
-              <button type="button" class="tl-chip" data-bitrate="96k">96 kbps</button>
-              <button type="button" class="tl-chip active" data-bitrate="128k">128 kbps</button>
-              <button type="button" class="tl-chip" data-bitrate="192k">192 kbps</button>
-            </div>
-          </div>
-          <div class="tl-action-row">
-            <button type="button" id="v2mRunBtn" class="tl-cta">Konversi ke MP3</button>
-            <button type="button" id="v2mCancelBtn" class="tl-cta-cancel is-hidden">Batal</button>
-          </div>
-          <div id="v2mProgress" class="tl-progress is-hidden">
-            <div class="tl-progress-track"><div id="v2mProgressBar" class="tl-progress-bar"></div></div>
-            <span id="v2mProgressText" class="tl-progress-text">Memproses...</span>
-          </div>
-          <p id="v2mError" class="tl-error is-hidden"></p>
-          <p id="v2mInfo" class="tl-result-info"></p>
-          <a id="v2mDownload" class="tl-cta-outline is-hidden">Unduh MP3</a>
-        </div>
-      </div>
-    </section>
-
     <!-- WORKSPACE: KOMPRES PDF -->
     <section id="tab-kompres-pdf" class="workspace-card tools-standalone hidden">
       <div class="card-header">
@@ -795,10 +752,10 @@
 
   <script src="ads.js?v=4"></script>
   <script type="module" src="js/app.js?v=11"></script>
-  <script defer src="js/liquid-nav.js?v=15"></script>
+  <script defer src="js/liquid-nav.js?v=17"></script>
   <script defer src="js/modules/tools.js?v=8"></script>
   <script defer src="js/modules/stage1.js?v=1"></script>
   <script defer src="js/modules/color-wheel.js?v=2"></script>
-  <script defer src="js/modules/stage2.js?v=1"></script>
+  <script defer src="js/modules/stage2.js?v=3"></script>
 </body>
 </html>
