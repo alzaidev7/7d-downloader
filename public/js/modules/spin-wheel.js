@@ -255,7 +255,7 @@
 
   function closeWinnerModal() {
     modalBackdrop?.classList.add("is-hidden");
-    closeWinnerModal();
+    resultBox?.classList.add("is-hidden");
   }
 
   modalBackdrop?.addEventListener("click", closeWinnerModal);
