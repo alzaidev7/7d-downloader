@@ -11,6 +11,10 @@
   const errEl = document.getElementById("swError");
   const countEl = document.getElementById("swCount");
   const resultBox = document.getElementById("swResult");
+  const modalBackdrop = document.getElementById("swModalBackdrop");
+  const modalClose = document.getElementById("swModalClose");
+  const modalOk = document.getElementById("swModalOk");
+  const modalSpinAgain = document.getElementById("swModalSpinAgain");
   const winnerEl = document.getElementById("swWinnerName");
   const historyList = document.getElementById("swHistory");
   const historyEmpty = document.getElementById("swHistoryEmpty");
@@ -167,7 +171,7 @@
     showErr("");
     originalNames = list.slice();
     activeNames = list.slice();
-    resultBox.classList.add("is-hidden");
+    closeWinnerModal();
     currentAngle = 0;
     updateCount();
     drawWheel();
@@ -186,7 +190,7 @@
     spinBtn.disabled = true;
     applyBtn.disabled = true;
     resetBtn.disabled = true;
-    resultBox.classList.add("is-hidden");
+    closeWinnerModal();
 
     const n = activeNames.length;
     const winIdx = secureRandomInt(n);
@@ -225,8 +229,7 @@
         applyBtn.disabled = false;
         resetBtn.disabled = false;
 
-        winnerEl.textContent = winnerName;
-        resultBox.classList.remove("is-hidden");
+        openWinnerModal(winnerName);
         history.unshift(winnerName);
         renderHistory();
 
@@ -244,6 +247,30 @@
     requestAnimationFrame(frame);
   }
 
+  function openWinnerModal(name) {
+    winnerEl.textContent = name;
+    modalBackdrop?.classList.remove("is-hidden");
+    resultBox.classList.remove("is-hidden");
+  }
+
+  function closeWinnerModal() {
+    modalBackdrop?.classList.add("is-hidden");
+    closeWinnerModal();
+  }
+
+  modalBackdrop?.addEventListener("click", closeWinnerModal);
+  modalClose?.addEventListener("click", closeWinnerModal);
+  modalOk?.addEventListener("click", closeWinnerModal);
+  modalSpinAgain?.addEventListener("click", () => {
+    closeWinnerModal();
+    spin();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !resultBox.classList.contains("is-hidden")) {
+      closeWinnerModal();
+    }
+  });
+
   applyBtn?.addEventListener("click", applyNamesFromInput);
   spinBtn?.addEventListener("click", spin);
   resetBtn?.addEventListener("click", () => {
@@ -255,7 +282,7 @@
     }
     showErr("");
     activeNames = list.slice();
-    resultBox.classList.add("is-hidden");
+    closeWinnerModal();
     currentAngle = 0;
     updateCount();
     drawWheel();

@@ -2138,3 +2138,173 @@ html[data-theme="dark"] .tools-standalone .sw-hist-num {
   text-align: right;
   word-break: break-word;
 }
+
+/* === SPIN WINNER MODAL & SOLID BRUTALISM OVERRIDE === */
+/* Modal Pemenang Spin Wheel — tengah layar + belakang blur */
+.sw-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(10, 10, 12, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.sw-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 125;
+  width: min(calc(100% - 36px), 340px);
+  box-sizing: border-box;
+  padding: 26px 20px 20px;
+  border-radius: 20px;
+  border: 2px solid #18181b;
+  background: #fafafa;
+  color: #18181b;
+  box-shadow: 6px 6px 0 #18181b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+html[data-theme="dark"] .sw-modal {
+  border-color: #2e2e32;
+  background: #141416;
+  color: #f4f4f5;
+  box-shadow: 6px 6px 0 #000000;
+}
+.sw-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid #18181b;
+  border-radius: 9px;
+  background: #f0f0f2;
+  color: #18181b;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+html[data-theme="dark"] .sw-modal-close {
+  border-color: #2e2e32;
+  background: #1e1e22;
+  color: #f4f4f5;
+}
+.sw-crown-wrap {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  border: 2px solid #18181b;
+  background: #f59e0b;
+  color: #18181b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 3px 3px 0 #18181b;
+  margin-bottom: 4px;
+}
+html[data-theme="dark"] .sw-crown-wrap {
+  border-color: #000000;
+  background: #eab308;
+  color: #111113;
+  box-shadow: 3px 3px 0 #000000;
+}
+.sw-modal .sw-result-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+.sw-modal .sw-winner-name {
+  font-size: 1.55rem;
+  line-height: 1.2;
+  font-weight: 900;
+  word-break: break-word;
+  margin-bottom: 10px;
+}
+.sw-modal-actions {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 10px;
+}
+
+/* Hapus warna biru/merah transparan ("AI glow") -> solid brutalism */
+.tools-standalone .tl-title-ico {
+  background: #f0f0f2 !important;
+  border: 2px solid #18181b !important;
+  color: #18181b !important;
+  box-shadow: 2px 2px 0 #18181b !important;
+}
+html[data-theme="dark"] .tools-standalone .tl-title-ico {
+  background: #1e1e22 !important;
+  border-color: #2e2e32 !important;
+  color: #f4f4f5 !important;
+  box-shadow: 2px 2px 0 #000000 !important;
+}
+.tools-standalone .sq-qris-box {
+  background: #f0f0f2 !important;
+  border: 2px solid #18181b !important;
+}
+html[data-theme="dark"] .tools-standalone .sq-qris-box {
+  background: #1e1e22 !important;
+  border-color: #2e2e32 !important;
+}
+.tools-standalone .sw-hist-num {
+  background: #18181b !important;
+  color: #fafafa !important;
+}
+html[data-theme="dark"] .tools-standalone .sw-hist-num {
+  background: #f4f4f5 !important;
+  color: #111113 !important;
+}
+.nbl-sheet-card.is-active {
+  background: #18181b !important;
+  border-color: #18181b !important;
+  color: #fafafa !important;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25) !important;
+}
+html[data-theme="dark"] .nbl-sheet-card.is-active {
+  background: #f4f4f5 !important;
+  border-color: #f4f4f5 !important;
+  color: #111113 !important;
+  box-shadow: 3px 3px 0 #000000 !important;
+}
+
+/* Navbar bawah: hapus pill biru/tosca & merah transparan */
+.liquid-nav .nav-item.active,
+.nbl-nav .nbl-item.active,
+.liquid-bottom-nav .nav-item.active,
+.nbl-bar .nbl-tab.active,
+.nbl-bar .nbl-tab.is-active {
+  background: #18181b !important;
+  color: #fafafa !important;
+  border: 1.5px solid #18181b !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .liquid-nav .nav-item.active,
+html[data-theme="dark"] .nbl-nav .nbl-item.active,
+html[data-theme="dark"] .liquid-bottom-nav .nav-item.active,
+html[data-theme="dark"] .nbl-bar .nbl-tab.active,
+html[data-theme="dark"] .nbl-bar .nbl-tab.is-active {
+  background: #f4f4f5 !important;
+  color: #111113 !important;
+  border-color: #f4f4f5 !important;
+  box-shadow: none !important;
+}
+.liquid-nav .nav-item.active svg,
+.nbl-nav .nbl-item.active svg,
+.nbl-bar .nbl-tab.active svg,
+.nbl-bar .nbl-tab.is-active svg {
+  color: inherit !important;
+  stroke: currentColor !important;
+}
