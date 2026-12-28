@@ -215,11 +215,11 @@
     <section id="tab-tools" class="workspace-card hidden">
       <div class="card-header">
         <h1>Tools Media &amp; PDF</h1>
-        <p>Kompres foto, ubah resolusi, dan gabung PDF langsung di browser tanpa upload.</p>
+        <p>Kompres foto dan gabung PDF langsung di browser tanpa upload.</p>
       </div>
 
       <div class="tools-subtabs" role="tablist">
-        <button type="button" class="tools-subtab active" data-subtab="compress">Kompres &amp; Resize</button>
+        <button type="button" class="tools-subtab active" data-subtab="compress">Kompres Foto</button>
         <button type="button" class="tools-subtab" data-subtab="pdf">Gabung PDF</button>
       </div>
 
@@ -260,17 +260,6 @@
                 <button type="button" class="tl-chip" data-scale="0.5">50%</button>
                 <button type="button" class="tl-chip" data-scale="0.25">25%</button>
                 <button type="button" class="tl-chip" data-scale="0.1">10%</button>
-              </div>
-            </div>
-
-            <div class="tl-grid-2">
-              <div class="tl-field">
-                <label class="tl-label" for="compCustomW">Lebar Custom (px)</label>
-                <input type="number" id="compCustomW" min="1" class="tl-input" placeholder="Lebar" />
-              </div>
-              <div class="tl-field">
-                <label class="tl-label" for="compCustomH">Tinggi Custom (px)</label>
-                <input type="number" id="compCustomH" min="1" class="tl-input" placeholder="Tinggi" />
               </div>
             </div>
 
@@ -399,7 +388,7 @@
   <script src="ads.js?v=4"></script>
   <script type="module" src="/js/app.js?v=11"></script>
   <script defer src="/js/liquid-nav.js?v=10"></script>
-  <script defer src="/js/modules/tools.js?v=5"></script>
+  <script defer src="/js/modules/tools.js?v=6"></script>
   <script>
     window.addEventListener("DOMContentLoaded", function () {
       var btn = document.querySelector('.tab-pill[data-tab="tools"]');

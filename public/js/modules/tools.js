@@ -30,8 +30,6 @@
   const compName = document.getElementById("compFileName");
   const compMeta = document.getElementById("compFileMeta");
   const compTargetDim = document.getElementById("compTargetDim");
-  const compCustomW = document.getElementById("compCustomW");
-  const compCustomH = document.getElementById("compCustomH");
   const compToggleOrig = document.getElementById("compToggleOrig");
   const compChange = document.getElementById("compChangeBtn");
   const compQuality = document.getElementById("toolCompQuality");
@@ -42,7 +40,6 @@
 
   let compFile = null;
   let compImg = null;
-  let compRatio = 1;
   let compResultUrl = null;
   let compOrigUrl = null;
   let compScale = 1;
@@ -54,8 +51,6 @@
     if (!compImg) return;
     const w = Math.max(1, Math.round(compImg.width * scale));
     const h = Math.max(1, Math.round(compImg.height * scale));
-    if (compCustomW) compCustomW.value = w;
-    if (compCustomH) compCustomH.value = h;
     if (compTargetDim) compTargetDim.textContent = `${w}×${h} px`;
   }
 
@@ -65,24 +60,6 @@
       btn.classList.add("active");
       applyScale(Number(btn.dataset.scale) || 1);
     });
-  });
-
-  compCustomW?.addEventListener("input", () => {
-    if (!compImg) return;
-    document.querySelectorAll("#compScaleChips .tl-chip").forEach((b) => b.classList.remove("active"));
-    const w = Math.max(1, Number(compCustomW.value) || 1);
-    const h = Math.max(1, Math.round(w / compRatio));
-    compCustomH.value = h;
-    if (compTargetDim) compTargetDim.textContent = `${w}×${h} px`;
-  });
-
-  compCustomH?.addEventListener("input", () => {
-    if (!compImg) return;
-    document.querySelectorAll("#compScaleChips .tl-chip").forEach((b) => b.classList.remove("active"));
-    const h = Math.max(1, Number(compCustomH.value) || 1);
-    const w = Math.max(1, Math.round(h * compRatio));
-    compCustomW.value = w;
-    if (compTargetDim) compTargetDim.textContent = `${w}×${h} px`;
   });
 
   document.querySelectorAll("#compFormatChips .tl-chip").forEach((btn) => {
@@ -101,7 +78,6 @@
       const img = new Image();
       img.onload = () => {
         compImg = img;
-        compRatio = img.width / img.height;
         if (compOrigUrl) URL.revokeObjectURL(compOrigUrl);
         compOrigUrl = URL.createObjectURL(file);
         compThumb.src = compOrigUrl;
@@ -142,8 +118,8 @@
   compBtn?.addEventListener("click", () => {
     if (!compImg || !compFile) return;
     const q = Number(compQuality.value) / 100;
-    const w = Math.max(1, Number(compCustomW?.value) || Math.round(compImg.width * compScale));
-    const h = Math.max(1, Number(compCustomH?.value) || Math.round(compImg.height * compScale));
+    const w = Math.max(1, Math.round(compImg.width * compScale));
+    const h = Math.max(1, Math.round(compImg.height * compScale));
 
     const canvas = document.createElement("canvas");
     canvas.width = w;
