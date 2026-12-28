@@ -266,7 +266,23 @@ async function fetchInstagramViaInstaFix(shortcode, kind) {
       const authorUser = authorRaw.startsWith("@") ? authorRaw : `@${authorName}`;
       const title = titleMatch ? decodeHtmlEntities(titleMatch[1]).trim().slice(0, 180) : "Instagram Media";
 
-      // 1. Jika benar-benar video / Reels
+      // 1. Prioritaskan slide foto / carousel untuk tautan /p/
+      if (kind === "p" && imageUrls.length > 0) {
+        return {
+          title: title || "Instagram Photo Post",
+          cover: "",
+          author: { name: authorName, username: authorUser },
+          slides: imageUrls.map((u, idx) => ({
+            index: idx + 1,
+            url: u,
+            liveVideoUrl: "",
+            isLive: false,
+          })),
+          links: [],
+        };
+      }
+
+      // 2. Jika benar-benar video / Reels
       if (isRealVideo) {
         return {
           title: title || "Instagram Video",
@@ -281,24 +297,6 @@ async function fetchInstagramViaInstaFix(shortcode, kind) {
             },
           ],
         };
-      }
-
-      // 2. Jika postingan foto / carousel (/p/)
-      if (kind === "p") {
-        if (imageUrls.length > 0) {
-          return {
-            title: title || "Instagram Photo Post",
-            cover: "",
-            author: { name: authorName, username: authorUser },
-            slides: imageUrls.map((u, idx) => ({
-              index: idx + 1,
-              url: u,
-              liveVideoUrl: "",
-              isLive: false,
-            })),
-            links: [],
-          };
-        }
       }
     } catch {
       // Coba host berikutnya
@@ -354,6 +352,14 @@ export async function onRequestPost(context) {
 
     let result = null;
     let upstreamError = "";
+
+    // 0. Khusus Instagram /p/, cek foto/carousel terlebih dahulu
+    if (host.includes("instagram.com") && /\/p\//i.test(parsed.pathname)) {
+      const igPost = await fetchInstagramDirect(parsed);
+      if (igPost?.slides?.length) {
+        result = igPost;
+      }
+    }
 
     // 1. Coba ekstraktor utama (Vercel)
     if (endpoint) {
