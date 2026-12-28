@@ -1950,3 +1950,24 @@ html[data-theme="dark"] .tools-standalone .tl-title-ico {
   height: 22px;
   display: block;
 }
+
+/* === PENJERNIH SUARA AUDIO BOX === */
+.tools-standalone .tl-audio-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: var(--tl-border);
+  border-radius: 12px;
+  background: var(--tl-bg-soft);
+  box-shadow: var(--tl-neumo-in);
+}
+.tools-standalone .tl-audio-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  opacity: 0.85;
+}
+.tools-standalone .tl-audio-box audio {
+  width: 100%;
+  height: 40px;
+}

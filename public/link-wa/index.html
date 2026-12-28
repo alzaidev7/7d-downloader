@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="/logo.png?v=2" />
   <link rel="stylesheet" href="/css/style.css?v=22" />
   <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
-  <link rel="stylesheet" href="/css/theme-nbl.css?v=29" />
+  <link rel="stylesheet" href="/css/theme-nbl.css?v=30" />
   <link rel="canonical" href="https://7d-downloader.pages.dev/link-wa/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Generator Link WhatsApp (wa.me) | 7Downloader" />
@@ -662,6 +662,54 @@
       </div>
     </section>
 
+    <!-- WORKSPACE: PENJERNIH SUARA -->
+    <section id="tab-penjernih-suara" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <div class="tl-title-row">
+          <span class="tl-title-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg></span>
+          <h1>Penjernih Suara</h1>
+        </div>
+        <p>Kurangi noise latar rekaman suara langsung di browser (Web Worker + RNNoise WASM).</p>
+      </div>
+      <div class="tools-panel">
+        <input type="file" id="dnInput" accept="audio/*" class="tl-file-hidden" />
+        <div id="dnEmpty" class="tl-dropzone">
+          <button type="button" id="dnPickBtn" class="tl-cta-pick">Pilih File Audio</button>
+          <p class="tl-hint">MP3, WAV, M4A, OGG • Maks. 10 menit • Tidak dikirim ke server</p>
+        </div>
+        <div id="dnStage" class="tl-stage is-hidden">
+          <div class="tl-pdf-row">
+            <div class="tl-pdf-meta">
+              <strong id="dnFileName">audio.mp3</strong>
+              <span id="dnFileMeta">-</span>
+            </div>
+            <button type="button" id="dnChangeBtn" class="tl-link-btn">Ganti</button>
+          </div>
+          <div id="dnBeforeWrap" class="tl-audio-box is-hidden">
+            <span class="tl-audio-label">Sebelum (Asli)</span>
+            <audio id="dnAudioBefore" controls preload="metadata"></audio>
+          </div>
+          <div class="tl-action-row">
+            <button type="button" id="dnRunBtn" class="tl-cta">Jernihkan Suara</button>
+            <button type="button" id="dnCancelBtn" class="tl-cta-cancel is-hidden">Batal</button>
+          </div>
+          <div id="dnProgress" class="tl-progress is-hidden">
+            <div class="tl-progress-track"><div id="dnProgressBar" class="tl-progress-bar"></div></div>
+            <span id="dnProgressText" class="tl-progress-text">Memproses...</span>
+          </div>
+          <p id="dnError" class="tl-error is-hidden"></p>
+          <div id="dnAfterWrap" class="tl-audio-box is-hidden">
+            <span class="tl-audio-label">Sesudah (Hasil Jernih)</span>
+            <audio id="dnAudioAfter" controls preload="metadata"></audio>
+          </div>
+          <p id="dnInfo" class="tl-result-info"></p>
+          <a id="dnDownload" class="tl-cta-outline is-hidden">Unduh WAV</a>
+        </div>
+      </div>
+    </section>
+
+
+
 
 
 
@@ -748,7 +796,7 @@
 
   <script src="ads.js?v=4"></script>
   <script type="module" src="/js/app.js?v=11"></script>
-  <script defer src="/js/liquid-nav.js?v=17"></script>
+  <script defer src="/js/liquid-nav.js?v=18"></script>
   <script defer src="/js/modules/tools.js?v=8"></script>
   <script defer src="/js/modules/stage1.js?v=1"></script>
   <script defer src="/js/modules/color-wheel.js?v=2"></script>
@@ -760,5 +808,6 @@
       }
     });
   </script>
+  <script defer src="/js/modules/denoise.js?v=1"></script>
 </body>
 </html>
