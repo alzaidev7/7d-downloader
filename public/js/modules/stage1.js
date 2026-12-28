@@ -155,13 +155,28 @@
             `Memproses foto ${i + 1} dari ${files.length}...`
           );
 
-          // Render via canvas agar WebP/HEIC-preview/orientasi aman jadi JPEG
-          const bmp = await createImageBitmap(f);
+          // Decode via FileReader + Image() agar aman di Chrome Android
+          const img = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => {
+              const el = new Image();
+              el.onload = () => resolve(el);
+              el.onerror = () => reject(new Error(`Foto "${f.name}" gagal dibaca atau format tidak didukung.`));
+              el.src = reader.result;
+            };
+            reader.onerror = () => reject(new Error(`Tidak bisa membaca file "${f.name}".`));
+            reader.readAsDataURL(f);
+          });
           const canvas = document.createElement("canvas");
-          canvas.width = bmp.width;
-          canvas.height = bmp.height;
-          canvas.getContext("2d").drawImage(bmp, 0, 0);
-          const jpgBlob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.9));
+          canvas.width = img.naturalWidth || img.width;
+          canvas.height = img.naturalHeight || img.height;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const jpgBlob = await new Promise((r, rej) =>
+            canvas.toBlob((b) => (b ? r(b) : rej(new Error(`Gagal mengonversi "${f.name}".`))), "image/jpeg", 0.9)
+          );
           const jpgBytes = await jpgBlob.arrayBuffer();
           const jpgImg = await pdfDoc.embedJpg(jpgBytes);
 
@@ -186,7 +201,6 @@
             const page = pdfDoc.addPage([jpgImg.width, jpgImg.height]);
             page.drawImage(jpgImg, { x: 0, y: 0, width: jpgImg.width, height: jpgImg.height });
           }
-          bmp.close?.();
         }
 
         if (cancelFlag) throw new Error("CANCELLED");
