@@ -3,13 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7Downloader</title>
-  <meta name="description" content="Unduh video MP4 & audio MP3 tanpa watermark dari TikTok, Instagram, dan Facebook, dilengkapi penghapus latar foto, generator kode QR, dan pembuat stiker." />
+  <title>7Downloader — Download Video TikTok, IG, FB & Alat Media Gratis</title>
+  <meta name="description" content="Unduh video MP4 & audio MP3 tanpa watermark dari TikTok, Instagram, dan Facebook. Lengkap dengan Remove BG, QR Studio, Brat Maker, dan Tools Media/PDF." />
   <link rel="icon" type="image/png" href="/logo.png" />
   <link rel="apple-touch-icon" href="/logo.png" />
   <link rel="stylesheet" href="css/style.css?v=22" />
   <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
   <link rel="stylesheet" href="css/theme-nbl.css?v=9" />
+  <link rel="canonical" href="https://7d-downloader.pages.dev/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="7Downloader — Download Video TikTok, IG, FB & Alat Media Gratis" />
+  <meta property="og:description" content="Unduh video MP4 & audio MP3 tanpa watermark dari TikTok, Instagram, dan Facebook. Lengkap dengan Remove BG, QR Studio, Brat Maker, dan Tools Media/PDF." />
+  <meta property="og:url" content="https://7d-downloader.pages.dev/" />
+  <meta property="og:image" content="https://7d-downloader.pages.dev/logo.png" />
 </head>
 <body>
   <header class="topbar">
@@ -33,6 +39,7 @@
       <button type="button" class="tab-pill" data-tab="removebg" role="tab" aria-selected="false">Remove BG</button>
       <button type="button" class="tab-pill" data-tab="qrstudio" role="tab" aria-selected="false">QR Studio</button>
       <button type="button" class="tab-pill" data-tab="brat" role="tab" aria-selected="false">Brat Maker</button>
+      <button type="button" class="tab-pill" data-tab="tools" role="tab" aria-selected="false">Tools</button>
     </nav>
 
     <div id="adSlot1" class="ad-container empty" data-ad-zone="top-banner"></div>
@@ -204,6 +211,63 @@
       </div>
     </section>
 
+    <!-- WORKSPACE 5: TOOLS (KOMPRES, RESIZE, PDF) -->
+    <section id="tab-tools" class="workspace-card" hidden>
+      <div class="card-header">
+        <h1>Tools Media &amp; PDF</h1>
+        <p>Kompres foto sampai burik, resize gambar, dan gabung PDF langsung di browser tanpa upload ke server.</p>
+      </div>
+      <div class="tools-subtabs">
+        <button type="button" class="tools-subtab active" data-subtab="compress">Kompres Foto</button>
+        <button type="button" class="tools-subtab" data-subtab="resize">Resize Gambar</button>
+        <button type="button" class="tools-subtab" data-subtab="pdf">Gabung PDF</button>
+      </div>
+
+      <div id="sub-compress" class="tools-panel">
+        <label class="tools-label">Pilih Foto</label>
+        <input type="file" id="toolCompInput" accept="image/*" class="tools-input" />
+        <label class="tools-label">Kualitas: <strong id="toolCompQualityVal">60%</strong></label>
+        <input type="range" id="toolCompQuality" min="5" max="100" value="60" class="tools-range" />
+        <label class="tools-label">Format Output</label>
+        <select id="toolCompFormat" class="tools-input">
+          <option value="image/jpeg">JPEG (Paling kompatibel)</option>
+          <option value="image/webp">WebP (Lebih kecil)</option>
+        </select>
+        <button type="button" id="toolCompBtn" class="btn-primary tools-btn">Kompres Sekarang</button>
+        <p id="toolCompInfo" class="tools-info"></p>
+        <img id="toolCompPreview" class="tools-preview" alt="Hasil kompres" hidden />
+        <a id="toolCompDownload" class="btn-secondary tools-btn" hidden>Unduh Hasil</a>
+      </div>
+
+      <div id="sub-resize" class="tools-panel" hidden>
+        <label class="tools-label">Pilih Gambar</label>
+        <input type="file" id="toolResInput" accept="image/*" class="tools-input" />
+        <div class="tools-row">
+          <div>
+            <label class="tools-label">Lebar (px)</label>
+            <input type="number" id="toolResW" min="1" class="tools-input" />
+          </div>
+          <div>
+            <label class="tools-label">Tinggi (px)</label>
+            <input type="number" id="toolResH" min="1" class="tools-input" />
+          </div>
+        </div>
+        <label class="tools-check"><input type="checkbox" id="toolResLock" checked /> Kunci rasio aspek</label>
+        <button type="button" id="toolResBtn" class="btn-primary tools-btn">Resize Sekarang</button>
+        <p id="toolResInfo" class="tools-info"></p>
+        <img id="toolResPreview" class="tools-preview" alt="Hasil resize" hidden />
+        <a id="toolResDownload" class="btn-secondary tools-btn" hidden>Unduh PNG</a>
+      </div>
+
+      <div id="sub-pdf" class="tools-panel" hidden>
+        <label class="tools-label">Pilih 2 atau lebih file PDF (maks. total 25 MB)</label>
+        <input type="file" id="toolPdfInput" accept="application/pdf" multiple class="tools-input" />
+        <button type="button" id="toolPdfBtn" class="btn-primary tools-btn">Gabung &amp; Unduh PDF</button>
+        <p id="toolPdfInfo" class="tools-info"></p>
+      </div>
+    </section>
+
+
     <div id="adSlot2" class="ad-container empty" data-ad-zone="mid-banner"></div>
 
     <section id="adFooterGrid" class="bento-footer-grid empty">
@@ -296,5 +360,6 @@
   <script src="ads.js?v=4"></script>
   <script type="module" src="js/app.js?v=11"></script>
   <script defer src="js/liquid-nav.js?v=8"></script>
+  <script defer src="js/modules/tools.js?v=1"></script>
 </body>
 </html>

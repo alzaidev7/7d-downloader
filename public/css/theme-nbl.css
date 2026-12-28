@@ -592,3 +592,17 @@ details:first-of-type { border-top: 1px solid var(--border) !important; }
   outline: none !important;
   box-shadow: none !important;
 }
+
+/* === TAB TOOLS === */
+.tools-subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+.tools-subtab { padding: 8px 14px; border-radius: 999px; border: 1.5px solid currentColor; background: transparent; color: inherit; cursor: pointer; font-weight: 600; font-size: 0.9rem; opacity: 0.7; }
+.tools-subtab.active { opacity: 1; background: rgba(128,128,128,0.18); }
+.tools-panel { display: flex; flex-direction: column; gap: 10px; }
+.tools-label { font-size: 0.9rem; font-weight: 600; margin-top: 4px; }
+.tools-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid rgba(128,128,128,0.4); background: transparent; color: inherit; }
+.tools-range { width: 100%; }
+.tools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tools-check { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.tools-btn { margin-top: 6px; text-align: center; text-decoration: none; display: inline-block; }
+.tools-info { font-size: 0.88rem; opacity: 0.85; margin: 4px 0; }
+.tools-preview { max-width: 100%; border-radius: 12px; border: 1px solid rgba(128,128,128,0.3); margin-top: 6px; }
