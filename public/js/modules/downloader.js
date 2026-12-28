@@ -206,7 +206,7 @@ async function fetchTikTokClientSide(cleanUrl) {
     } else {
       if (d.hdplay?.startsWith("https://")) {
         links.push({
-          label: "Download MP4 HD (No Watermark)",
+          label: "Download MP4 HD (Iklan)",
           url: d.hdplay,
           quality: "hd",
           type: "mp4",
@@ -214,7 +214,7 @@ async function fetchTikTokClientSide(cleanUrl) {
       }
       if (d.play?.startsWith("https://")) {
         links.push({
-          label: "Download MP4 (Standar)",
+          label: "Download MP4 Standar (No Watermark)",
           url: d.play,
           quality: "sd",
           type: "mp4",

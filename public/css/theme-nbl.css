@@ -573,3 +573,22 @@ details:first-of-type { border-top: 1px solid var(--border) !important; }
   background: rgba(255, 255, 255, 0.92);
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14), 3px 3px 0 #cbd5e1;
 }
+
+/* === FIX INPUT URL DOUBLE BORDER === */
+#dlUrlInput,
+.input-group input[type="url"],
+.input-group input[type="text"] {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+#dlUrlInput:focus,
+#dlUrlInput:focus-visible,
+.input-group input:focus,
+.input-group input:focus-visible {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
