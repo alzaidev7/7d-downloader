@@ -2308,3 +2308,65 @@ html[data-theme="dark"] .nbl-bar .nbl-tab.is-active {
   color: inherit !important;
   stroke: currentColor !important;
 }
+
+/* === SOLID DOCK LENS OVERRIDE === */
+/* Hapus semua warna merah/biru/tosca transparan pada lensa dock bawah */
+.nbl-dock-pill .nbl-liquid-lens,
+.nbl-dock-pill:has(.tab-pill[data-tab="downloader"].active) .nbl-liquid-lens,
+.nbl-dock-pill:has(.tab-pill[data-tab="removebg"].active) .nbl-liquid-lens,
+.nbl-dock-pill:has(.tab-pill[data-tab="qrstudio"].active) .nbl-liquid-lens,
+.nbl-dock-pill:has(.tab-pill[data-tab="brat"].active) .nbl-liquid-lens,
+.nbl-dock-pill:has(.tab-pill[data-tab="tools"].active) .nbl-liquid-lens {
+  background: #18181b !important;
+  border: 1.5px solid #18181b !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+html[data-theme="dark"] .nbl-dock-pill .nbl-liquid-lens,
+html[data-theme="dark"] .nbl-dock-pill:has(.tab-pill[data-tab="downloader"].active) .nbl-liquid-lens,
+html[data-theme="dark"] .nbl-dock-pill:has(.tab-pill[data-tab="removebg"].active) .nbl-liquid-lens,
+html[data-theme="dark"] .nbl-dock-pill:has(.tab-pill[data-tab="qrstudio"].active) .nbl-liquid-lens,
+html[data-theme="dark"] .nbl-dock-pill:has(.tab-pill[data-tab="brat"].active) .nbl-liquid-lens,
+html[data-theme="dark"] .nbl-dock-pill:has(.tab-pill[data-tab="tools"].active) .nbl-liquid-lens {
+  background: #f4f4f5 !important;
+  border: 1.5px solid #f4f4f5 !important;
+  box-shadow: none !important;
+}
+
+/* Teks & ikon tab aktif kontras solid */
+.nbl-dock-pill .tab-pill.active,
+.nbl-dock-pill .tab-pill[data-tab="brat"].active,
+[data-theme="light"] .nbl-dock-pill .tab-pill[data-tab="brat"].active {
+  color: #fafafa !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+html[data-theme="dark"] .nbl-dock-pill .tab-pill.active,
+html[data-theme="dark"] .nbl-dock-pill .tab-pill[data-tab="brat"].active {
+  color: #111113 !important;
+  background: transparent !important;
+  text-shadow: none !important;
+}
+.nbl-dock-pill .tab-pill.active svg,
+.nbl-dock-pill .tab-pill.active .nbl-tab-txt {
+  color: inherit !important;
+  stroke: currentColor !important;
+}
+
+/* Hapus pseudo glow jika ada pada lensa */
+.nbl-dock-pill .nbl-liquid-lens::before,
+.nbl-dock-pill .nbl-liquid-lens::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* Toast brat tanpa background merah transparan */
+.nbl-toast-stack[data-tool="brat"] {
+  --accent: #18181b !important;
+  --accent-soft: #f0f0f2 !important;
+}
+html[data-theme="dark"] .nbl-toast-stack[data-tool="brat"] {
+  --accent: #f4f4f5 !important;
+  --accent-soft: #1e1e22 !important;
+}
