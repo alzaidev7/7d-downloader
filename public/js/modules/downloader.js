@@ -375,25 +375,43 @@ export function initDownloaderModule() {
     }
 
     if (typeof window.trigger7DAdSlot5 === "function") {
-      window.trigger7DAdSlot5();
+      window.trigger7DAdSlot5(true);
     }
 
-    let sec = 15;
-    btnTriggerHd.disabled = true;
-    btnTriggerHd.textContent = `Menyiapkan HD (${sec} detik)...`;
+    if (hdCountdownTimer && typeof hdCountdownTimer.cleanup === "function") {
+      hdCountdownTimer.cleanup();
+    }
 
-    hdCountdownTimer = setInterval(() => {
-      sec -= 1;
-      if (sec > 0) {
-        btnTriggerHd.textContent = `Menyiapkan HD (${sec} detik)...`;
-      } else {
-        clearInterval(hdCountdownTimer);
+    let remainingMs = 15000;
+    let awayStart = document.hidden ? Date.now() : null;
+    btnTriggerHd.disabled = false;
+    btnTriggerHd.textContent = `Tahan di tab sponsor (${Math.ceil(remainingMs / 1000)} dtk)`;
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        awayStart = Date.now();
+        return;
+      }
+      if (awayStart) {
+        remainingMs -= Date.now() - awayStart;
+        awayStart = null;
+      }
+      if (remainingMs <= 0) {
+        document.removeEventListener("visibilitychange", onVisibility);
         hdCountdownTimer = null;
         hdReadyToDownload = true;
         btnTriggerHd.disabled = false;
         btnTriggerHd.textContent = "Unduh MP4 HD Sekarang";
+      } else {
+        btnTriggerHd.disabled = false;
+        btnTriggerHd.textContent = `Buka sponsor lagi (${Math.ceil(remainingMs / 1000)} dtk tersisa)`;
       }
-    }, 1000);
+    };
+
+    document.addEventListener("visibilitychange", onVisibility);
+    hdCountdownTimer = {
+      cleanup: () => document.removeEventListener("visibilitychange", onVisibility),
+    };
   });
 
   function renderDownloadResult(data) {
