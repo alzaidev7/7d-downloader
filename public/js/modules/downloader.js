@@ -760,7 +760,9 @@ export function initDownloaderModule() {
     try {
       let data = null;
 
-      if (cleanUrl.includes("tiktok.com")) {
+      let parsedHost = "";
+      try { parsedHost = new URL(cleanUrl).hostname.toLowerCase(); } catch {}
+      if (parsedHost === "tiktok.com" || parsedHost.endsWith(".tiktok.com")) {
         data = await fetchTikTokClientSide(cleanUrl);
       }
 
@@ -769,8 +771,13 @@ export function initDownloaderModule() {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ url: cleanUrl }),
+          signal: AbortSignal.timeout(15000),
         });
-        data = await res.json();
+        try {
+          data = await res.json();
+        } catch {
+          throw new Error("Respons server tidak valid. Coba beberapa saat lagi.");
+        }
         if (!res.ok || !data?.ok) {
           throw new Error(data?.error || "Gagal mengambil tautan media.");
         }

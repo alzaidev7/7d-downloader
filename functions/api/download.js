@@ -4,6 +4,43 @@ const ALLOWED_HOSTS = new Set([
   "facebook.com", "www.facebook.com", "m.facebook.com", "fb.watch",
 ]);
 
+const REDIRECT_ALLOWED_SUFFIXES = [
+  "tiktok.com",
+  "instagram.com",
+  "cdninstagram.com",
+  "facebook.com",
+  "fb.watch",
+  "fbcdn.net",
+  "eeinstagram.com",
+  "kkinstagram.com",
+];
+
+function isAllowedRedirectHost(hostname) {
+  const host = String(hostname || "").toLowerCase();
+  return REDIRECT_ALLOWED_SUFFIXES.some(
+    (suffix) => host === suffix || host.endsWith(`.${suffix}`)
+  );
+}
+
+async function fetchWithSafeRedirect(startUrl, options = {}, maxRedirects = 3) {
+  let currentUrl = startUrl;
+  for (let i = 0; i <= maxRedirects; i++) {
+    const res = await fetch(currentUrl, { ...options, redirect: "manual" });
+    if (res.status >= 300 && res.status < 400) {
+      const location = res.headers.get("Location");
+      if (!location) return res;
+      const nextUrl = new URL(location, currentUrl);
+      if (nextUrl.protocol !== "https:" || !isAllowedRedirectHost(nextUrl.hostname)) {
+        throw new Error("Redirect host not allowed");
+      }
+      currentUrl = nextUrl.toString();
+      continue;
+    }
+    return res;
+  }
+  throw new Error("Too many redirects");
+}
+
 function parseAllowedUrl(raw) {
   const text = String(raw || "").trim();
   if (!text) return null;
@@ -44,8 +81,7 @@ function formatDuration(sec) {
 }
 
 async function fetchFacebookDirect(fullUrl) {
-  const res = await fetch(fullUrl, {
-    redirect: "follow",
+  const res = await fetchWithSafeRedirect(fullUrl, {
     signal: AbortSignal.timeout(8000),
     headers: {
       "User-Agent":
@@ -114,9 +150,10 @@ async function fetchInstagramEmbedCarousel(shortcode) {
 
   for (const target of embedUrls) {
     try {
-      const res = await fetch(target, {
-        redirect: "follow",
-        signal: AbortSignal.timeout(8000), headers, signal: AbortSignal.timeout(8000) });
+      const res = await fetchWithSafeRedirect(target, {
+        headers,
+        signal: AbortSignal.timeout(8000),
+      });
       if (!res.ok) continue;
       const html = await res.text();
 
@@ -182,8 +219,8 @@ async function fetchInstagramViaInstaFix(shortcode, kind) {
   for (const base of hosts) {
     try {
       const target = `${base}/${kind}/${shortcode}/`;
-      const res = await fetch(target, {
-        redirect: "follow",
+      const res = await fetchWithSafeRedirect(target, {
+        signal: AbortSignal.timeout(8000),
         headers: {
           "User-Agent": "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)",
           "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -292,7 +329,15 @@ export async function onRequestPost(context) {
   const { request, env } = context;
 
   try {
-    const body = await request.json();
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return Response.json(
+        { ok: false, error: "Format permintaan JSON tidak valid." },
+        { status: 400 }
+      );
+    }
     const parsed = parseAllowedUrl(body?.url);
 
     if (!parsed) {
@@ -349,8 +394,6 @@ export async function onRequestPost(context) {
               links,
             };
           }
-        } else if (json?.detail) {
-          upstreamError = ` (${String(json.detail).replace(/^YouTube:\s*/i, "")})`;
         }
       } catch {
         // Lanjut ke jalur cadangan
