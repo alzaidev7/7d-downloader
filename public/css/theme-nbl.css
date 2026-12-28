@@ -2323,3 +2323,24 @@ html[data-theme="dark"] .brat-theme-btn.active {
   border-color: #f4f4f5 !important;
   box-shadow: 2px 2px 0 #000000 !important;
 }
+
+
+/* fix: more-sheet scroll & pull-to-refresh */
+.nbl-more-sheet {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+.nbl-sheet-handle,
+.nbl-sheet-head {
+  flex: 0 0 auto;
+  touch-action: none;
+}
+.nbl-sheet-groups {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}

@@ -419,9 +419,7 @@
     sheet.addEventListener("touchstart", (e) => {
       if (!isSheetOpen() || e.touches.length !== 1) return;
       const onHandle = e.target.closest(".nbl-sheet-handle, .nbl-sheet-head");
-      const groups = sheet.querySelector(".nbl-sheet-groups");
-      const atTop = groups ? groups.scrollTop <= 0 : sheet.scrollTop <= 0;
-      if (!onHandle && !atTop) return;
+      if (!onHandle) return;
       startY = e.touches[0].clientY;
       currentY = startY;
       dragging = true;
