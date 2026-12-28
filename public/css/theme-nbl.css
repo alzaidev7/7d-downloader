@@ -1883,3 +1883,21 @@ html[data-theme="dark"] .tools-standalone .tl-chip.active {
 .cw-light-slider::-moz-range-thumb {
   background: #3b82f6 !important;
 }
+
+/* === STAGE 2 NOTICE & TEXTAREA === */
+.tools-standalone .tl-notice {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border: 1.5px solid #b45309;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--tl-ink);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.tools-standalone textarea.tl-input {
+  resize: vertical;
+  min-height: 84px;
+  font-family: inherit;
+  line-height: 1.45;
+}

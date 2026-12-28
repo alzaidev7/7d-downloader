@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="/logo.png?v=2" />
   <link rel="stylesheet" href="/css/style.css?v=22" />
   <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
-  <link rel="stylesheet" href="/css/theme-nbl.css?v=26" />
+  <link rel="stylesheet" href="/css/theme-nbl.css?v=27" />
   <link rel="canonical" href="https://7d-downloader.pages.dev/kompres-foto/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Kompres Foto Online & Target KB | 7Downloader" />
@@ -503,6 +503,210 @@
       </div>
     </section>
 
+    <!-- WORKSPACE: PAS FOTO -->
+    <section id="tab-pas-foto" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>Pas Foto</h1>
+        <p>Ganti latar merah/biru dan susun ukuran 3×4 atau 4×6 siap cetak (300 DPI).</p>
+      </div>
+      <div class="tools-panel">
+        <input type="file" id="pfInput" accept="image/*" class="tl-file-hidden" />
+        <div id="pfEmpty" class="tl-dropzone">
+          <button type="button" id="pfPickBtn" class="tl-cta-pick">Pilih Foto</button>
+          <button type="button" id="pfOpenRmbgBtn" class="tl-link-btn">Hapus BG Dulu (Remove BG)</button>
+          <p class="tl-hint">Gunakan PNG transparan hasil Remove BG agar latar rapi • Maks. 10 MB</p>
+        </div>
+        <div id="pfStage" class="tl-stage is-hidden">
+          <div class="tl-preview-box">
+            <canvas id="pfCanvas" class="tl-thumb"></canvas>
+          </div>
+          <div class="tl-field">
+            <div class="tl-label"><span>Warna Latar</span></div>
+            <div class="tl-chips tl-chips-2" id="pfBgChips">
+              <button type="button" class="tl-chip active" data-bg="#db1514">Merah</button>
+              <button type="button" class="tl-chip" data-bg="#0066cc">Biru</button>
+            </div>
+            <input type="color" id="pfBgColor" value="#db1514" class="tl-color" aria-label="Warna latar custom" />
+          </div>
+          <div class="tl-grid-2">
+            <div class="tl-field">
+              <div class="tl-label"><span>Ukuran</span></div>
+              <div class="tl-chips tl-chips-2" id="pfSizeChips">
+                <button type="button" class="tl-chip active" data-size="3x4">3×4</button>
+                <button type="button" class="tl-chip" data-size="4x6">4×6</button>
+              </div>
+            </div>
+            <div class="tl-field">
+              <div class="tl-label"><span>Susunan</span></div>
+              <div class="tl-chips tl-chips-2" id="pfLayoutChips">
+                <button type="button" class="tl-chip active" data-layout="single">Satuan</button>
+                <button type="button" class="tl-chip" data-layout="4r">Lembar 4R</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="pfChangeBtn" class="tl-link-btn">Ganti Foto</button>
+          <p id="pfError" class="tl-error is-hidden"></p>
+          <p id="pfInfo" class="tl-result-info"></p>
+          <a id="pfDownload" href="#" class="tl-cta">Unduh Pas Foto (PNG)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE: LINK WHATSAPP -->
+    <section id="tab-link-wa" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>Link WhatsApp</h1>
+        <p>Buat tautan chat WhatsApp (wa.me) dengan pesan otomatis siap dibagikan.</p>
+      </div>
+      <div class="tools-panel">
+        <div class="tl-field">
+          <label class="tl-label" for="waPhone">Nomor WhatsApp</label>
+          <input type="tel" id="waPhone" class="tl-input" placeholder="081234567890" />
+        </div>
+        <div class="tl-field">
+          <label class="tl-label" for="waMessage">Pesan Otomatis (opsional)</label>
+          <textarea id="waMessage" rows="3" class="tl-input" placeholder="Halo, saya ingin bertanya..."></textarea>
+        </div>
+        <button type="button" id="waGenBtn" class="tl-cta">Buat Link WhatsApp</button>
+        <p id="waError" class="tl-error is-hidden"></p>
+        <div id="waResult" class="tl-stage is-hidden">
+          <input type="text" id="waLinkOutput" class="tl-input" readonly />
+          <div class="tl-grid-2">
+            <button type="button" id="waCopyBtn" class="tl-cta-outline">Salin Link</button>
+            <a id="waOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="tl-cta">Buka WA</a>
+          </div>
+          <p id="waInfo" class="tl-result-info"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE: OCR (TESSERACT.JS) -->
+    <section id="tab-ocr" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>OCR (Foto ke Teks)</h1>
+        <p>Ekstrak teks Bahasa Indonesia &amp; Inggris dari gambar memakai Tesseract.js lokal.</p>
+      </div>
+      <div class="tools-panel">
+        <input type="file" id="ocrInput" accept="image/*" class="tl-file-hidden" />
+        <div id="ocrEmpty" class="tl-dropzone">
+          <button type="button" id="ocrPickBtn" class="tl-cta-pick">Pilih Foto</button>
+          <p class="tl-hint">JPG, PNG, WebP • Maks. 10 MB • Model dimuat saat proses</p>
+        </div>
+        <div id="ocrStage" class="tl-stage is-hidden">
+          <div class="tl-preview-box">
+            <img id="ocrPreview" class="tl-thumb" alt="Preview OCR" />
+          </div>
+          <div class="tl-field">
+            <div class="tl-label"><span>Bahasa Teks</span></div>
+            <div class="tl-chips tl-chips-3" id="ocrLangChips">
+              <button type="button" class="tl-chip active" data-lang="ind+eng">ID + EN</button>
+              <button type="button" class="tl-chip" data-lang="ind">ID</button>
+              <button type="button" class="tl-chip" data-lang="eng">EN</button>
+            </div>
+          </div>
+          <div class="tl-action-row">
+            <button type="button" id="ocrRunBtn" class="tl-cta">Baca Teks</button>
+            <button type="button" id="ocrCancelBtn" class="tl-cta-cancel is-hidden">Batal</button>
+          </div>
+          <button type="button" id="ocrChangeBtn" class="tl-link-btn">Ganti Foto</button>
+          <div id="ocrProgress" class="tl-progress is-hidden">
+            <div class="tl-progress-track"><div id="ocrProgressBar" class="tl-progress-bar"></div></div>
+            <span id="ocrProgressText" class="tl-progress-text">Memproses...</span>
+          </div>
+          <p id="ocrError" class="tl-error is-hidden"></p>
+          <textarea id="ocrOutput" rows="6" class="tl-input" placeholder="Hasil teks akan muncul di sini..."></textarea>
+          <div class="tl-grid-2">
+            <button type="button" id="ocrCopyBtn" class="tl-cta-outline">Salin Teks</button>
+            <button type="button" id="ocrDownloadBtn" class="tl-cta-outline is-hidden">Unduh .TXT</button>
+          </div>
+          <p id="ocrInfo" class="tl-result-info"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE: VIDEO KE MP3 (FFMPEG.WASM) -->
+    <section id="tab-video-mp3" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>Video ke MP3</h1>
+        <p>Ubah file video pendek menjadi audio MP3 langsung di browser (ffmpeg.wasm).</p>
+      </div>
+      <div class="tools-panel">
+        <input type="file" id="v2mInput" accept="video/*" class="tl-file-hidden" />
+        <div id="v2mEmpty" class="tl-dropzone">
+          <button type="button" id="v2mPickBtn" class="tl-cta-pick">Pilih File Video</button>
+          <p class="tl-hint">MP4, WebM, MOV • Maks. 25 MB • ffmpeg.wasm dimuat saat proses</p>
+        </div>
+        <div id="v2mStage" class="tl-stage is-hidden">
+          <div class="tl-pdf-row">
+            <div class="tl-pdf-meta">
+              <strong id="v2mFileName">video.mp4</strong>
+              <span id="v2mFileMeta">-</span>
+            </div>
+            <button type="button" id="v2mChangeBtn" class="tl-link-btn">Ganti</button>
+          </div>
+          <div class="tl-field">
+            <div class="tl-label"><span>Bitrate Audio</span></div>
+            <div class="tl-chips tl-chips-3" id="v2mBitrateChips">
+              <button type="button" class="tl-chip" data-bitrate="96k">96 kbps</button>
+              <button type="button" class="tl-chip active" data-bitrate="128k">128 kbps</button>
+              <button type="button" class="tl-chip" data-bitrate="192k">192 kbps</button>
+            </div>
+          </div>
+          <div class="tl-action-row">
+            <button type="button" id="v2mRunBtn" class="tl-cta">Konversi ke MP3</button>
+            <button type="button" id="v2mCancelBtn" class="tl-cta-cancel is-hidden">Batal</button>
+          </div>
+          <div id="v2mProgress" class="tl-progress is-hidden">
+            <div class="tl-progress-track"><div id="v2mProgressBar" class="tl-progress-bar"></div></div>
+            <span id="v2mProgressText" class="tl-progress-text">Memproses...</span>
+          </div>
+          <p id="v2mError" class="tl-error is-hidden"></p>
+          <p id="v2mInfo" class="tl-result-info"></p>
+          <a id="v2mDownload" class="tl-cta-outline is-hidden">Unduh MP3</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE: KOMPRES PDF -->
+    <section id="tab-kompres-pdf" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>Kompres PDF</h1>
+        <p>Optimalkan struktur &amp; bersihkan metadata PDF langsung di browser.</p>
+      </div>
+      <div class="tools-panel">
+        <div class="tl-notice">
+          <strong>Catatan:</strong> Hasil kompres PDF di browser <strong>terbatas</strong>. PDF berbasis teks berantakan biasanya mengecil, tetapi PDF hasil scan/gambar tebal umumnya hanya turun sedikit.
+        </div>
+        <input type="file" id="cpInput" accept="application/pdf" class="tl-file-hidden" />
+        <div id="cpEmpty" class="tl-dropzone">
+          <button type="button" id="cpPickBtn" class="tl-cta-pick">Pilih File PDF</button>
+          <p class="tl-hint">Maksimal 25 MB • Diproses lokal di perangkat</p>
+        </div>
+        <div id="cpStage" class="tl-stage is-hidden">
+          <div class="tl-pdf-row">
+            <div class="tl-pdf-meta">
+              <strong id="cpFileName">dokumen.pdf</strong>
+              <span id="cpFileMeta">-</span>
+            </div>
+            <button type="button" id="cpChangeBtn" class="tl-link-btn">Ganti</button>
+          </div>
+          <div class="tl-action-row">
+            <button type="button" id="cpRunBtn" class="tl-cta">Optimalkan PDF</button>
+            <button type="button" id="cpCancelBtn" class="tl-cta-cancel is-hidden">Batal</button>
+          </div>
+          <div id="cpProgress" class="tl-progress is-hidden">
+            <div class="tl-progress-track"><div id="cpProgressBar" class="tl-progress-bar"></div></div>
+            <span id="cpProgressText" class="tl-progress-text">Memproses...</span>
+          </div>
+          <p id="cpError" class="tl-error is-hidden"></p>
+          <p id="cpInfo" class="tl-result-info"></p>
+          <a id="cpDownload" class="tl-cta-outline is-hidden">Unduh PDF</a>
+        </div>
+      </div>
+    </section>
+
+
+
 
     <section class="faq-section" style="margin-top: 24px;">
       <h2 style="text-align: left; font-size: 1rem; margin-bottom: 12px;">Informasi &amp; Pertanyaan Umum</h2>
@@ -591,9 +795,11 @@
 
   <script src="ads.js?v=4"></script>
   <script type="module" src="/js/app.js?v=11"></script>
-  <script defer src="/js/liquid-nav.js?v=14"></script>
+  <script defer src="/js/liquid-nav.js?v=15"></script>
   <script defer src="/js/modules/tools.js?v=8"></script>
   <script defer src="/js/modules/stage1.js?v=1"></script>
+  <script defer src="/js/modules/color-wheel.js?v=2"></script>
+  <script defer src="/js/modules/stage2.js?v=1"></script>
   <script>
     window.addEventListener("DOMContentLoaded", function () {
       if (typeof window.__7dActivateTab === "function") {
@@ -601,6 +807,5 @@
       }
     });
   </script>
-  <script defer src="/js/modules/color-wheel.js?v=2"></script>
 </body>
 </html>
