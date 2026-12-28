@@ -586,7 +586,7 @@ details:first-of-type { border-top: 1px solid var(--border) !important; }
 }
 
 /* === TAB TOOLS (NEO-BRUTALISM) === */
-:is(#tab-kompres, #tab-pdf) {
+.tools-standalone {
   --tl-ink: #111827;
   --tl-bg: #ffffff;
   --tl-bg-soft: #f3f4f6;
@@ -596,7 +596,7 @@ details:first-of-type { border-top: 1px solid var(--border) !important; }
   --tl-shadow: 3px 3px 0 #111827;
   --tl-shadow-sm: 2px 2px 0 #111827;
 }
-html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
+html[data-theme="dark"] .tools-standalone {
   --tl-ink: #f3f4f6;
   --tl-bg: #111827;
   --tl-bg-soft: #1f2937;
@@ -607,19 +607,19 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
   --tl-shadow-sm: 2px 2px 0 #000000;
 }
 
-:is(#tab-kompres, #tab-pdf) .is-hidden,
-:is(#tab-kompres, #tab-pdf) .tl-file-hidden {
+.tools-standalone .is-hidden,
+.tools-standalone .tl-file-hidden {
   display: none !important;
 }
 
 /* Sub-tab brutalism */
-:is(#tab-kompres, #tab-pdf) .tools-subtabs {
+.tools-standalone .tools-subtabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin: 16px 0 20px;
 }
-:is(#tab-kompres, #tab-pdf) .tools-subtab {
+.tools-standalone .tools-subtab {
   min-width: 0;
   padding: 10px 6px;
   border: var(--tl-border);
@@ -633,7 +633,7 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
   box-shadow: var(--tl-shadow-sm);
   transition: transform 100ms ease, box-shadow 100ms ease, background 120ms ease;
 }
-:is(#tab-kompres, #tab-pdf) .tools-subtab.active {
+.tools-standalone .tools-subtab.active {
   background: var(--tl-accent);
   color: var(--tl-accent-text);
   transform: translate(1px, 1px);
@@ -641,7 +641,7 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
 }
 
 /* Dropzone awal */
-:is(#tab-kompres, #tab-pdf) .tl-dropzone {
+.tools-standalone .tl-dropzone {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -653,7 +653,7 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
   border: 2px dashed var(--tl-ink);
   background: var(--tl-bg-soft);
 }
-:is(#tab-kompres, #tab-pdf) .tl-cta-pick {
+.tools-standalone .tl-cta-pick {
   min-width: 210px;
   padding: 14px 26px;
   border: var(--tl-border);
@@ -665,15 +665,15 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
   cursor: pointer;
   box-shadow: var(--tl-shadow);
 }
-:is(#tab-kompres, #tab-pdf) .tl-cta-pick:active,
-:is(#tab-kompres, #tab-pdf) .tl-cta:active,
-:is(#tab-kompres, #tab-pdf) .tl-cta-outline:active,
-:is(#tab-kompres, #tab-pdf) .tl-chip:active,
-:is(#tab-kompres, #tab-pdf) .tl-link-btn:active {
+.tools-standalone .tl-cta-pick:active,
+.tools-standalone .tl-cta:active,
+.tools-standalone .tl-cta-outline:active,
+.tools-standalone .tl-chip:active,
+.tools-standalone .tl-link-btn:active {
   transform: translate(2px, 2px);
   box-shadow: 0 0 0 var(--tl-ink);
 }
-:is(#tab-kompres, #tab-pdf) .tl-hint {
+.tools-standalone .tl-hint {
   margin: 0;
   font-size: 0.82rem;
   font-weight: 600;
@@ -681,12 +681,12 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
 }
 
 /* Preview card */
-:is(#tab-kompres, #tab-pdf) .tl-stage {
+.tools-standalone .tl-stage {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
-:is(#tab-kompres, #tab-pdf) .tl-preview-card {
+.tools-standalone .tl-preview-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -697,7 +697,7 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
   background: var(--tl-bg-soft);
   box-shadow: var(--tl-shadow);
 }
-:is(#tab-kompres, #tab-pdf) .tl-preview-box {
+.tools-standalone .tl-preview-box {
   position: relative;
   width: 100%;
   display: flex;
@@ -709,13 +709,13 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
   overflow: hidden;
   background: var(--tl-bg);
 }
-:is(#tab-kompres, #tab-pdf) .tl-thumb {
+.tools-standalone .tl-thumb {
   width: 100%;
   max-height: 360px;
   object-fit: contain;
   display: block;
 }
-:is(#tab-kompres, #tab-pdf) .tl-badge {
+.tools-standalone .tl-badge {
   position: absolute;
   top: 8px;
   left: 8px;
@@ -728,29 +728,29 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
   font-weight: 800;
   text-transform: uppercase;
 }
-:is(#tab-kompres, #tab-pdf) .tl-file-caption {
+.tools-standalone .tl-file-caption {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 2px;
 }
-:is(#tab-kompres, #tab-pdf) .tl-file-caption strong {
+.tools-standalone .tl-file-caption strong {
   font-size: 0.9rem;
   word-break: break-all;
 }
-:is(#tab-kompres, #tab-pdf) .tl-file-caption span {
+.tools-standalone .tl-file-caption span {
   font-size: 0.8rem;
   font-weight: 600;
   opacity: 0.78;
 }
-:is(#tab-kompres, #tab-pdf) .tl-preview-actions {
+.tools-standalone .tl-preview-actions {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
   justify-content: center;
 }
-:is(#tab-kompres, #tab-pdf) .tl-link-btn {
+.tools-standalone .tl-link-btn {
   padding: 7px 14px;
   border: var(--tl-border);
   border-radius: 8px;
@@ -763,34 +763,34 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
 }
 
 /* Controls & chip selector */
-:is(#tab-kompres, #tab-pdf) .tl-controls {
+.tools-standalone .tl-controls {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-:is(#tab-kompres, #tab-pdf) .tl-grid-2 {
+.tools-standalone .tl-grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-:is(#tab-kompres, #tab-pdf) .tl-field {
+.tools-standalone .tl-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
-:is(#tab-kompres, #tab-pdf) .tl-label {
+.tools-standalone .tl-label {
   display: flex;
   justify-content: space-between;
   font-size: 0.84rem;
   font-weight: 800;
 }
-:is(#tab-kompres, #tab-pdf) .tl-chips {
+.tools-standalone .tl-chips {
   display: grid;
   gap: 8px;
 }
-:is(#tab-kompres, #tab-pdf) .tl-chips-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-:is(#tab-kompres, #tab-pdf) .tl-chips-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-:is(#tab-kompres, #tab-pdf) .tl-chip {
+.tools-standalone .tl-chips-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.tools-standalone .tl-chips-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tools-standalone .tl-chip {
   padding: 10px 4px;
   border: var(--tl-border);
   border-radius: 8px;
@@ -801,13 +801,13 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
   cursor: pointer;
   box-shadow: var(--tl-shadow-sm);
 }
-:is(#tab-kompres, #tab-pdf) .tl-chip.active {
+.tools-standalone .tl-chip.active {
   background: var(--tl-accent);
   color: var(--tl-accent-text);
   transform: translate(1px, 1px);
   box-shadow: 1px 1px 0 var(--tl-ink);
 }
-:is(#tab-kompres, #tab-pdf) .tl-input {
+.tools-standalone .tl-input {
   width: 100%;
   box-sizing: border-box;
   padding: 10px 12px;
@@ -820,12 +820,12 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
   outline: none !important;
   box-shadow: var(--tl-shadow-sm) !important;
 }
-:is(#tab-kompres, #tab-pdf) .tl-range,
-:is(#tab-kompres, #tab-pdf) input[type="checkbox"] {
+.tools-standalone .tl-range,
+.tools-standalone input[type="checkbox"] {
   accent-color: var(--tl-accent);
   cursor: pointer;
 }
-:is(#tab-kompres, #tab-pdf) .tl-check {
+.tools-standalone .tl-check {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -834,8 +834,8 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
 }
 
 /* Tombol aksi */
-:is(#tab-kompres, #tab-pdf) .tl-cta,
-:is(#tab-kompres, #tab-pdf) .tl-cta-outline {
+.tools-standalone .tl-cta,
+.tools-standalone .tl-cta-outline {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -851,34 +851,34 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
   cursor: pointer;
   box-shadow: var(--tl-shadow);
 }
-:is(#tab-kompres, #tab-pdf) .tl-cta {
+.tools-standalone .tl-cta {
   background: var(--tl-accent);
   color: var(--tl-accent-text);
 }
-:is(#tab-kompres, #tab-pdf) .tl-cta:disabled {
+.tools-standalone .tl-cta:disabled {
   opacity: 0.45;
   cursor: not-allowed;
   box-shadow: none;
 }
-:is(#tab-kompres, #tab-pdf) .tl-cta-outline {
+.tools-standalone .tl-cta-outline {
   background: var(--tl-bg);
   color: var(--tl-ink);
 }
-:is(#tab-kompres, #tab-pdf) .tl-result-info {
+.tools-standalone .tl-result-info {
   margin: 0;
   text-align: center;
   font-size: 0.86rem;
   font-weight: 800;
 }
-:is(#tab-kompres, #tab-pdf) .tl-result-info:empty { display: none; }
+.tools-standalone .tl-result-info:empty { display: none; }
 
 /* PDF list brutalism */
-:is(#tab-kompres, #tab-pdf) .tl-pdf-list {
+.tools-standalone .tl-pdf-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-:is(#tab-kompres, #tab-pdf) .tl-pdf-row {
+.tools-standalone .tl-pdf-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -889,23 +889,23 @@ html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
   background: var(--tl-bg-soft);
   box-shadow: var(--tl-shadow-sm);
 }
-:is(#tab-kompres, #tab-pdf) .tl-pdf-meta {
+.tools-standalone .tl-pdf-meta {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-:is(#tab-kompres, #tab-pdf) .tl-pdf-meta strong {
+.tools-standalone .tl-pdf-meta strong {
   font-size: 0.86rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-:is(#tab-kompres, #tab-pdf) .tl-pdf-meta span {
+.tools-standalone .tl-pdf-meta span {
   font-size: 0.78rem;
   font-weight: 600;
   opacity: 0.75;
 }
-:is(#tab-kompres, #tab-pdf) .tl-pdf-del {
+.tools-standalone .tl-pdf-del {
   flex-shrink: 0;
   width: 30px;
   height: 30px;
@@ -927,13 +927,13 @@ html[data-theme="dark"] .tab-pill[data-tab="tools"].active { color: #60a5fa !imp
 }
 
 /* === FIX PREVIEW BOX OVERFLOW === */
-:is(#tab-kompres, #tab-pdf) .tl-preview-box {
+.tools-standalone .tl-preview-box {
   height: 320px !important;
   padding: 8px;
   box-sizing: border-box;
   overflow: hidden !important;
 }
-:is(#tab-kompres, #tab-pdf) .tl-thumb {
+.tools-standalone .tl-thumb {
   width: auto !important;
   height: auto !important;
   max-width: 100% !important;
@@ -1142,7 +1142,7 @@ html[data-theme="dark"] .nbl-sheet-card.is-active {
   opacity: 0.78;
 }
 
-/* 5. Pastikan style #tab-tools berlaku juga ke #tab-kompres & #tab-pdf */
+/* 5. Pastikan style .tools-standalone berlaku juga ke #tab-kompres & #tab-pdf */
 #tab-kompres, #tab-pdf {
   --tl-ink: #111827;
   --tl-bg: #ffffff;
@@ -1339,4 +1339,194 @@ html[data-theme="dark"] .tools-standalone {
   height: auto;
   touch-action: none;
   cursor: crosshair;
+}
+
+/* === STAGE 1 BRUTAL + NEUMO + LIQUID === */
+.tools-standalone {
+  --tl-ink: #0f172a;
+  --tl-bg: rgba(255, 255, 255, 0.88);
+  --tl-bg-soft: #eef2f6;
+  --tl-accent: #2563eb;
+  --tl-accent-2: #3b82f6;
+  --tl-accent-text: #ffffff;
+  --tl-border: 2px solid #0f172a;
+  --tl-shadow: 4px 4px 0 #0f172a, 8px 10px 22px rgba(15, 23, 42, 0.14);
+  --tl-shadow-sm: 2px 2px 0 #0f172a, 4px 6px 12px rgba(15, 23, 42, 0.10);
+  --tl-neumo-in: inset 3px 3px 6px rgba(15, 23, 42, 0.08), inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+  --tl-glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+html[data-theme="dark"] .tools-standalone {
+  --tl-ink: #f8fafc;
+  --tl-bg: rgba(17, 24, 39, 0.82);
+  --tl-bg-soft: #1e293b;
+  --tl-accent: #60a5fa;
+  --tl-accent-2: #3b82f6;
+  --tl-accent-text: #0b1220;
+  --tl-border: 2px solid rgba(248, 250, 252, 0.88);
+  --tl-shadow: 4px 4px 0 #000000, 8px 12px 26px rgba(0, 0, 0, 0.45);
+  --tl-shadow-sm: 2px 2px 0 #000000, 4px 6px 14px rgba(0, 0, 0, 0.35);
+  --tl-neumo-in: inset 3px 3px 7px rgba(0, 0, 0, 0.38), inset -2px -2px 5px rgba(255, 255, 255, 0.05);
+  --tl-glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Dropzone: Neumorphism cekung + border brutalism */
+.tools-standalone .tl-dropzone {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 14px !important;
+  padding: 36px 18px !important;
+  margin-top: 8px !important;
+  border-radius: 18px !important;
+  border: 2px dashed var(--tl-ink) !important;
+  background: var(--tl-bg-soft) !important;
+  box-shadow: var(--tl-neumo-in) !important;
+}
+
+/* Tombol utama: Brutalism + Liquid Glass gradient */
+.tools-standalone .tl-cta-pick,
+.tools-standalone .tl-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 280px;
+  min-height: 50px !important;
+  padding: 13px 24px !important;
+  border: var(--tl-border) !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, var(--tl-accent-2), var(--tl-accent)) !important;
+  color: var(--tl-accent-text) !important;
+  font-size: 0.98rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--tl-shadow), var(--tl-glass-shine) !important;
+  transition: transform 120ms ease, box-shadow 120ms ease !important;
+}
+.tools-standalone .tl-cta {
+  max-width: 100% !important;
+}
+
+/* Tombol outline: Glass + Neumorphism */
+.tools-standalone .tl-cta-outline,
+.tools-standalone .tl-link-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 44px !important;
+  padding: 10px 16px !important;
+  border: var(--tl-border) !important;
+  border-radius: 12px !important;
+  background: var(--tl-bg) !important;
+  color: var(--tl-ink) !important;
+  font-size: 0.9rem !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  backdrop-filter: blur(10px);
+  box-shadow: var(--tl-shadow-sm), var(--tl-glass-shine) !important;
+  transition: transform 120ms ease, box-shadow 120ms ease !important;
+}
+.tools-standalone .tl-cta-outline {
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.tools-standalone .tl-cta-pick:active,
+.tools-standalone .tl-cta:active,
+.tools-standalone .tl-cta-outline:active,
+.tools-standalone .tl-link-btn:active,
+.tools-standalone .tl-chip:active {
+  transform: translate(2px, 2px) !important;
+  box-shadow: 0 0 0 var(--tl-ink), var(--tl-glass-shine) !important;
+}
+
+/* Card preview, PDF row, dan Signature canvas */
+.tools-standalone .tl-stage {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+}
+.tools-standalone .tl-preview-card,
+.tools-standalone .tl-pdf-row {
+  border: var(--tl-border) !important;
+  border-radius: 14px !important;
+  background: var(--tl-bg-soft) !important;
+  box-shadow: var(--tl-shadow-sm), var(--tl-glass-shine) !important;
+}
+.tools-standalone .tl-preview-box {
+  border: var(--tl-border) !important;
+  border-radius: 12px !important;
+  background: var(--tl-bg) !important;
+  box-shadow: var(--tl-neumo-in) !important;
+}
+.tools-standalone .tl-sig-wrap {
+  border: var(--tl-border) !important;
+  border-radius: 14px !important;
+  margin-bottom: 14px !important;
+  box-shadow: var(--tl-shadow-sm) !important;
+}
+
+/* Grid, field, chip, dan input */
+.tools-standalone .tl-grid-2 {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px !important;
+  margin-bottom: 12px !important;
+}
+.tools-standalone .tl-field {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+}
+.tools-standalone .tl-label {
+  display: flex !important;
+  justify-content: space-between !important;
+  font-size: 0.84rem !important;
+  font-weight: 800 !important;
+}
+.tools-standalone .tl-input {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 10px 12px !important;
+  border: var(--tl-border) !important;
+  border-radius: 10px !important;
+  background: var(--tl-bg) !important;
+  color: var(--tl-ink) !important;
+  font-weight: 700 !important;
+  box-shadow: var(--tl-neumo-in) !important;
+}
+.tools-standalone .tl-chips {
+  display: grid !important;
+  gap: 8px !important;
+}
+.tools-standalone .tl-chip {
+  padding: 10px 6px !important;
+  border: var(--tl-border) !important;
+  border-radius: 10px !important;
+  background: var(--tl-bg) !important;
+  color: var(--tl-ink) !important;
+  font-weight: 800 !important;
+  box-shadow: var(--tl-shadow-sm), var(--tl-glass-shine) !important;
+  cursor: pointer !important;
+}
+.tools-standalone .tl-chip.active {
+  background: linear-gradient(135deg, var(--tl-accent-2), var(--tl-accent)) !important;
+  color: var(--tl-accent-text) !important;
+}
+.tools-standalone .tl-color {
+  height: 44px !important;
+  border-radius: 10px !important;
+  box-shadow: var(--tl-shadow-sm) !important;
+}
+.tools-standalone .tl-hint {
+  margin: 0 !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  opacity: 0.78 !important;
 }
