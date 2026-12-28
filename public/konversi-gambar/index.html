@@ -7,6 +7,16 @@
   <meta name="description" content="Ubah format foto JPG, PNG, dan WebP langsung di browser tanpa upload." />
   <link rel="icon" type="image/png" href="/logo.png?v=2" />
   <link rel="apple-touch-icon" href="/logo.png?v=2" />
+    <script id="7d-theme-boot">
+    (function () {
+      try {
+        var t = localStorage.getItem("7d_theme") || localStorage.getItem("theme") || localStorage.getItem("7d_theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/css/style.css?v=22" />
   <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
   <link rel="stylesheet" href="/css/theme-nbl.css?v=32" />
@@ -45,7 +55,7 @@
     <div id="adSlot1" class="ad-container empty" data-ad-zone="top-banner"></div>
 
     <!-- WORKSPACE 1: MEDIA DOWNLOADER -->
-    <section id="tab-downloader" class="workspace-card">
+    <section id="tab-downloader" class="workspace-card hidden">
       <div class="card-header">
         <h1>Media Downloader</h1>
         <p>Simpan video MP4 dan audio MP3 tanpa watermark dari TikTok, Instagram, atau Facebook.</p>
@@ -394,7 +404,7 @@
     </section>
 
     <!-- WORKSPACE: KONVERSI GAMBAR -->
-    <section id="tab-konversi" class="workspace-card tools-standalone hidden">
+    <section id="tab-konversi" class="workspace-card tools-standalone">
       <div class="card-header">
         <div class="tl-title-row"><span class="tl-title-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><h1>Konversi Gambar</h1></div>
         <p>Ubah format foto antara JPG, PNG, dan WebP langsung di browser.</p>

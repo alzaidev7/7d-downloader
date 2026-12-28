@@ -7,6 +7,16 @@
   <meta name="description" content="Generator kode QR gratis dari teks, URL, atau unggahan foto sementara." />
   <link rel="icon" type="image/png" href="/logo.png?v=2" />
   <link rel="apple-touch-icon" href="/logo.png?v=2" />
+    <script id="7d-theme-boot">
+    (function () {
+      try {
+        var t = localStorage.getItem("7d_theme") || localStorage.getItem("theme") || localStorage.getItem("7d_theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="/css/style.css?v=22" />
   <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
   <link rel="stylesheet" href="/css/theme-nbl.css?v=32" />
@@ -45,7 +55,7 @@
     <div id="adSlot1" class="ad-container empty" data-ad-zone="top-banner"></div>
 
     <!-- WORKSPACE 1: MEDIA DOWNLOADER -->
-    <section id="tab-downloader" class="workspace-card">
+    <section id="tab-downloader" class="workspace-card hidden">
       <div class="card-header">
         <h1>Media Downloader</h1>
         <p>Simpan video MP4 dan audio MP3 tanpa watermark dari TikTok, Instagram, atau Facebook.</p>
@@ -152,7 +162,7 @@
     </section>
 
     <!-- WORKSPACE 3: QR STUDIO -->
-    <section id="tab-qrstudio" class="workspace-card hidden">
+    <section id="tab-qrstudio" class="workspace-card">
       <div class="card-header">
         <h1>QR Studio</h1>
         <p>Buat kode QR dari teks, tautan URL, atau unggahan foto sementara.</p>

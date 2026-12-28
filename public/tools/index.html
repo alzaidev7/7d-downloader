@@ -6,6 +6,16 @@
   <link rel="canonical" href="https://7d-downloader.pages.dev/kompres-foto/" />
   <title>Mengalihkan ke Kompres Foto...</title>
   <script>location.replace("/kompres-foto/");</script>
+  <script id="7d-theme-boot">
+    (function () {
+      try {
+        var t = localStorage.getItem("7d_theme") || localStorage.getItem("theme") || localStorage.getItem("7d_theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body><p>Mengalihkan ke <a href="/kompres-foto/">Kompres Foto</a>...</p>  <script defer src="/js/modules/color-wheel.js?v=2"></script>
   <script defer src="/js/modules/denoise.js?v=2"></script>
