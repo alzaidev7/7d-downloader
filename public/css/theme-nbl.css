@@ -494,3 +494,82 @@ details:first-of-type { border-top: 1px solid var(--border) !important; }
 [data-theme="light"] .brat-theme-btn.active {
   color: var(--accent) !important;
 }
+
+/* ==========================================================================
+   v8 Patch: Custom Toast Notification (pengganti window.alert bawaan)
+   ========================================================================== */
+.nbl-toast-stack {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  width: min(92vw, 420px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.nbl-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--glass-bg);
+  color: var(--text);
+  border: 1.5px solid var(--accent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34), 3px 3px 0 var(--border-strong);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+  animation: nblToastIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nbl-toast.is-out {
+  animation: nblToastOut 0.2s ease forwards;
+}
+
+.nbl-toast-ico {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-top: 1px;
+}
+
+.nbl-toast-msg {
+  flex: 1 1 auto;
+  word-break: break-word;
+}
+
+@keyframes nblToastIn {
+  from { opacity: 0; transform: translateY(-12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes nblToastOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-8px) scale(0.96); }
+}
+
+/* Sinkron warna toast dengan tab aktif */
+.nbl-toast-stack[data-tool="downloader"] { --accent: #10b981; --accent-soft: rgba(16, 185, 129, 0.16); }
+.nbl-toast-stack[data-tool="removebg"]   { --accent: #3b82f6; --accent-soft: rgba(59, 130, 246, 0.16); }
+.nbl-toast-stack[data-tool="qrstudio"]   { --accent: #f59e0b; --accent-soft: rgba(245, 158, 11, 0.16); }
+.nbl-toast-stack[data-tool="brat"]       { --accent: #ef4444; --accent-soft: rgba(239, 68, 68, 0.16); }
+
+[data-theme="light"] .nbl-toast {
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14), 3px 3px 0 #cbd5e1;
+}

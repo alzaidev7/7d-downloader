@@ -114,3 +114,38 @@
     ? document.addEventListener("DOMContentLoaded", setup)
     : setup();
 })();
+
+(() => {
+  const INFO_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>`;
+  let stack = null;
+
+  function showToast(message) {
+    if (!stack) {
+      stack = document.createElement("div");
+      stack.className = "nbl-toast-stack";
+      stack.setAttribute("role", "status");
+      stack.setAttribute("aria-live", "polite");
+      document.body.appendChild(stack);
+    }
+    const activeTab = document.querySelector(".tab-pill.active")?.dataset.tab || "downloader";
+    stack.dataset.tool = activeTab;
+
+    const el = document.createElement("div");
+    el.className = "nbl-toast";
+    el.innerHTML = `<span class="nbl-toast-ico">${INFO_SVG}</span><span class="nbl-toast-msg"></span>`;
+    el.querySelector(".nbl-toast-msg").textContent = String(message ?? "");
+
+    const close = () => {
+      if (el.dataset.closing === "1") return;
+      el.dataset.closing = "1";
+      el.classList.add("is-out");
+      setTimeout(() => el.remove(), 200);
+    };
+
+    el.addEventListener("click", close);
+    stack.appendChild(el);
+    setTimeout(close, 3400);
+  }
+
+  window.alert = (msg) => showToast(msg);
+})();
