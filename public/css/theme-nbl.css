@@ -1771,3 +1771,96 @@ html[data-theme="dark"] .cw-modal {
 @media (prefers-reduced-motion: reduce) {
   .cw-swatch, .cw-btn { transition: none !important; }
 }
+
+/* === REMOVE ALL NEON BLUE (MATTE NEUTRAL) === */
+/* 1. Bottom Sheet "Alat Lainnya" — netral matte tanpa navy / biru neon */
+.nbl-more-sheet {
+  background: #fafafa !important;
+  color: #18181b !important;
+  border-color: #18181b !important;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.14) !important;
+}
+html[data-theme="dark"] .nbl-more-sheet {
+  background: #141416 !important;
+  color: #f4f4f5 !important;
+  border-color: #2e2e32 !important;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55) !important;
+}
+.nbl-sheet-close {
+  border: 1.5px solid #18181b !important;
+  background: #f0f0f2 !important;
+  color: #18181b !important;
+}
+html[data-theme="dark"] .nbl-sheet-close {
+  border-color: #2e2e32 !important;
+  background: #1e1e22 !important;
+  color: #f4f4f5 !important;
+}
+.nbl-sheet-card {
+  border: 1.5px solid #18181b !important;
+  background: #f0f0f2 !important;
+  color: #18181b !important;
+  box-shadow: 3px 3px 0 #18181b !important;
+}
+html[data-theme="dark"] .nbl-sheet-card {
+  border-color: #2e2e32 !important;
+  background: #1e1e22 !important;
+  color: #f4f4f5 !important;
+  box-shadow: 3px 3px 0 #000000 !important;
+}
+.nbl-sheet-card.is-active {
+  border-color: #18181b !important;
+  background: #18181b !important;
+  color: #fafafa !important;
+  box-shadow: 3px 3px 0 rgba(24, 24, 27, 0.35) !important;
+}
+html[data-theme="dark"] .nbl-sheet-card.is-active {
+  border-color: #f4f4f5 !important;
+  background: #f4f4f5 !important;
+  color: #111113 !important;
+  box-shadow: 3px 3px 0 #000000 !important;
+}
+.nbl-sheet-card.is-active .nbl-sheet-desc {
+  opacity: 0.8 !important;
+}
+
+/* 2. Semua halaman tools (.tools-standalone) — hapus gradien biru neon */
+.tools-standalone {
+  --tl-ink: #18181b !important;
+  --tl-bg: #fafafa !important;
+  --tl-bg-soft: #f0f0f2 !important;
+  --tl-accent: #18181b !important;
+  --tl-accent-2: #18181b !important;
+  --tl-accent-text: #fafafa !important;
+  --tl-border: 2px solid #18181b !important;
+  --tl-shadow: 3px 3px 0 #18181b !important;
+  --tl-shadow-sm: 2px 2px 0 #18181b !important;
+  --tl-neumo-in: inset 2px 2px 5px rgba(0, 0, 0, 0.06), inset -2px -2px 5px rgba(255, 255, 255, 0.85) !important;
+  --tl-glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+html[data-theme="dark"] .tools-standalone {
+  --tl-ink: #f4f4f5 !important;
+  --tl-bg: #141416 !important;
+  --tl-bg-soft: #1e1e22 !important;
+  --tl-accent: #f4f4f5 !important;
+  --tl-accent-2: #f4f4f5 !important;
+  --tl-accent-text: #111113 !important;
+  --tl-border: 2px solid #2e2e32 !important;
+  --tl-shadow: 3px 3px 0 #000000 !important;
+  --tl-shadow-sm: 2px 2px 0 #000000 !important;
+  --tl-neumo-in: inset 2px 2px 6px rgba(0, 0, 0, 0.35), inset -1px -1px 4px rgba(255, 255, 255, 0.03) !important;
+  --tl-glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+.tools-standalone .tl-cta-pick,
+.tools-standalone .tl-cta,
+.tools-standalone .tl-chip.active {
+  background: var(--tl-accent) !important;
+  color: var(--tl-accent-text) !important;
+  border-color: var(--tl-accent) !important;
+}
+.tools-standalone .tl-range {
+  accent-color: var(--tl-ink) !important;
+}
+.tools-standalone .tl-progress-bar {
+  background: var(--tl-ink) !important;
+}
