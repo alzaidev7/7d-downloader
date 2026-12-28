@@ -1,23 +1,37 @@
 (() => {
-  // === SATU DAFTAR DATA MENU "LAINNYA" (mudah ditambah kapan saja) ===
-  const MORE_TOOLS = [
+  // === SATU DAFTAR DATA MENU "LAINNYA" (dikelompokkan: PDF, Foto, Lainnya) ===
+  const MORE_GROUPS = [
     {
-      id: "pdf",
-      tab: "pdf",
-      label: "Gabung PDF",
-      desc: "Satukan beberapa PDF",
-      href: "/gabung-pdf/",
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>`,
+      title: "PDF",
+      items: [
+        { tab: "pdf", label: "Gabung PDF", desc: "Satukan file PDF", href: "/gabung-pdf/",
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>` },
+        { tab: "foto-pdf", label: "Foto ke PDF", desc: "Ubah foto jadi PDF", href: "/foto-ke-pdf/",
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>` },
+        { tab: "pisah-pdf", label: "Pisah PDF", desc: "Ekstrak halaman", href: "/pisah-pdf/",
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M8 12h8"/><path d="M8 16h5"/></svg>` },
+      ],
     },
     {
-      id: "kompres",
-      tab: "kompres",
-      label: "Kompres Foto",
-      desc: "Kecilkan ukuran gambar",
-      href: "/kompres-foto/",
-      icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`,
+      title: "Foto",
+      items: [
+        { tab: "kompres", label: "Kompres Foto", desc: "Kecilkan & target KB", href: "/kompres-foto/",
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg>` },
+        { tab: "konversi", label: "Konversi", desc: "JPG, PNG, WebP", href: "/konversi-gambar/",
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>` },
+        { tab: "watermark", label: "Watermark", desc: "Teks pengaman KTP", href: "/watermark-dokumen/",
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>` },
+      ],
+    },
+    {
+      title: "Lainnya",
+      items: [
+        { tab: "tanda-tangan", label: "Tanda Tangan", desc: "PNG transparan", href: "/tanda-tangan/",
+          icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>` },
+      ],
     },
   ];
+  const MORE_TOOLS = MORE_GROUPS.flatMap((g) => g.items);
 
   const ICONS = {
     downloader: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>`,
@@ -34,13 +48,18 @@
     brat: "/brat/",
     kompres: "/kompres-foto/",
     pdf: "/gabung-pdf/",
+    "foto-pdf": "/foto-ke-pdf/",
+    "pisah-pdf": "/pisah-pdf/",
+    konversi: "/konversi-gambar/",
+    watermark: "/watermark-dokumen/",
+    "tanda-tangan": "/tanda-tangan/",
   };
   const MORE_TAB_SET = new Set(MORE_TOOLS.map((t) => t.tab));
   const PATH_TO_TAB = Object.fromEntries(
     Object.entries(ROUTES).map(([k, v]) => [v.replace(/\/$/, "") || "/", k])
   );
 
-  const FAQ_DATA = {"downloader": [["Platform apa saja yang didukung Media Downloader?", "Mendukung tautan publik dari TikTok (video MP4 tanpa watermark, slideshow foto, dan audio MP3), Instagram (Reels, Post, Carousel), serta video publik Facebook."], ["Apa bedanya tombol Download MP4 HD dan Standar?", "Keduanya sama-sama tanpa watermark. Bedanya, tombol MP4 HD memberikan tautan resolusi tertinggi dengan dukungan iklan singkat sebelum mengunduh."]], "removebg": [["Apakah foto di Remove BG dikirim ke server?", "Tidak. Pemrosesan penghapusan latar berjalan langsung di browser perangkatmu sehingga privasi foto terjaga dan tidak disimpan di server."], ["Format apa hasil unduhan dari Remove BG?", "Hasil penghapusan latar belakang dapat diunduh sebagai gambar PNG transparan langsung ke perangkat kamu."]], "qrstudio": [["Berapa lama masa aktif tautan Photo-to-QR?", "Foto yang diunggah pada fitur Photo-to-QR disimpan sementara selama 24 jam dan dihapus otomatis setelah masa berlaku habis."], ["Apa saja yang bisa dibuat menjadi QR Code?", "Kamu bisa membuat kode QR dari teks biasa, tautan URL, maupun unggahan foto sementara lewat tab Photo to QR."]], "brat": [["Apakah Brat Maker gratis dipakai tanpa login?", "Ya, Brat Maker gratis digunakan tanpa perlu membuat akun atau login, baik lewat browser HP maupun komputer."], ["Bisa dipakai untuk stiker WhatsApp?", "Bisa. Atur teks dan warna tema lalu unduh hasilnya sebagai gambar untuk langsung dijadikan stiker WhatsApp."]], "kompres": [["Apakah foto di Kompres Foto dikirim ke server?", "Tidak. Seluruh proses kompresi foto berjalan langsung di browser perangkat kamu tanpa upload ke server, jadi aman untuk foto pribadi."], ["Format apa saja yang didukung untuk output kompres?", "Kamu bisa memilih output JPEG atau WebP, mengatur kualitas dari 1% sampai 100%, serta menurunkan preset resolusi hingga 10%."], ["Apa bedanya Kualitas Kompres dan Preset Resolusi?", "Kualitas Kompres mengatur seberapa banyak detail warna dan ketajaman yang dikurangi tanpa mengubah ukuran piksel. Sedangkan Preset Resolusi (100%, 50%, 25%, 10%) memperkecil dimensi lebar dan tinggi foto agar ukuran file turun drastis."]], "pdf": [["Apakah file PDF dikirim ke server saat digabung?", "Tidak. Penggabungan PDF dijalankan langsung di browser perangkat kamu tanpa upload ke server."], ["Berapa batas ukuran dan jumlah file di Gabung PDF?", "Kamu bisa menambahkan beberapa file PDF sekaligus maupun satu per satu lewat tombol tambah, dengan batas total ukuran 25 MB agar tetap ringan di HP."]]};
+  const FAQ_DATA = {"downloader": [["Platform apa saja yang didukung Media Downloader?", "Mendukung tautan publik dari TikTok (video MP4 tanpa watermark, slideshow foto, dan audio MP3), Instagram (Reels, Post, Carousel), serta video publik Facebook."], ["Apa bedanya tombol Download MP4 HD dan Standar?", "Keduanya sama-sama tanpa watermark. Tombol MP4 HD memberikan tautan resolusi tertinggi dengan dukungan iklan singkat sebelum mengunduh."], ["Apakah saya perlu login atau memasang aplikasi tambahan?", "Tidak. Cukup tempel tautan publik dari aplikasi atau browser, lalu unduh langsung dari web tanpa akun."], ["Mengapa tautan video privat tidak bisa diunduh?", "Media Downloader hanya memproses tautan publik yang bisa diakses tanpa login akun pemilik."]], "removebg": [["Apakah foto di Remove BG dikirim ke server?", "Tidak. Penghapusan latar belakang diproses langsung di browser perangkat kamu memakai web worker lokal sehingga foto tidak disimpan di server."], ["Format apa hasil unduhan dari Remove BG?", "Hasilnya dapat diunduh sebagai file PNG transparan langsung ke perangkat kamu."], ["Berapa batas ukuran foto yang disarankan?", "Agar tetap ringan dan lancar di HP, gunakan foto JPG, PNG, atau WebP berukuran maksimal 4 MB."], ["Bisakah saya mengedit ulang area yang terhapus?", "Bisa. Gunakan kuas, Undo/Redo, efek blur, bayangan, serta pilihan warna atau foto latar langsung sebelum mengunduh."]], "qrstudio": [["Apa saja yang bisa diubah menjadi QR Code?", "Kamu bisa membuat kode QR dari teks biasa, tautan URL, maupun unggahan foto sementara lewat mode Photo to QR."], ["Berapa lama masa aktif tautan Photo-to-QR?", "Foto yang diunggah pada mode Photo-to-QR disimpan sementara selama 24 jam dan dihapus otomatis setelah masa berlaku habis."], ["Format file apa yang bisa diunduh dari QR Studio?", "Kode QR yang dihasilkan bisa langsung diunduh dalam kualitas tajam untuk dicetak maupun dibagikan secara digital."]], "brat": [["Apakah Brat Maker gratis dipakai tanpa login?", "Ya, Brat Maker gratis digunakan tanpa membuat akun, baik lewat browser HP maupun komputer."], ["Bisa dipakai untuk stiker WhatsApp?", "Bisa. Ketik teks, pilih tema warna, lalu unduh gambar hasilnya untuk dijadikan stiker WhatsApp."], ["Apakah teks yang diketik dikirim ke server?", "Tidak. Gambar teks gaya brat dibuat langsung di browser perangkat kamu."]], "kompres": [["Apakah foto di Kompres Foto dikirim ke server?", "Tidak. Seluruh kompresi berjalan langsung di browser perangkat kamu tanpa upload ke server."], ["Apa bedanya Kualitas Kompres dan Preset Resolusi?", "Kualitas Kompres mengurangi detail warna/ketajaman tanpa mengubah piksel. Preset Resolusi (100%, 50%, 25%, 10%) memperkecil dimensi lebar dan tinggi foto."], ["Bagaimana cara kerja Kompres ke Target KB?", "Masukkan batas KB yang diinginkan. Sistem otomatis mencoba beberapa kombinasi kualitas dan resolusi di browser hingga ukuran file berada di bawah target tersebut."], ["Format output apa saja yang didukung?", "Kamu bisa memilih output JPEG atau WebP sesuai kebutuhan ukuran dan kompatibilitas."]], "pdf": [["Apakah file PDF dikirim ke server saat digabung?", "Tidak. Penggabungan dilakukan di browser menggunakan library pdf-lib yang hanya dimuat saat halaman ini dibuka."], ["Berapa batas ukuran dan jumlah file di Gabung PDF?", "Kamu bisa menambahkan banyak file PDF sekaligus maupun satu per satu, dengan batas total 25 MB agar tetap ringan di HP."], ["Bisakah saya menghapus file sebelum digabung?", "Bisa. Tekan tombol silang (×) di samping nama file untuk menghapusnya dari daftar sebelum menekan Gabung."]], "foto-pdf": [["Apakah foto dikirim ke server saat diubah ke PDF?", "Tidak. Konversi dilakukan lokal di browser menggunakan canvas dan pdf-lib yang hanya dimuat di halaman ini."], ["Apa bedanya ukuran halaman A4 dan Sesuai Foto?", "Mode A4 menaruh setiap foto rapi di tengah kertas A4 dengan margin tipis. Mode Sesuai Foto mengikuti dimensi asli masing-masing gambar."], ["Berapa batas ukuran file Foto ke PDF?", "Maksimal 10 MB per foto dan total keseluruhan 25 MB agar browser HP tidak hang."]], "pisah-pdf": [["Bagaimana cara menulis nomor halaman yang ingin diambil?", "Gunakan koma untuk halaman terpisah dan tanda strip untuk rentang, contohnya: 1-3, 5, 8."], ["Apakah PDF asli saya akan berubah atau terhapus?", "Tidak. File asli di perangkatmu tetap utuh; alat ini membuat file PDF baru berisi halaman yang dipilih."], ["Apakah file diproses di server?", "Tidak. Semua halaman diekstrak langsung di browser menggunakan pdf-lib dengan batas maksimal 25 MB."]], "konversi": [["Format apa saja yang didukung Konversi Gambar?", "Mendukung konversi lokal antara JPG, PNG, dan WebP langsung di browser."], ["Apa yang terjadi jika gambar PNG transparan diubah ke JPG?", "Karena JPG tidak mendukung transparansi, latar belakang transparan otomatis diisi warna putih bersih."], ["Berapa batas ukuran gambar yang dapat dikonversi?", "Maksimal 10 MB per gambar agar proses di perangkat tetap cepat."]], "watermark": [["Mengapa watermark KTP penting sebelum dikirim?", "Watermark membantu mencegah penyalahgunaan foto KTP atau dokumen penting karena mencantumkan tujuan dan tanggal verifikasi."], ["Apakah foto KTP saya di-upload ke server?", "Tidak. Watermark digambar langsung di canvas browser perangkat kamu tanpa mengirim foto ke mana pun."], ["Apa saja yang bisa diatur pada watermark?", "Kamu bisa mengubah teks watermark, transparansi (opacity), ukuran huruf, dan warna teks dengan hasil pratinjau langsung."]], "tanda-tangan": [["Apakah hasil tanda tangan memiliki latar belakang transparan?", "Ya. Tanda tangan diekspor sebagai PNG transparan sehingga mudah ditempel ke dokumen Word, Google Docs, atau PDF."], ["Apakah tanda tangan saya disimpan di server?", "Tidak. Goresan hanya digambar di canvas browser kamu dan hilang begitu halaman ditutup atau tombol Bersihkan ditekan."], ["Bisakah saya membatalkan goresan terakhir?", "Bisa. Gunakan tombol Undo untuk mengembalikan satu langkah goresan terakhir, atau Bersihkan untuk mulai ulang."]]};
 
   const UNDO_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`;
   const REDO_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>`;
@@ -160,13 +179,20 @@
         <strong>Alat Lainnya</strong>
         <button type="button" class="nbl-sheet-close" aria-label="Tutup panel">×</button>
       </div>
-      <div class="nbl-sheet-grid">
-        ${MORE_TOOLS.map((t) => `
-          <a href="${t.href}" class="nbl-sheet-card" data-more-tab="${t.tab}">
-            <span class="nbl-sheet-ico">${t.icon}</span>
-            <span class="nbl-sheet-label">${t.label}</span>
-            <span class="nbl-sheet-desc">${t.desc}</span>
-          </a>
+      <div class="nbl-sheet-groups">
+        ${MORE_GROUPS.map((g) => `
+          <div class="nbl-sheet-group">
+            <div class="nbl-sheet-group-title">${g.title}</div>
+            <div class="nbl-sheet-grid">
+              ${g.items.map((t) => `
+                <a href="${t.href}" class="nbl-sheet-card" data-more-tab="${t.tab}">
+                  <span class="nbl-sheet-ico">${t.icon}</span>
+                  <span class="nbl-sheet-label">${t.label}</span>
+                  <span class="nbl-sheet-desc">${t.desc}</span>
+                </a>
+              `).join("")}
+            </div>
+          </div>
         `).join("")}
       </div>
     `;

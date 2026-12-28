@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>7Downloader — Download Video TikTok, IG, FB & Alat Media Gratis</title>
-  <meta name="description" content="Unduh video MP4 & audio MP3 tanpa watermark dari TikTok, Instagram, dan Facebook. Lengkap dengan Remove BG, QR Studio, Brat Maker, Kompres Foto, dan Gabung PDF." />
+  <meta name="description" content="Unduh video MP4 & audio MP3 tanpa watermark dari TikTok, Instagram, dan Facebook. Lengkap dengan Remove BG, QR Studio, Brat Maker, dan alat PDF & Foto." />
   <link rel="icon" type="image/png" href="/logo.png?v=2" />
   <link rel="apple-touch-icon" href="/logo.png?v=2" />
   <link rel="stylesheet" href="css/style.css?v=22" />
   <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
-  <link rel="stylesheet" href="css/theme-nbl.css?v=19" />
+  <link rel="stylesheet" href="css/theme-nbl.css?v=20" />
   <link rel="canonical" href="https://7d-downloader.pages.dev/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="7Downloader — Download Video TikTok, IG, FB & Alat Media Gratis" />
-  <meta property="og:description" content="Unduh video MP4 & audio MP3 tanpa watermark dari TikTok, Instagram, dan Facebook. Lengkap dengan Remove BG, QR Studio, Brat Maker, Kompres Foto, dan Gabung PDF." />
+  <meta property="og:description" content="Unduh video MP4 & audio MP3 tanpa watermark dari TikTok, Instagram, dan Facebook. Lengkap dengan Remove BG, QR Studio, Brat Maker, dan alat PDF & Foto." />
   <meta property="og:url" content="https://7d-downloader.pages.dev/" />
   <meta property="og:image" content="https://7d-downloader.pages.dev/logo.png?v=2" />
 </head>
@@ -266,6 +266,18 @@
             </div>
           </div>
 
+          
+          <div class="tl-divider"><span>Atau Kompres ke Target Ukuran</span></div>
+          <div class="tl-target-row">
+            <input type="number" id="compTargetKb" min="5" class="tl-input" placeholder="Target (KB), misal: 100" />
+            <button type="button" id="compTargetKbBtn" class="tl-link-btn tl-btn-fit">Proses KB</button>
+          </div>
+          <div id="compProgress" class="tl-progress is-hidden">
+            <div class="tl-progress-track"><div id="compProgressBar" class="tl-progress-bar"></div></div>
+            <span id="compProgressText" class="tl-progress-text">Memproses...</span>
+          </div>
+          <button type="button" id="compCancelBtn" class="tl-cta-cancel is-hidden">Batal Proses</button>
+
           <button type="button" id="toolCompBtn" class="tl-cta">Kompres Foto</button>
           <p id="toolCompInfo" class="tl-result-info"></p>
           <a id="toolCompDownload" class="tl-cta-outline is-hidden">Unduh Hasil</a>
@@ -304,6 +316,194 @@
     </section>
 
     <!-- INFORMASI SINGKAT (RINGKAS & PADAT) -->
+
+    <!-- WORKSPACE: FOTO KE PDF -->
+    <section id="tab-foto-pdf" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>Foto ke PDF</h1>
+        <p>Ubah satu atau beberapa foto menjadi satu file PDF rapi langsung di browser.</p>
+      </div>
+      <div class="tools-panel">
+        <input type="file" id="f2pInput" accept="image/*" multiple class="tl-file-hidden" />
+        <div id="f2pEmpty" class="tl-dropzone">
+          <button type="button" id="f2pPickBtn" class="tl-cta-pick">Pilih Foto</button>
+          <p class="tl-hint">JPG, PNG, WebP • Maks. 10 MB/foto (total 25 MB)</p>
+        </div>
+        <div id="f2pStage" class="tl-stage is-hidden">
+          <div id="f2pList" class="tl-pdf-list"></div>
+          <div class="tl-field">
+            <div class="tl-label"><span>Ukuran Halaman</span></div>
+            <div class="tl-chips tl-chips-2" id="f2pSizeChips">
+              <button type="button" class="tl-chip active" data-fit="a4">A4 Rapi</button>
+              <button type="button" class="tl-chip" data-fit="fit">Sesuai Foto</button>
+            </div>
+          </div>
+          <button type="button" id="f2pAddBtn" class="tl-cta-outline">+ Tambah Foto Lain</button>
+          <div class="tl-action-row">
+            <button type="button" id="f2pConvertBtn" class="tl-cta">Buat PDF</button>
+            <button type="button" id="f2pCancelBtn" class="tl-cta-cancel is-hidden">Batal</button>
+          </div>
+          <div id="f2pProgress" class="tl-progress is-hidden">
+            <div class="tl-progress-track"><div id="f2pProgressBar" class="tl-progress-bar"></div></div>
+            <span id="f2pProgressText" class="tl-progress-text">Memproses...</span>
+          </div>
+          <p id="f2pError" class="tl-error is-hidden"></p>
+          <p id="f2pInfo" class="tl-result-info"></p>
+          <a id="f2pDownload" class="tl-cta-outline is-hidden">Unduh PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE: PISAH PDF -->
+    <section id="tab-pisah-pdf" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>Pisah PDF</h1>
+        <p>Ambil halaman tertentu dari file PDF langsung di browser tanpa upload.</p>
+      </div>
+      <div class="tools-panel">
+        <input type="file" id="spInput" accept="application/pdf" class="tl-file-hidden" />
+        <div id="spEmpty" class="tl-dropzone">
+          <button type="button" id="spPickBtn" class="tl-cta-pick">Pilih File PDF</button>
+          <p class="tl-hint">Maksimal 25 MB • Diproses lokal di perangkat</p>
+        </div>
+        <div id="spStage" class="tl-stage is-hidden">
+          <div class="tl-pdf-row">
+            <div class="tl-pdf-meta">
+              <strong id="spFileName">dokumen.pdf</strong>
+              <span id="spFileMeta">-</span>
+            </div>
+            <button type="button" id="spChangeBtn" class="tl-link-btn">Ganti</button>
+          </div>
+          <div class="tl-field">
+            <label class="tl-label" for="spRange">Halaman yang diambil (contoh: 1-3, 5)</label>
+            <input type="text" id="spRange" class="tl-input" placeholder="1-2, 4" />
+          </div>
+          <div class="tl-action-row">
+            <button type="button" id="spSplitBtn" class="tl-cta">Pisah &amp; Buat PDF</button>
+            <button type="button" id="spCancelBtn" class="tl-cta-cancel is-hidden">Batal</button>
+          </div>
+          <div id="spProgress" class="tl-progress is-hidden">
+            <div class="tl-progress-track"><div id="spProgressBar" class="tl-progress-bar"></div></div>
+            <span id="spProgressText" class="tl-progress-text">Memproses...</span>
+          </div>
+          <p id="spError" class="tl-error is-hidden"></p>
+          <p id="spInfo" class="tl-result-info"></p>
+          <a id="spDownload" class="tl-cta-outline is-hidden">Unduh PDF Hasil</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE: KONVERSI GAMBAR -->
+    <section id="tab-konversi" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>Konversi Gambar</h1>
+        <p>Ubah format foto antara JPG, PNG, dan WebP langsung di browser.</p>
+      </div>
+      <div class="tools-panel">
+        <input type="file" id="cvInput" accept="image/*" class="tl-file-hidden" />
+        <div id="cvEmpty" class="tl-dropzone">
+          <button type="button" id="cvPickBtn" class="tl-cta-pick">Pilih Gambar</button>
+          <p class="tl-hint">Maksimal 10 MB • JPG, PNG, atau WebP</p>
+        </div>
+        <div id="cvStage" class="tl-stage is-hidden">
+          <div class="tl-preview-card">
+            <div class="tl-preview-box">
+              <img id="cvPreview" class="tl-thumb" alt="Preview gambar" />
+            </div>
+            <div class="tl-file-caption">
+              <strong id="cvFileName">gambar.jpg</strong>
+              <span id="cvFileMeta">-</span>
+            </div>
+            <button type="button" id="cvChangeBtn" class="tl-link-btn">Ganti Gambar</button>
+          </div>
+          <div class="tl-field">
+            <div class="tl-label"><span>Pilih Format Tujuan</span></div>
+            <div class="tl-chips tl-chips-3" id="cvFormatChips">
+              <button type="button" class="tl-chip active" data-format="image/png">PNG</button>
+              <button type="button" class="tl-chip" data-format="image/jpeg">JPG</button>
+              <button type="button" class="tl-chip" data-format="image/webp">WebP</button>
+            </div>
+          </div>
+          <button type="button" id="cvConvertBtn" class="tl-cta">Konversi Sekarang</button>
+          <p id="cvError" class="tl-error is-hidden"></p>
+          <p id="cvInfo" class="tl-result-info"></p>
+          <a id="cvDownload" class="tl-cta-outline is-hidden">Unduh Hasil</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE: WATERMARK KTP / DOKUMEN -->
+    <section id="tab-watermark" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>Watermark KTP / Dokumen</h1>
+        <p>Tambahkan teks pengaman miring berulang agar dokumen aman saat dikirim.</p>
+      </div>
+      <div class="tools-panel">
+        <input type="file" id="wmInput" accept="image/*" class="tl-file-hidden" />
+        <div id="wmEmpty" class="tl-dropzone">
+          <button type="button" id="wmPickBtn" class="tl-cta-pick">Pilih Foto Dokumen</button>
+          <p class="tl-hint">100% lokal • Foto KTP tidak dikirim ke server</p>
+        </div>
+        <div id="wmStage" class="tl-stage is-hidden">
+          <div class="tl-preview-box">
+            <canvas id="wmCanvas" class="tl-thumb"></canvas>
+          </div>
+          <div class="tl-field">
+            <label class="tl-label" for="wmText">Teks Watermark</label>
+            <input type="text" id="wmText" class="tl-input" value="VERIFIKASI - 28 DES 2026" />
+          </div>
+          <div class="tl-grid-2">
+            <div class="tl-field">
+              <div class="tl-label"><span>Transparansi</span><strong id="wmOpacityVal">35%</strong></div>
+              <input type="range" id="wmOpacity" min="10" max="85" value="35" class="tl-range" />
+            </div>
+            <div class="tl-field">
+              <div class="tl-label"><span>Ukuran</span><strong id="wmSizeVal">100%</strong></div>
+              <input type="range" id="wmSize" min="50" max="160" value="100" class="tl-range" />
+            </div>
+          </div>
+          <div class="tl-field">
+            <label class="tl-label" for="wmColor">Warna Teks</label>
+            <input type="color" id="wmColor" value="#dc2626" class="tl-color" />
+          </div>
+          <div class="tl-preview-actions">
+            <button type="button" id="wmChangeBtn" class="tl-link-btn">Ganti Foto</button>
+          </div>
+          <p id="wmError" class="tl-error is-hidden"></p>
+          <a id="wmDownload" href="#" class="tl-cta">Unduh PNG Watermark</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE: TANDA TANGAN DIGITAL -->
+    <section id="tab-tanda-tangan" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>Tanda Tangan Digital</h1>
+        <p>Gambar tanda tangan di layar dan simpan sebagai PNG transparan.</p>
+      </div>
+      <div class="tools-panel">
+        <div class="tl-sig-wrap">
+          <canvas id="sigCanvas" width="640" height="320" class="tl-sig-canvas"></canvas>
+        </div>
+        <div class="tl-grid-2">
+          <div class="tl-field">
+            <label class="tl-label" for="sigColor">Warna Tinta</label>
+            <input type="color" id="sigColor" value="#111827" class="tl-color" />
+          </div>
+          <div class="tl-field">
+            <label class="tl-label" for="sigWidth">Ketebalan Garis</label>
+            <input type="range" id="sigWidth" min="2" max="10" value="4" class="tl-range" />
+          </div>
+        </div>
+        <div class="tl-grid-2">
+          <button type="button" id="sigUndoBtn" class="tl-cta-outline">Undo</button>
+          <button type="button" id="sigClearBtn" class="tl-cta-outline">Bersihkan</button>
+        </div>
+        <button type="button" id="sigDownloadBtn" class="tl-cta">Unduh PNG Transparan</button>
+      </div>
+    </section>
+
+
     <section class="faq-section" style="margin-top: 24px;">
       <h2 style="text-align: left; font-size: 1rem; margin-bottom: 12px;">Informasi &amp; Pertanyaan Umum</h2>
       <div class="faq-list">
@@ -313,7 +513,15 @@
         </details>
         <details class="faq-item">
           <summary>Apa bedanya tombol Download MP4 HD dan Standar?</summary>
-          <p>Keduanya sama-sama tanpa watermark. Bedanya, tombol MP4 HD memberikan tautan resolusi tertinggi dengan dukungan iklan singkat sebelum mengunduh.</p>
+          <p>Keduanya sama-sama tanpa watermark. Tombol MP4 HD memberikan tautan resolusi tertinggi dengan dukungan iklan singkat sebelum mengunduh.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Apakah saya perlu login atau memasang aplikasi tambahan?</summary>
+          <p>Tidak. Cukup tempel tautan publik dari aplikasi atau browser, lalu unduh langsung dari web tanpa akun.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Mengapa tautan video privat tidak bisa diunduh?</summary>
+          <p>Media Downloader hanya memproses tautan publik yang bisa diakses tanpa login akun pemilik.</p>
         </details>
       </div>
     </section>
@@ -383,7 +591,8 @@
 
   <script src="ads.js?v=4"></script>
   <script type="module" src="js/app.js?v=11"></script>
-  <script defer src="js/liquid-nav.js?v=13"></script>
+  <script defer src="js/liquid-nav.js?v=14"></script>
   <script defer src="js/modules/tools.js?v=8"></script>
+  <script defer src="js/modules/stage1.js?v=1"></script>
 </body>
 </html>
