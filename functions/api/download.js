@@ -314,11 +314,18 @@ async function fetchInstagramDirect(parsedUrl) {
   const kind = rawType === "p" ? "p" : "reel";
   const shortcode = pathMatch[2];
 
+  if (kind === "p") {
+    const embedResult = await fetchInstagramEmbedCarousel(shortcode);
+    if (embedResult) return embedResult;
+  }
+
   const proxyResult = await fetchInstagramViaInstaFix(shortcode, kind);
   if (proxyResult) return proxyResult;
 
-  const embedResult = await fetchInstagramEmbedCarousel(shortcode);
-  if (embedResult) return embedResult;
+  if (kind !== "p") {
+    const embedResult = await fetchInstagramEmbedCarousel(shortcode);
+    if (embedResult) return embedResult;
+  }
 
   return null;
 }
