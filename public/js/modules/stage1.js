@@ -107,9 +107,18 @@
 
     f2pPick?.addEventListener("click", () => f2pInput.click());
     f2pAdd?.addEventListener("click", () => f2pInput.click());
-    f2pInput.addEventListener("change", () => {
+    const readFileAsDataUrl = (file) =>
+      new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error(`Tidak bisa membaca file "${file.name}".`));
+        reader.readAsDataURL(file);
+      });
+
+    f2pInput.addEventListener("change", async () => {
       const incoming = Array.from(f2pInput.files || []);
       f2pInput.value = "";
+      showErr(f2pErr, "");
       for (const f of incoming) {
         if (!f.type.startsWith("image/")) {
           showErr(f2pErr, `File "${f.name}" bukan gambar.`);
@@ -119,7 +128,12 @@
           showErr(f2pErr, `File "${f.name}" melebihi batas 10 MB per foto.`);
           continue;
         }
-        files.push(f);
+        try {
+          const dataUrl = await readFileAsDataUrl(f);
+          files.push({ name: f.name, size: f.size, dataUrl });
+        } catch (err) {
+          showErr(f2pErr, err.message);
+        }
       }
       renderList();
     });
@@ -155,17 +169,12 @@
             `Memproses foto ${i + 1} dari ${files.length}...`
           );
 
-          // Decode via FileReader + Image() agar aman di Chrome Android
+          // Decode dari dataUrl di memori agar aman dibaca berulang kali
           const img = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => {
-              const el = new Image();
-              el.onload = () => resolve(el);
-              el.onerror = () => reject(new Error(`Foto "${f.name}" gagal dibaca atau format tidak didukung.`));
-              el.src = reader.result;
-            };
-            reader.onerror = () => reject(new Error(`Tidak bisa membaca file "${f.name}".`));
-            reader.readAsDataURL(f);
+            const el = new Image();
+            el.onload = () => resolve(el);
+            el.onerror = () => reject(new Error(`Foto "${f.name}" gagal dibaca atau format tidak didukung.`));
+            el.src = f.dataUrl;
           });
           const canvas = document.createElement("canvas");
           canvas.width = img.naturalWidth || img.width;
