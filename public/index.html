@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="/logo.png" />
   <link rel="stylesheet" href="css/style.css?v=22" />
   <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
-  <link rel="stylesheet" href="css/theme-nbl.css?v=13" />
+  <link rel="stylesheet" href="css/theme-nbl.css?v=14" />
   <link rel="canonical" href="https://7d-downloader.pages.dev/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="7Downloader — Download Video TikTok, IG, FB & Alat Media Gratis" />
@@ -250,17 +250,28 @@
 
           <div class="tl-controls">
             <div class="tl-field">
-              <div class="tl-label"><span>Kualitas</span><strong id="toolCompQualityVal">60%</strong></div>
-              <input type="range" id="toolCompQuality" min="5" max="100" value="60" class="tl-range" />
+              <div class="tl-label"><span>Kualitas Kompres</span><strong id="toolCompQualityVal">60%</strong></div>
+              <input type="range" id="toolCompQuality" min="1" max="100" value="60" class="tl-range" />
             </div>
 
             <div class="tl-field">
-              <div class="tl-label"><span>Resolusi</span><strong id="compTargetDim">-</strong></div>
+              <div class="tl-label"><span>Preset Resolusi</span><strong id="compTargetDim">-</strong></div>
               <div class="tl-chips tl-chips-4" id="compScaleChips" role="group" aria-label="Pilih Resolusi">
                 <button type="button" class="tl-chip active" data-scale="1">100%</button>
-                <button type="button" class="tl-chip" data-scale="0.75">75%</button>
                 <button type="button" class="tl-chip" data-scale="0.5">50%</button>
-                <button type="button" class="tl-chip" data-scale="0.35">35%</button>
+                <button type="button" class="tl-chip" data-scale="0.25">25%</button>
+                <button type="button" class="tl-chip" data-scale="0.1">10%</button>
+              </div>
+            </div>
+
+            <div class="tl-grid-2">
+              <div class="tl-field">
+                <label class="tl-label" for="compCustomW">Lebar Custom (px)</label>
+                <input type="number" id="compCustomW" min="1" class="tl-input" placeholder="Lebar" />
+              </div>
+              <div class="tl-field">
+                <label class="tl-label" for="compCustomH">Tinggi Custom (px)</label>
+                <input type="number" id="compCustomH" min="1" class="tl-input" placeholder="Tinggi" />
               </div>
             </div>
 
@@ -427,6 +438,6 @@
   <script src="ads.js?v=4"></script>
   <script type="module" src="js/app.js?v=11"></script>
   <script defer src="js/liquid-nav.js?v=10"></script>
-  <script defer src="js/modules/tools.js?v=3"></script>
+  <script defer src="js/modules/tools.js?v=4"></script>
 </body>
 </html>

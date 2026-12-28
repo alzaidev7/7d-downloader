@@ -21,7 +21,7 @@
     });
   });
 
-  // === 1. KOMPRES FOTO (chip custom, preview besar + bandingkan Asli/Hasil) ===
+  // === 1. KOMPRES FOTO (brutalism, custom WxH, kualitas 1%-100%, preset sampai 10%) ===
   const compInput = document.getElementById("toolCompInput");
   const compEmpty = document.getElementById("compEmpty");
   const compStage = document.getElementById("compStage");
@@ -30,6 +30,8 @@
   const compName = document.getElementById("compFileName");
   const compMeta = document.getElementById("compFileMeta");
   const compTargetDim = document.getElementById("compTargetDim");
+  const compCustomW = document.getElementById("compCustomW");
+  const compCustomH = document.getElementById("compCustomH");
   const compToggleOrig = document.getElementById("compToggleOrig");
   const compChange = document.getElementById("compChangeBtn");
   const compQuality = document.getElementById("toolCompQuality");
@@ -40,26 +42,47 @@
 
   let compFile = null;
   let compImg = null;
+  let compRatio = 1;
   let compResultUrl = null;
   let compOrigUrl = null;
   let compScale = 1;
   let compFormat = "image/jpeg";
   let showingOrig = true;
 
-  function updateTargetDim() {
-    if (!compImg || !compTargetDim) return;
-    const w = Math.max(1, Math.round(compImg.width * compScale));
-    const h = Math.max(1, Math.round(compImg.height * compScale));
-    compTargetDim.textContent = `${w}×${h} px`;
+  function applyScale(scale) {
+    compScale = scale;
+    if (!compImg) return;
+    const w = Math.max(1, Math.round(compImg.width * scale));
+    const h = Math.max(1, Math.round(compImg.height * scale));
+    if (compCustomW) compCustomW.value = w;
+    if (compCustomH) compCustomH.value = h;
+    if (compTargetDim) compTargetDim.textContent = `${w}×${h} px`;
   }
 
   document.querySelectorAll("#compScaleChips .tl-chip").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll("#compScaleChips .tl-chip").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      compScale = Number(btn.dataset.scale) || 1;
-      updateTargetDim();
+      applyScale(Number(btn.dataset.scale) || 1);
     });
+  });
+
+  compCustomW?.addEventListener("input", () => {
+    if (!compImg) return;
+    document.querySelectorAll("#compScaleChips .tl-chip").forEach((b) => b.classList.remove("active"));
+    const w = Math.max(1, Number(compCustomW.value) || 1);
+    const h = Math.max(1, Math.round(w / compRatio));
+    compCustomH.value = h;
+    if (compTargetDim) compTargetDim.textContent = `${w}×${h} px`;
+  });
+
+  compCustomH?.addEventListener("input", () => {
+    if (!compImg) return;
+    document.querySelectorAll("#compScaleChips .tl-chip").forEach((b) => b.classList.remove("active"));
+    const h = Math.max(1, Number(compCustomH.value) || 1);
+    const w = Math.max(1, Math.round(h * compRatio));
+    compCustomW.value = w;
+    if (compTargetDim) compTargetDim.textContent = `${w}×${h} px`;
   });
 
   document.querySelectorAll("#compFormatChips .tl-chip").forEach((btn) => {
@@ -78,6 +101,7 @@
       const img = new Image();
       img.onload = () => {
         compImg = img;
+        compRatio = img.width / img.height;
         if (compOrigUrl) URL.revokeObjectURL(compOrigUrl);
         compOrigUrl = URL.createObjectURL(file);
         compThumb.src = compOrigUrl;
@@ -86,7 +110,7 @@
         compToggleOrig?.classList.add("is-hidden");
         compName.textContent = file.name;
         compMeta.textContent = `${img.width}×${img.height} px • ${fmtSize(file.size)}`;
-        updateTargetDim();
+        applyScale(compScale);
         compEmpty.classList.add("is-hidden");
         compStage.classList.remove("is-hidden");
         compDownload.classList.add("is-hidden");
@@ -118,8 +142,8 @@
   compBtn?.addEventListener("click", () => {
     if (!compImg || !compFile) return;
     const q = Number(compQuality.value) / 100;
-    const w = Math.max(1, Math.round(compImg.width * compScale));
-    const h = Math.max(1, Math.round(compImg.height * compScale));
+    const w = Math.max(1, Number(compCustomW?.value) || Math.round(compImg.width * compScale));
+    const h = Math.max(1, Number(compCustomH?.value) || Math.round(compImg.height * compScale));
 
     const canvas = document.createElement("canvas");
     canvas.width = w;
@@ -143,7 +167,7 @@
         compInfo.textContent = `Hasil: ${w}×${h} px • ${fmtSize(blob.size)} (${badge})`;
         compDownload.href = compResultUrl;
         const ext = compFormat === "image/webp" ? "webp" : "jpg";
-        compDownload.download = `kompres-${compQuality.value}pct.${ext}`;
+        compDownload.download = `kompres-${w}x${h}-${compQuality.value}pct.${ext}`;
         compDownload.classList.remove("is-hidden");
       },
       compFormat,
