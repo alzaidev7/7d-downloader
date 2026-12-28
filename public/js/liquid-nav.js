@@ -369,3 +369,96 @@
 
   window.alert = (msg) => showToast(msg);
 })();
+
+
+// === SHEET SWIPE & BACK BUTTON ===
+(function () {
+  let sheetHistoryPushed = false;
+
+  function getSheet() {
+    return document.querySelector(".nbl-sheet, #nblSheet, [data-nbl-sheet]");
+  }
+  function getBackdrop() {
+    return document.querySelector(".nbl-sheet-backdrop, #nblSheetBackdrop, [data-nbl-backdrop]");
+  }
+  function isSheetOpen() {
+    const s = getSheet();
+    if (!s) return false;
+    return s.classList.contains("is-open") || s.classList.contains("open") || s.getAttribute("aria-hidden") === "false";
+  }
+  function closeSheet() {
+    const closeBtn = document.querySelector(".nbl-sheet-close, #nblSheetClose, [aria-label='Tutup']");
+    if (closeBtn) {
+      closeBtn.click();
+      return;
+    }
+    const s = getSheet();
+    const b = getBackdrop();
+    s?.classList.remove("is-open", "open");
+    b?.classList.remove("is-open", "open");
+  }
+
+  // 1. Pantau buka/tutup panel -> sinkron dengan tombol Back HP (history API)
+  const obs = new MutationObserver(() => {
+    if (isSheetOpen()) {
+      if (!sheetHistoryPushed) {
+        history.pushState({ __7dSheet: true }, "");
+        sheetHistoryPushed = true;
+      }
+    } else if (sheetHistoryPushed) {
+      sheetHistoryPushed = false;
+    }
+  });
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const sheet = getSheet();
+    if (!sheet) return;
+    obs.observe(sheet, { attributes: true, attributeFilter: ["class", "aria-hidden"] });
+
+    // 2. Swipe ke bawah untuk menutup panel (dari handle --- atau saat scroll di paling atas)
+    let startY = 0;
+    let currentY = 0;
+    let dragging = false;
+
+    sheet.addEventListener("touchstart", (e) => {
+      if (!isSheetOpen() || e.touches.length !== 1) return;
+      const onHandle = e.target.closest(".nbl-sheet-handle, .nbl-sheet-grab, .nbl-sheet-head, .nbl-sheet-header");
+      if (!onHandle && sheet.scrollTop > 0) return;
+      startY = e.touches[0].clientY;
+      currentY = startY;
+      dragging = true;
+      sheet.style.transition = "none";
+    }, { passive: true });
+
+    sheet.addEventListener("touchmove", (e) => {
+      if (!dragging) return;
+      currentY = e.touches[0].clientY;
+      const dy = currentY - startY;
+      if (dy > 0) {
+        sheet.style.transform = `translateY(${dy}px)`;
+      }
+    }, { passive: true });
+
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      const dy = currentY - startY;
+      sheet.style.transition = "";
+      sheet.style.transform = "";
+      if (dy > 80) {
+        closeSheet();
+      }
+    };
+
+    sheet.addEventListener("touchend", endDrag, { passive: true });
+    sheet.addEventListener("touchcancel", endDrag, { passive: true });
+  });
+
+  // 3. Tombol Back HP: tutup panel dulu sebelum navigasi mundur
+  window.addEventListener("popstate", () => {
+    if (isSheetOpen()) {
+      sheetHistoryPushed = false;
+      closeSheet();
+    }
+  });
+})();
