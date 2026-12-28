@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="/logo.png?v=2" />
   <link rel="stylesheet" href="/css/style.css?v=22" />
   <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
-  <link rel="stylesheet" href="/css/theme-nbl.css?v=30" />
+  <link rel="stylesheet" href="/css/theme-nbl.css?v=31" />
   <link rel="canonical" href="https://7d-downloader.pages.dev/link-wa/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Generator Link WhatsApp (wa.me) | 7Downloader" />
@@ -708,6 +708,97 @@
       </div>
     </section>
 
+    <!-- WORKSPACE: SPIN WHEEL -->
+    <section id="tab-spin-wheel" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <div class="tl-title-row">
+          <span class="tl-title-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.36 6.36"/><path d="M12 12 3 12"/><circle cx="12" cy="12" r="2"/></svg></span>
+          <h1>Spin Wheel</h1>
+        </div>
+        <p>Undi nama secara acak memakai crypto.getRandomValues langsung di browser.</p>
+      </div>
+      <div class="tools-panel">
+        <div class="sw-wheel-stage">
+          <div class="sw-pointer" aria-hidden="true"></div>
+          <canvas id="swCanvas" width="320" height="320" class="sw-canvas"></canvas>
+        </div>
+        <div class="tl-action-row">
+          <button type="button" id="swSpinBtn" class="tl-cta">Putar Roda</button>
+          <button type="button" id="swResetBtn" class="tl-link-btn tl-btn-fit">Ulang</button>
+        </div>
+        <div id="swResult" class="sw-result is-hidden">
+          <span class="sw-result-label">Pemenang</span>
+          <strong id="swWinnerName" class="sw-winner-name">-</strong>
+        </div>
+        <label class="sw-toggle">
+          <input type="checkbox" id="swRemoveWinner" />
+          <span>Hapus pemenang dari roda setelah diumumkan</span>
+        </label>
+        <p id="swError" class="tl-error is-hidden"></p>
+        <div class="tl-field">
+          <div class="tl-label">
+            <label for="swInput">Daftar Nama (1 per baris, 2–50)</label>
+            <span id="swCount">0 nama</span>
+          </div>
+          <textarea id="swInput" rows="5" class="tl-input" placeholder="Ali&#10;Budi&#10;Citra"></textarea>
+        </div>
+        <button type="button" id="swApplyBtn" class="tl-cta-outline">Terapkan Daftar Nama</button>
+        <div class="sw-history-box">
+          <div class="sw-history-head">
+            <strong>Riwayat Pemenang</strong>
+            <button type="button" id="swClearHistBtn" class="sw-mini-btn">Bersihkan</button>
+          </div>
+          <p id="swHistoryEmpty" class="tl-hint">Belum ada pemenang.</p>
+          <ul id="swHistory" class="sw-hist-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE: SCAN QR -->
+    <section id="tab-scan-qr" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <div class="tl-title-row">
+          <span class="tl-title-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4h-4z"/></svg></span>
+          <h1>Scan QR</h1>
+        </div>
+        <p>Pindai QR atau QRIS dari kamera belakang maupun galeri langsung di browser.</p>
+      </div>
+      <div class="tools-panel">
+        <input type="file" id="sqFileInput" accept="image/*" class="tl-file-hidden" />
+        <div class="tl-grid-2">
+          <button type="button" id="sqCamBtn" class="tl-cta">Buka Kamera</button>
+          <button type="button" id="sqStopBtn" class="tl-cta-cancel is-hidden">Matikan Kamera</button>
+          <button type="button" id="sqFileBtn" class="tl-cta-outline">Pilih dari Galeri</button>
+        </div>
+        <div id="sqVideoWrap" class="sq-video-wrap is-hidden">
+          <video id="sqVideo" playsinline muted class="sq-video"></video>
+        </div>
+        <p id="sqStatus" class="tl-hint is-hidden"></p>
+        <p id="sqError" class="tl-error is-hidden"></p>
+        <div id="sqResult" class="tl-stage is-hidden">
+          <div class="sq-result-box">
+            <span class="sw-result-label">Isi Kode QR</span>
+            <p id="sqResultText" class="sq-result-text"></p>
+          </div>
+          <div class="tl-grid-2">
+            <button type="button" id="sqCopyBtn" class="tl-cta-outline">Salin</button>
+            <a id="sqOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="tl-cta is-hidden">Buka Link</a>
+          </div>
+          <p id="sqCopyInfo" class="tl-result-info"></p>
+          <div id="sqQrisBox" class="sq-qris-box is-hidden">
+            <strong>Detail QRIS (EMV)</strong>
+            <div class="sq-qris-row"><span>Merchant</span><strong id="sqQrisMerchant">-</strong></div>
+            <div class="sq-qris-row"><span>Kota</span><strong id="sqQrisCity">-</strong></div>
+            <div class="sq-qris-row"><span>Nominal</span><strong id="sqQrisAmount">-</strong></div>
+            <div class="sq-qris-row"><span>Cek CRC</span><strong id="sqQrisCrc">-</strong></div>
+            <p class="tl-hint">Alat ini hanya membaca data QRIS. Pembayaran tetap dilakukan di aplikasi bank atau e-wallet kamu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
 
 
 
@@ -796,7 +887,7 @@
 
   <script src="ads.js?v=4"></script>
   <script type="module" src="/js/app.js?v=11"></script>
-  <script defer src="/js/liquid-nav.js?v=18"></script>
+  <script defer src="/js/liquid-nav.js?v=19"></script>
   <script defer src="/js/modules/tools.js?v=8"></script>
   <script defer src="/js/modules/stage1.js?v=3"></script>
   <script defer src="/js/modules/color-wheel.js?v=2"></script>
@@ -809,5 +900,7 @@
     });
   </script>
   <script defer src="/js/modules/denoise.js?v=2"></script>
+  <script defer src="/js/modules/spin-wheel.js?v=1"></script>
+  <script defer src="/js/modules/scan-qr.js?v=1"></script>
 </body>
 </html>
