@@ -266,6 +266,27 @@ async function fetchInstagramViaInstaFix(shortcode, kind) {
       const authorUser = authorRaw.startsWith("@") ? authorRaw : `@${authorName}`;
       const title = titleMatch ? decodeHtmlEntities(titleMatch[1]).trim().slice(0, 180) : "Instagram Media";
 
+      // 0. Fallback: proxy /videos/<shortcode>/1 kadang 302 redirect ke foto
+      if (kind === "p" && imageUrls.length === 0 && /\/videos\//i.test(rawVideoUrl)) {
+        for (let i = 1; i <= 10; i++) {
+          try {
+            const probe = await fetch(`${base}/videos/${shortcode}/${i}`, {
+              redirect: "manual",
+              signal: AbortSignal.timeout(4000),
+              headers: { "User-Agent": "Mozilla/5.0 (compatible; Discordbot/2.0; +https://discordapp.com)" },
+            });
+            const loc = probe.headers.get("Location");
+            if (probe.status < 300 || probe.status >= 400 || !loc) break;
+            if (!/\.(jpe?g|png|webp)(\?|$)/i.test(loc) && !/dst-jpg/i.test(loc)) break;
+            const resolved = resolveProxyUrl(loc, base);
+            if (!resolved || imageUrls.includes(resolved)) break;
+            imageUrls.push(resolved);
+          } catch {
+            break;
+          }
+        }
+      }
+
       // 1. Prioritaskan slide foto / carousel untuk tautan /p/
       if (kind === "p" && imageUrls.length > 0) {
         return {
