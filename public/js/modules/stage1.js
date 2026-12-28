@@ -82,13 +82,19 @@
       files.forEach((f, idx) => {
         const row = document.createElement("div");
         row.className = "tl-pdf-row";
-        row.innerHTML = `
-          <div class="tl-pdf-meta">
-            <strong>${idx + 1}. ${f.name.replace(/</g, "&lt;")}</strong>
-            <span>${fmtSize(f.size)}</span>
-          </div>
-          <button type="button" class="tl-pdf-del" aria-label="Hapus">×</button>
-        `;
+        const meta = document.createElement("div");
+        meta.className = "tl-pdf-meta";
+        const st = document.createElement("strong");
+        st.textContent = `${idx + 1}. ${f.name}`;
+        const sp = document.createElement("span");
+        sp.textContent = fmtSize(f.size);
+        meta.append(st, sp);
+        const del = document.createElement("button");
+        del.type = "button";
+        del.className = "tl-pdf-del";
+        del.setAttribute("aria-label", "Hapus");
+        del.textContent = "×";
+        row.append(meta, del);
         row.querySelector(".tl-pdf-del").addEventListener("click", () => {
           files.splice(idx, 1);
           f2pDl.classList.add("is-hidden");

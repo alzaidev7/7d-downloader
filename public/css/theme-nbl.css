@@ -1530,3 +1530,18 @@ html[data-theme="dark"] .tools-standalone {
   font-weight: 600 !important;
   opacity: 0.78 !important;
 }
+
+/* === FIX .is-hidden OVERRIDE === */
+.is-hidden,
+.tools-standalone .is-hidden,
+.tools-standalone .tl-stage.is-hidden,
+.tools-standalone .tl-dropzone.is-hidden,
+.tools-standalone .tl-progress.is-hidden,
+.tools-standalone .tl-error.is-hidden,
+.tools-standalone .tl-cta-cancel.is-hidden,
+.tools-standalone .tl-cta-outline.is-hidden,
+.tools-standalone .tl-cta.is-hidden,
+.tools-standalone .tl-link-btn.is-hidden,
+.tools-standalone .tl-file-hidden {
+  display: none !important;
+}
