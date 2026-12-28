@@ -362,7 +362,7 @@ export async function onRequestPost(context) {
     }
 
     // 1. Coba ekstraktor utama (Vercel)
-    if (endpoint) {
+    if (!result && endpoint) {
       try {
         const headers = {
           "Accept": "application/json",
