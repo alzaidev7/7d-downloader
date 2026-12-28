@@ -133,8 +133,11 @@
     dlBtn.classList.add("is-hidden");
     prog.classList.add("is-hidden");
 
+    if (/\.amr$/i.test(f.name) || /amr/i.test(f.type)) {
+      return showErr("Format .amr tidak didukung browser. Ubah dulu ke MP3, WAV, atau M4A lalu coba lagi.");
+    }
     if (!f.type.startsWith("audio/") && !/\.(mp3|wav|m4a|ogg|webm|aac|flac)$/i.test(f.name)) {
-      return showErr("File harus berupa audio (MP3, WAV, M4A, OGG, WebM).");
+      return showErr("File harus berupa audio (MP3, WAV, M4A, OGG, WebM, FLAC).");
     }
 
     audioFile = f;
@@ -220,7 +223,12 @@
       worker.postMessage({ type: "process", samples, sampleRate }, [samples.buffer]);
     } catch (err) {
       prog.classList.add("is-hidden");
-      showErr(err.message || "Gagal membaca file audio.");
+      const msg = err?.message || "";
+      if (/decode audio/i.test(msg)) {
+        showErr("Format atau codec audio ini tidak didukung browser. Gunakan MP3, WAV, M4A, OGG, atau WebM.");
+      } else {
+        showErr(msg || "Gagal membaca file audio.");
+      }
       cleanupWorker();
     }
   });
