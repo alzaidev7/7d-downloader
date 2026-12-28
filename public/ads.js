@@ -41,23 +41,15 @@
     el.appendChild(iframe);
   }
 
-  function mountNativeBanner(slotId, containerId, src) {
+  function clearSlot(slotId) {
     const el = document.getElementById(slotId);
     if (!el) return;
-    el.classList.remove("empty");
+    el.classList.add("empty");
     el.innerHTML = "";
-    const box = document.createElement("div");
-    box.id = containerId;
-    el.appendChild(box);
-    const s = document.createElement("script");
-    s.async = true;
-    s.setAttribute("fetchpriority", "high");
-    s.setAttribute("data-cfasync", "false");
-    s.src = src;
-    el.appendChild(s);
   }
 
   function initBanners() {
+    // Banner tipis di atas (320x50)
     mountIframeBanner(
       "adSlot1",
       "28b80907bbb00488326d80273ecb5696",
@@ -65,25 +57,16 @@
       50,
       "https://bauval.org/22/28b80907bbb00488326d80273ecb5696"
     );
-    mountNativeBanner(
-      "adSlot2",
-      "container-7e063b75425ad488d4fca35af726a332",
-      "https://bauval.org/21/7e063b75425ad488d4fca35af726a332"
-    );
+    // 1 kotak rapi di bawah kotak unduhan (300x250)
     mountIframeBanner(
-      "adSlot3",
+      "adSlot2",
       "f222e63890cb6f7f6c0690bf93a906bd",
       300,
       250,
       "https://bauval.org/22/f222e63890cb6f7f6c0690bf93a906bd"
     );
-    mountIframeBanner(
-      "adSlot4",
-      "28b80907bbb00488326d80273ecb5696",
-      320,
-      50,
-      "https://bauval.org/22/28b80907bbb00488326d80273ecb5696"
-    );
+    clearSlot("adSlot3");
+    clearSlot("adSlot4");
   }
 
   function loadPopunderOnce() {
