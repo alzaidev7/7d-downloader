@@ -615,7 +615,7 @@ html[data-theme="dark"] #tab-tools {
 /* Sub-tab brutalism */
 #tab-tools .tools-subtabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin: 16px 0 20px;
 }
@@ -924,4 +924,19 @@ html[data-theme="dark"] .tab-pill[data-tab="tools"].active { color: #60a5fa !imp
 .nbl-dock-pill:has(.tab-pill[data-tab="tools"].active) .nbl-liquid-lens {
   border-color: rgba(37, 99, 235, 0.5) !important;
   box-shadow: 0 0 16px rgba(37, 99, 235, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
+
+/* === FIX PREVIEW BOX OVERFLOW === */
+#tab-tools .tl-preview-box {
+  height: 320px !important;
+  padding: 8px;
+  box-sizing: border-box;
+  overflow: hidden !important;
+}
+#tab-tools .tl-thumb {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
 }
