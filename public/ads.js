@@ -85,12 +85,20 @@
 
   function mountStickyBanner() {
     if (document.getElementById("adStickyBar")) return;
+
+    // Beri ruang bawah agar footer & banner tidak terpotong floating bottom navbar
+    if (document.body) {
+      document.body.style.paddingBottom = "140px";
+    }
+
+    let closedByUser = false;
     const bar = document.createElement("div");
     bar.id = "adStickyBar";
     bar.style.cssText =
-      "position:fixed;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom,0px));" +
+      "position:fixed;left:50%;transform:translateX(-50%) translateY(16px);bottom:calc(74px + env(safe-area-inset-bottom,0px));" +
       "z-index:900;background:rgba(15,23,42,0.92);backdrop-filter:blur(6px);" +
-      "border-radius:10px;padding:4px 26px 4px 6px;box-shadow:0 4px 16px rgba(0,0,0,0.28);max-width:calc(100vw - 12px);";
+      "border-radius:10px;padding:4px 26px 4px 6px;box-shadow:0 4px 16px rgba(0,0,0,0.28);max-width:calc(100vw - 12px);" +
+      "opacity:0;pointer-events:none;transition:opacity 0.25s ease,transform 0.25s ease;";
 
     const closeBtn = document.createElement("button");
     closeBtn.type = "button";
@@ -99,11 +107,24 @@
     closeBtn.style.cssText =
       "position:absolute;top:2px;right:4px;width:20px;height:20px;border:0;border-radius:50%;" +
       "background:rgba(255,255,255,0.18);color:#fff;font-size:14px;line-height:1;cursor:pointer;padding:0;";
-    closeBtn.addEventListener("click", () => bar.remove());
+    closeBtn.addEventListener("click", () => {
+      closedByUser = true;
+      bar.remove();
+    });
 
     bar.appendChild(closeBtn);
     bar.appendChild(createBannerIframe(BANNER_320_KEY, 320, 50, BANNER_320_SRC));
     document.body.appendChild(bar);
+
+    const toggleOnScroll = () => {
+      if (closedByUser) return;
+      const show = window.scrollY > 220;
+      bar.style.opacity = show ? "1" : "0";
+      bar.style.pointerEvents = show ? "auto" : "none";
+      bar.style.transform = show ? "translateX(-50%) translateY(0)" : "translateX(-50%) translateY(16px)";
+    };
+    window.addEventListener("scroll", toggleOnScroll, { passive: true });
+    toggleOnScroll();
   }
 
   function initBanners() {
