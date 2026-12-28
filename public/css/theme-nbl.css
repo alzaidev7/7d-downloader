@@ -594,24 +594,214 @@ details:first-of-type { border-top: 1px solid var(--border) !important; }
 }
 
 /* === TAB TOOLS === */
-.tools-subtabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
-.tools-subtab { padding: 8px 14px; border-radius: 999px; border: 1.5px solid currentColor; background: transparent; color: inherit; cursor: pointer; font-weight: 600; font-size: 0.9rem; opacity: 0.7; }
-.tools-subtab.active { opacity: 1; background: rgba(128,128,128,0.18); }
-.tools-panel { display: flex; flex-direction: column; gap: 10px; }
-.tools-label { font-size: 0.9rem; font-weight: 600; margin-top: 4px; }
-.tools-input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid rgba(128,128,128,0.4); background: transparent; color: inherit; }
-.tools-range { width: 100%; }
-.tools-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.tools-check { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
-.tools-btn { margin-top: 6px; text-align: center; text-decoration: none; display: inline-block; }
-.tools-info { font-size: 0.88rem; opacity: 0.85; margin: 4px 0; }
-.tools-preview { max-width: 100%; border-radius: 12px; border: 1px solid rgba(128,128,128,0.3); margin-top: 6px; }
-
-/* === TOOLS ACCENT COLOR === */
-.tab-pill[data-tab="tools"].active {
-  color: #8b5cf6 !important;
+#tab-tools {
+  --tools-accent: #7c3aed;
+  --tools-accent-hover: #6d28d9;
+  --tools-accent-soft: rgba(124, 58, 237, 0.12);
+  --tools-surface: rgba(128, 128, 128, 0.08);
+  --tools-border: rgba(128, 128, 128, 0.28);
 }
-.nbl-dock-pill:has(.tab-pill[data-tab="tools"].active) .nbl-liquid-lens {
-  border-color: rgba(139, 92, 246, 0.55) !important;
-  box-shadow: 0 0 18px rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+
+html[data-theme="dark"] #tab-tools {
+  --tools-accent: #8b5cf6;
+  --tools-accent-hover: #a78bfa;
+  --tools-accent-soft: rgba(139, 92, 246, 0.2);
+  --tools-surface: rgba(255, 255, 255, 0.05);
+  --tools-border: rgba(255, 255, 255, 0.18);
+}
+
+/* Wajib: pastikan elemen [hidden] benar-benar hilang */
+#tab-tools [hidden] {
+  display: none !important;
+}
+
+/* Segmented control 1 baris rapi di HP */
+#tab-tools .tools-subtabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  margin: 16px 0 20px;
+  border-radius: 14px;
+  background: var(--tools-surface);
+  border: 1.5px solid var(--tools-border);
+}
+
+#tab-tools .tools-subtab {
+  min-width: 0;
+  padding: 9px 6px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+}
+
+#tab-tools .tools-subtab:hover {
+  opacity: 1;
+}
+
+#tab-tools .tools-subtab.active {
+  opacity: 1;
+  background: var(--tools-accent);
+  color: #ffffff;
+  border-color: var(--tools-accent);
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+}
+
+#tab-tools .tools-subtab:focus-visible,
+#tab-tools .tools-input:focus-visible,
+#tab-tools .tools-btn:focus-visible {
+  outline: 2px solid var(--tools-accent);
+  outline-offset: 2px;
+}
+
+/* Panel tunggal */
+#tab-tools .tools-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#tab-tools .tools-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+#tab-tools #toolCompQualityVal {
+  color: var(--tools-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+#tab-tools .tools-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--tools-border);
+  background: var(--tools-surface);
+  color: inherit;
+  font-size: 0.92rem;
+}
+
+#tab-tools input[type="file"].tools-input {
+  padding: 8px;
+  cursor: pointer;
+}
+
+#tab-tools input[type="file"].tools-input::file-selector-button {
+  margin-right: 10px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--tools-accent);
+  border-radius: 9px;
+  background: var(--tools-accent-soft);
+  color: var(--tools-accent);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+#tab-tools .tools-range,
+#tab-tools input[type="checkbox"] {
+  accent-color: var(--tools-accent);
+  cursor: pointer;
+}
+
+#tab-tools .tools-range {
+  width: 100%;
+  margin: 4px 0 8px;
+}
+
+#tab-tools .tools-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+#tab-tools .tools-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Tombol CTA tegas & jelas */
+#tab-tools .tools-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 12px 16px;
+  margin-top: 6px;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 120ms ease, background 160ms ease, opacity 160ms ease;
+}
+
+#tab-tools button.tools-btn.btn-primary {
+  background: var(--tools-accent) !important;
+  color: #ffffff !important;
+  border: 2px solid var(--tools-accent) !important;
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+}
+
+#tab-tools button.tools-btn.btn-primary:hover:not(:disabled) {
+  background: var(--tools-accent-hover) !important;
+  border-color: var(--tools-accent-hover) !important;
+}
+
+#tab-tools button.tools-btn.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#tab-tools a.tools-btn.btn-secondary {
+  background: var(--tools-accent-soft) !important;
+  color: var(--tools-accent) !important;
+  border: 1.5px solid var(--tools-accent) !important;
+}
+
+#tab-tools .tools-info {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  opacity: 0.88;
+  margin: 0;
+}
+
+#tab-tools .tools-info:empty {
+  display: none;
+}
+
+#tab-tools .tools-preview {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1.5px solid var(--tools-border);
+  margin-top: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tab-tools .tools-subtab,
+  #tab-tools .tools-btn {
+    transition: none;
+  }
 }
