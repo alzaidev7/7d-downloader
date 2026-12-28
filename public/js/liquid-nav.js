@@ -4,6 +4,7 @@
     removebg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m3 15 5-5 4 4 3-3 6 6"/></svg>`,
     qrstudio: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h7"/></svg>`,
     brat: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h14"/></svg>`,
+    tools: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>`,
   };
 
   const UNDO_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`;
@@ -47,6 +48,24 @@
     const syncFab = () => fab.classList.toggle("is-visible", window.scrollY > 100);
     window.addEventListener("scroll", syncFab, { passive: true });
     syncFab();
+
+    
+    const ROUTES = {
+      downloader: "/",
+      removebg: "/remove-bg/",
+      qrstudio: "/qr-studio/",
+      brat: "/brat/",
+      tools: "/tools/",
+    };
+    const PATH_TO_TAB = Object.fromEntries(
+      Object.entries(ROUTES).map(([k, v]) => [v.replace(/\/$/, "") || "/", k])
+    );
+    window.addEventListener("popstate", () => {
+      const p = location.pathname.replace(/\/$/, "") || "/";
+      const t = PATH_TO_TAB[p];
+      const target = t && tabs.find((b) => b.dataset.tab === t);
+      if (target && !target.classList.contains("active")) target.click();
+    });
 
     tabs.forEach((btn) => {
       const key = btn.dataset.tab || "";
@@ -98,12 +117,19 @@
     requestAnimationFrame(() => moveLens(active(), true));
     window.addEventListener("load", () => moveLens(active(), true));
     window.addEventListener("resize", () => moveLens(active(), true));
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => moveLens(active(), true)).observe(nav);
+    }
 
     tabs.forEach((btn) => {
       btn.addEventListener("click", () => {
         requestAnimationFrame(() => {
           moveLens(btn, false);
           enhanceUndoRedo();
+          const nextPath = ROUTES[btn.dataset.tab];
+          if (nextPath && location.pathname !== nextPath) {
+            history.pushState({ tab: btn.dataset.tab }, "", nextPath);
+          }
           if (window.scrollY > 40) window.scrollTo({ top: 0, behavior: "smooth" });
         });
       });

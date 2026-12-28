@@ -606,3 +606,12 @@ details:first-of-type { border-top: 1px solid var(--border) !important; }
 .tools-btn { margin-top: 6px; text-align: center; text-decoration: none; display: inline-block; }
 .tools-info { font-size: 0.88rem; opacity: 0.85; margin: 4px 0; }
 .tools-preview { max-width: 100%; border-radius: 12px; border: 1px solid rgba(128,128,128,0.3); margin-top: 6px; }
+
+/* === TOOLS ACCENT COLOR === */
+.tab-pill[data-tab="tools"].active {
+  color: #8b5cf6 !important;
+}
+.nbl-dock-pill:has(.tab-pill[data-tab="tools"].active) .nbl-liquid-lens {
+  border-color: rgba(139, 92, 246, 0.55) !important;
+  box-shadow: 0 0 18px rgba(139, 92, 246, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+}
