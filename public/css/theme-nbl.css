@@ -595,152 +595,193 @@ details:first-of-type { border-top: 1px solid var(--border) !important; }
 
 /* === TAB TOOLS === */
 #tab-tools {
-  --tools-accent: #7c3aed;
-  --tools-accent-hover: #6d28d9;
-  --tools-accent-soft: rgba(124, 58, 237, 0.12);
-  --tools-surface: rgba(128, 128, 128, 0.08);
-  --tools-border: rgba(128, 128, 128, 0.28);
+  --tl-accent: #2563eb;
+  --tl-accent-hover: #1d4ed8;
+  --tl-accent-soft: rgba(37, 99, 235, 0.1);
+  --tl-bg-soft: rgba(15, 23, 42, 0.04);
+  --tl-border: rgba(15, 23, 42, 0.14);
 }
-
 html[data-theme="dark"] #tab-tools {
-  --tools-accent: #8b5cf6;
-  --tools-accent-hover: #a78bfa;
-  --tools-accent-soft: rgba(139, 92, 246, 0.2);
-  --tools-surface: rgba(255, 255, 255, 0.05);
-  --tools-border: rgba(255, 255, 255, 0.18);
+  --tl-accent: #60a5fa;
+  --tl-accent-hover: #93c5fd;
+  --tl-accent-soft: rgba(96, 165, 250, 0.15);
+  --tl-bg-soft: rgba(255, 255, 255, 0.05);
+  --tl-border: rgba(255, 255, 255, 0.16);
 }
+#tab-tools .is-hidden { display: none !important; }
+#tab-tools .tl-file-hidden { display: none !important; }
 
-/* Wajib: pastikan elemen [hidden] benar-benar hilang */
-#tab-tools [hidden] {
-  display: none !important;
-}
-
-/* Segmented control 1 baris rapi di HP */
 #tab-tools .tools-subtabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   padding: 5px;
-  margin: 16px 0 20px;
-  border-radius: 14px;
-  background: var(--tools-surface);
-  border: 1.5px solid var(--tools-border);
+  margin: 14px 0 20px;
+  border-radius: 12px;
+  background: var(--tl-bg-soft);
+  border: 1px solid var(--tl-border);
 }
-
 #tab-tools .tools-subtab {
   min-width: 0;
   padding: 9px 6px;
-  border-radius: 10px;
-  border: 1.5px solid transparent;
+  border: 0;
+  border-radius: 8px;
   background: transparent;
   color: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-size: 0.84rem;
+  font-weight: 600;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   cursor: pointer;
-  opacity: 0.72;
-  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, opacity 160ms ease;
+  opacity: 0.68;
+  transition: background 150ms ease, opacity 150ms ease;
 }
-
-#tab-tools .tools-subtab:hover {
-  opacity: 1;
-}
-
 #tab-tools .tools-subtab.active {
   opacity: 1;
-  background: var(--tools-accent);
+  background: var(--tl-accent);
   color: #ffffff;
-  border-color: var(--tools-accent);
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.28);
+}
+html[data-theme="dark"] #tab-tools .tools-subtab.active {
+  color: #0f172a;
 }
 
-#tab-tools .tools-subtab:focus-visible,
-#tab-tools .tools-input:focus-visible,
-#tab-tools .tools-btn:focus-visible {
-  outline: 2px solid var(--tools-accent);
-  outline-offset: 2px;
-}
-
-/* Panel tunggal */
-#tab-tools .tools-panel {
+/* Layar awal bersih ala iLoveIMG */
+#tab-tools .tl-dropzone {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-#tab-tools .tools-label {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  font-size: 0.88rem;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 36px 16px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--tl-border);
+  background: var(--tl-bg-soft);
+}
+#tab-tools .tl-cta-pick {
+  min-width: 210px;
+  padding: 15px 28px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--tl-accent);
+  color: #ffffff;
+  font-size: 1.05rem;
   font-weight: 700;
-  margin-top: 2px;
-}
-
-#tab-tools #toolCompQualityVal {
-  color: var(--tools-accent);
-  font-variant-numeric: tabular-nums;
-}
-
-#tab-tools .tools-input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 11px 12px;
-  border-radius: 12px;
-  border: 1.5px solid var(--tools-border);
-  background: var(--tools-surface);
-  color: inherit;
-  font-size: 0.92rem;
-}
-
-#tab-tools input[type="file"].tools-input {
-  padding: 8px;
   cursor: pointer;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.22);
 }
-
-#tab-tools input[type="file"].tools-input::file-selector-button {
-  margin-right: 10px;
-  padding: 8px 12px;
-  border: 1.5px solid var(--tools-accent);
-  border-radius: 9px;
-  background: var(--tools-accent-soft);
-  color: var(--tools-accent);
-  font-weight: 700;
+html[data-theme="dark"] #tab-tools .tl-cta-pick {
+  color: #0f172a;
+}
+#tab-tools .tl-hint {
+  margin: 0;
   font-size: 0.82rem;
-  cursor: pointer;
+  opacity: 0.72;
 }
 
-#tab-tools .tools-range,
-#tab-tools input[type="checkbox"] {
-  accent-color: var(--tools-accent);
-  cursor: pointer;
-}
-
-#tab-tools .tools-range {
-  width: 100%;
-  margin: 4px 0 8px;
-}
-
-#tab-tools .tools-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-#tab-tools .tools-check {
+/* Preview card setelah pilih file */
+#tab-tools .tl-stage {
   display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+#tab-tools .tl-preview-card {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 8px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--tl-border);
+  background: var(--tl-bg-soft);
+}
+#tab-tools .tl-thumb {
+  max-width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+#tab-tools .tl-file-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  max-width: 100%;
+}
+#tab-tools .tl-file-caption strong {
   font-size: 0.9rem;
+  word-break: break-all;
+}
+#tab-tools .tl-file-caption span {
+  font-size: 0.8rem;
+  opacity: 0.72;
+}
+#tab-tools .tl-link-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--tl-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--tl-accent);
+  font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-/* Tombol CTA tegas & jelas */
-#tab-tools .tools-btn {
+/* Controls */
+#tab-tools .tl-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+#tab-tools .tl-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+#tab-tools .tl-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#tab-tools .tl-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+#tab-tools .tl-select,
+#tab-tools .tl-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--tl-border) !important;
+  background: var(--tl-bg-soft) !important;
+  color: inherit;
+  font-size: 0.92rem;
+  outline: none !important;
+  box-shadow: none !important;
+}
+#tab-tools .tl-select:focus,
+#tab-tools .tl-input:focus {
+  border-color: var(--tl-accent) !important;
+}
+#tab-tools .tl-range,
+#tab-tools input[type="checkbox"] {
+  accent-color: var(--tl-accent);
+  cursor: pointer;
+}
+#tab-tools .tl-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Tombol aksi */
+#tab-tools .tl-cta,
+#tab-tools .tl-cta-outline {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -748,60 +789,85 @@ html[data-theme="dark"] #tab-tools {
   box-sizing: border-box;
   min-height: 46px;
   padding: 12px 16px;
-  margin-top: 6px;
   border-radius: 12px;
   font-size: 0.95rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 120ms ease, background 160ms ease, opacity 160ms ease;
 }
-
-#tab-tools button.tools-btn.btn-primary {
-  background: var(--tools-accent) !important;
-  color: #ffffff !important;
-  border: 2px solid var(--tools-accent) !important;
-  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
+#tab-tools .tl-cta {
+  border: 0;
+  background: var(--tl-accent);
+  color: #ffffff;
 }
-
-#tab-tools button.tools-btn.btn-primary:hover:not(:disabled) {
-  background: var(--tools-accent-hover) !important;
-  border-color: var(--tools-accent-hover) !important;
+html[data-theme="dark"] #tab-tools .tl-cta {
+  color: #0f172a;
 }
-
-#tab-tools button.tools-btn.btn-primary:disabled {
-  opacity: 0.6;
+#tab-tools .tl-cta:disabled {
+  opacity: 0.45;
   cursor: not-allowed;
 }
-
-#tab-tools a.tools-btn.btn-secondary {
-  background: var(--tools-accent-soft) !important;
-  color: var(--tools-accent) !important;
-  border: 1.5px solid var(--tools-accent) !important;
+#tab-tools .tl-cta-outline {
+  border: 1.5px solid var(--tl-accent);
+  background: var(--tl-accent-soft);
+  color: var(--tl-accent);
 }
-
-#tab-tools .tools-info {
-  font-size: 0.85rem;
-  line-height: 1.45;
-  opacity: 0.88;
+#tab-tools .tl-result-info {
   margin: 0;
+  text-align: center;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+#tab-tools .tl-result-info:empty { display: none; }
+
+/* PDF list */
+#tab-tools .tl-pdf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#tab-tools .tl-pdf-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--tl-border);
+  background: var(--tl-bg-soft);
+}
+#tab-tools .tl-pdf-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+#tab-tools .tl-pdf-meta strong {
+  font-size: 0.86rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#tab-tools .tl-pdf-meta span {
+  font-size: 0.78rem;
+  opacity: 0.7;
+}
+#tab-tools .tl-pdf-del {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.14);
+  color: #dc2626;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
-#tab-tools .tools-info:empty {
-  display: none;
-}
-
-#tab-tools .tools-preview {
-  max-width: 100%;
-  height: auto;
-  border-radius: 12px;
-  border: 1.5px solid var(--tools-border);
-  margin-top: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #tab-tools .tools-subtab,
-  #tab-tools .tools-btn {
-    transition: none;
-  }
+/* === TOOLS ACCENT COLOR === */
+.tab-pill[data-tab="tools"].active { color: #2563eb !important; }
+html[data-theme="dark"] .tab-pill[data-tab="tools"].active { color: #60a5fa !important; }
+.nbl-dock-pill:has(.tab-pill[data-tab="tools"].active) .nbl-liquid-lens {
+  border-color: rgba(37, 99, 235, 0.45) !important;
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
 }

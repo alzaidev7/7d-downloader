@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="/logo.png" />
   <link rel="stylesheet" href="css/style.css?v=22" />
   <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
-  <link rel="stylesheet" href="css/theme-nbl.css?v=11" />
+  <link rel="stylesheet" href="css/theme-nbl.css?v=12" />
   <link rel="canonical" href="https://7d-downloader.pages.dev/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="7Downloader — Download Video TikTok, IG, FB & Alat Media Gratis" />
@@ -215,55 +215,116 @@
     <section id="tab-tools" class="workspace-card hidden">
       <div class="card-header">
         <h1>Tools Media &amp; PDF</h1>
-        <p>Kompres foto sampai burik, resize gambar, dan gabung PDF langsung di browser tanpa upload ke server.</p>
+        <p>Kompres foto, ubah resolusi, dan gabung PDF langsung di browser tanpa upload.</p>
       </div>
-      <div class="tools-subtabs">
+
+      <div class="tools-subtabs" role="tablist">
         <button type="button" class="tools-subtab active" data-subtab="compress">Kompres</button>
         <button type="button" class="tools-subtab" data-subtab="resize">Resize</button>
-        <button type="button" class="tools-subtab" data-subtab="pdf">PDF</button>
+        <button type="button" class="tools-subtab" data-subtab="pdf">Gabung PDF</button>
       </div>
 
+      <!-- 1. KOMPRES FOTO -->
       <div id="sub-compress" class="tools-panel">
-        <label class="tools-label">Pilih Foto</label>
-        <input type="file" id="toolCompInput" accept="image/*" class="tools-input" />
-        <label class="tools-label">Kualitas: <strong id="toolCompQualityVal">60%</strong></label>
-        <input type="range" id="toolCompQuality" min="5" max="100" value="60" class="tools-range" />
-        <label class="tools-label">Format Output</label>
-        <select id="toolCompFormat" class="tools-input">
-          <option value="image/jpeg">JPEG (Paling kompatibel)</option>
-          <option value="image/webp">WebP (Lebih kecil)</option>
-        </select>
-        <button type="button" id="toolCompBtn" class="btn-primary tools-btn">Kompres Sekarang</button>
-        <p id="toolCompInfo" class="tools-info"></p>
-        <img id="toolCompPreview" class="tools-preview" alt="Hasil kompres" hidden />
-        <a id="toolCompDownload" class="btn-secondary tools-btn" hidden>Unduh Hasil</a>
-      </div>
-
-      <div id="sub-resize" class="tools-panel" hidden>
-        <label class="tools-label">Pilih Gambar</label>
-        <input type="file" id="toolResInput" accept="image/*" class="tools-input" />
-        <div class="tools-row">
-          <div>
-            <label class="tools-label">Lebar (px)</label>
-            <input type="number" id="toolResW" min="1" class="tools-input" />
-          </div>
-          <div>
-            <label class="tools-label">Tinggi (px)</label>
-            <input type="number" id="toolResH" min="1" class="tools-input" />
-          </div>
+        <input type="file" id="toolCompInput" accept="image/*" class="tl-file-hidden" />
+        <div id="compEmpty" class="tl-dropzone">
+          <button type="button" id="compPickBtn" class="tl-cta-pick">Pilih Foto</button>
+          <p class="tl-hint">JPG, PNG, atau WebP • Diproses lokal di perangkat</p>
         </div>
-        <label class="tools-check"><input type="checkbox" id="toolResLock" checked /> Kunci rasio aspek</label>
-        <button type="button" id="toolResBtn" class="btn-primary tools-btn">Resize Sekarang</button>
-        <p id="toolResInfo" class="tools-info"></p>
-        <img id="toolResPreview" class="tools-preview" alt="Hasil resize" hidden />
-        <a id="toolResDownload" class="btn-secondary tools-btn" hidden>Unduh PNG</a>
+
+        <div id="compStage" class="tl-stage is-hidden">
+          <div class="tl-preview-card">
+            <img id="toolCompPreview" class="tl-thumb" alt="Preview foto" />
+            <div class="tl-file-caption">
+              <strong id="compFileName">foto.jpg</strong>
+              <span id="compFileMeta">-</span>
+            </div>
+            <button type="button" id="compChangeBtn" class="tl-link-btn">Ganti Foto</button>
+          </div>
+
+          <div class="tl-controls">
+            <div class="tl-field">
+              <div class="tl-label"><span>Kualitas</span><strong id="toolCompQualityVal">60%</strong></div>
+              <input type="range" id="toolCompQuality" min="5" max="100" value="60" class="tl-range" />
+            </div>
+            <div class="tl-grid-2">
+              <div class="tl-field">
+                <label class="tl-label" for="toolCompScale">Resolusi</label>
+                <select id="toolCompScale" class="tl-select">
+                  <option value="1">Asli (100%)</option>
+                  <option value="0.75">Sedang (75%)</option>
+                  <option value="0.5">Kecil (50%)</option>
+                  <option value="0.35">Burik (35%)</option>
+                </select>
+              </div>
+              <div class="tl-field">
+                <label class="tl-label" for="toolCompFormat">Format</label>
+                <select id="toolCompFormat" class="tl-select">
+                  <option value="image/jpeg">JPEG</option>
+                  <option value="image/webp">WebP</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="toolCompBtn" class="tl-cta">Kompres Foto</button>
+          <p id="toolCompInfo" class="tl-result-info"></p>
+          <a id="toolCompDownload" class="tl-cta-outline is-hidden">Unduh Hasil</a>
+        </div>
       </div>
 
-      <div id="sub-pdf" class="tools-panel" hidden>
-        <label class="tools-label">Pilih 2 atau lebih file PDF (maks. total 25 MB)</label>
-        <input type="file" id="toolPdfInput" accept="application/pdf" multiple class="tools-input" />
-        <button type="button" id="toolPdfBtn" class="btn-primary tools-btn">Gabung &amp; Unduh PDF</button>
-        <p id="toolPdfInfo" class="tools-info"></p>
+      <!-- 2. RESIZE GAMBAR -->
+      <div id="sub-resize" class="tools-panel is-hidden">
+        <input type="file" id="toolResInput" accept="image/*" class="tl-file-hidden" />
+        <div id="resEmpty" class="tl-dropzone">
+          <button type="button" id="resPickBtn" class="tl-cta-pick">Pilih Gambar</button>
+          <p class="tl-hint">Ubah ukuran lebar &amp; tinggi dalam piksel (px)</p>
+        </div>
+
+        <div id="resStage" class="tl-stage is-hidden">
+          <div class="tl-preview-card">
+            <img id="toolResPreview" class="tl-thumb" alt="Preview resize" />
+            <div class="tl-file-caption">
+              <strong id="resFileName">gambar.png</strong>
+              <span id="resFileMeta">-</span>
+            </div>
+            <button type="button" id="resChangeBtn" class="tl-link-btn">Ganti Gambar</button>
+          </div>
+
+          <div class="tl-controls">
+            <div class="tl-grid-2">
+              <div class="tl-field">
+                <label class="tl-label" for="toolResW">Lebar (px)</label>
+                <input type="number" id="toolResW" min="1" class="tl-input" />
+              </div>
+              <div class="tl-field">
+                <label class="tl-label" for="toolResH">Tinggi (px)</label>
+                <input type="number" id="toolResH" min="1" class="tl-input" />
+              </div>
+            </div>
+            <label class="tl-check"><input type="checkbox" id="toolResLock" checked /> Kunci rasio aspek</label>
+          </div>
+
+          <button type="button" id="toolResBtn" class="tl-cta">Resize Gambar</button>
+          <p id="toolResInfo" class="tl-result-info"></p>
+          <a id="toolResDownload" class="tl-cta-outline is-hidden">Unduh PNG</a>
+        </div>
+      </div>
+
+      <!-- 3. GABUNG PDF -->
+      <div id="sub-pdf" class="tools-panel is-hidden">
+        <input type="file" id="toolPdfInput" accept="application/pdf" multiple class="tl-file-hidden" />
+        <div id="pdfEmpty" class="tl-dropzone">
+          <button type="button" id="pdfPickBtn" class="tl-cta-pick">Pilih File PDF</button>
+          <p class="tl-hint">Bisa tambah satu per satu atau sekaligus (maks. 25 MB)</p>
+        </div>
+
+        <div id="pdfStage" class="tl-stage is-hidden">
+          <div id="pdfFileList" class="tl-pdf-list"></div>
+          <button type="button" id="pdfAddMoreBtn" class="tl-cta-outline">+ Tambah PDF Lain</button>
+          <button type="button" id="toolPdfBtn" class="tl-cta" disabled>Gabung &amp; Unduh PDF</button>
+          <p id="toolPdfInfo" class="tl-result-info"></p>
+        </div>
       </div>
     </section>
 
@@ -360,6 +421,6 @@
   <script src="ads.js?v=4"></script>
   <script type="module" src="js/app.js?v=11"></script>
   <script defer src="js/liquid-nav.js?v=10"></script>
-  <script defer src="js/modules/tools.js?v=1"></script>
+  <script defer src="js/modules/tools.js?v=2"></script>
 </body>
 </html>
