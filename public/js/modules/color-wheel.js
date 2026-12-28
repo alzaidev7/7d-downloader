@@ -38,8 +38,8 @@
   }
 
   const PRESETS = [
-    "#111827", "#ffffff", "#dc2626", "#2563eb",
-    "#059669", "#eab308", "#7c3aed", "#f97316",
+    "#18181b", "#fafafa", "#b91c1c", "#1e3a5f",
+    "#166534", "#b45309", "#475569", "#5c3d2e",
   ];
 
   let activeInput = null;
