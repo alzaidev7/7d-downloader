@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kompres Foto Online — Kecilkan Ukuran & Resolusi Gratis | 7Downloader</title>
+  <meta name="description" content="Kompres ukuran foto JPEG/WebP hingga 1% dan atur preset resolusi langsung di browser tanpa upload ke server." />
+  <link rel="icon" type="image/png" href="/logo.png?v=2" />
+  <link rel="apple-touch-icon" href="/logo.png?v=2" />
+  <link rel="stylesheet" href="/css/style.css?v=22" />
+  <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
+  <link rel="stylesheet" href="/css/theme-nbl.css?v=18" />
+  <link rel="canonical" href="https://7d-downloader.pages.dev/kompres-foto/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Kompres Foto Online — Kecilkan Ukuran & Resolusi Gratis | 7Downloader" />
+  <meta property="og:description" content="Kompres ukuran foto JPEG/WebP hingga 1% dan atur preset resolusi langsung di browser tanpa upload ke server." />
+  <meta property="og:url" content="https://7d-downloader.pages.dev/kompres-foto/" />
+  <meta property="og:image" content="https://7d-downloader.pages.dev/logo.png?v=2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="/logo.png?v=2" alt="Logo 7D" width="30" height="30" class="brand-logo" />
+        <span class="brand-name">7Downloader</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btnThemeToggle" class="btn-icon" title="Ganti Tema" aria-label="Ganti Tema">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- 4 Tab Navigasi Utama -->
+    <nav class="tab-bar" role="tablist" aria-label="Pilih Alat">
+      <button type="button" class="tab-pill active" data-tab="downloader" role="tab" aria-selected="true">Downloader</button>
+      <button type="button" class="tab-pill" data-tab="removebg" role="tab" aria-selected="false">Remove BG</button>
+      <button type="button" class="tab-pill" data-tab="qrstudio" role="tab" aria-selected="false">QR Studio</button>
+      <button type="button" class="tab-pill" data-tab="brat" role="tab" aria-selected="false">Brat Maker</button>
+      <button type="button" class="tab-pill" data-tab="more" aria-expanded="false" aria-controls="moreSheet">Lainnya</button>
+    </nav>
+
+    <div id="adSlot1" class="ad-container empty" data-ad-zone="top-banner"></div>
+
+    <!-- WORKSPACE 1: MEDIA DOWNLOADER -->
+    <section id="tab-downloader" class="workspace-card">
+      <div class="card-header">
+        <h1>Media Downloader</h1>
+        <p>Simpan video MP4 dan audio MP3 tanpa watermark dari TikTok, Instagram, atau Facebook.</p>
+      </div>
+      <div class="input-with-paste">
+        <input type="url" id="dlUrlInput" placeholder="Tempel link di sini" autocomplete="off" />
+        <button type="button" id="btnPasteUrl" class="btn-paste">Paste</button>
+      </div>
+      <button type="button" id="btnDownloadRun" class="btn-emerald full">Download</button>
+
+      <div class="platform-badges" style="margin-top: 14px;">
+        <span class="badge">TikTok</span>
+        <span class="badge">Instagram</span>
+        <span class="badge">Facebook</span>
+        <span class="badge accent">MP4 / MP3</span>
+      </div>
+
+      <div id="dlResultBox" class="result-area hidden"></div>
+    </section>
+
+    <!-- WORKSPACE 2: REMOVE BG -->
+    <section id="tab-removebg" class="workspace-card hidden">
+      <div class="card-header">
+        <div class="header-row">
+          <div>
+            <h1>Remove BG</h1>
+            <p>Hapus latar belakang foto otomatis di browser, atur warna latar, blur, dan bayangan.</p>
+          </div>
+          <div class="editor-top-tools hidden" id="bgTopTools">
+            <button type="button" id="btnBgCompare" class="btn-ghost-sm">Bandingkan</button>
+            <button type="button" id="btnBgUndo" class="btn-ghost-sm">Undo</button>
+            <button type="button" id="btnBgRedo" class="btn-ghost-sm">Redo</button>
+            <button type="button" id="btnBgDownload" class="btn-emerald-sm">Unduh PNG</button>
+          </div>
+        </div>
+      </div>
+
+      <label for="bgFileInput" id="bgUploadDrop" class="upload-dropzone">
+        <input type="file" id="bgFileInput" accept="image/jpeg,image/png,image/webp" hidden />
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7; margin-bottom:6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span class="drop-title">Pilih atau tarik foto ke sini</span>
+        <span class="drop-sub">JPG, PNG, atau WebP (maks. 4 MB)</span>
+      </label>
+
+      <div id="bgEditorWrap" class="bg-editor-wrap hidden">
+        <div class="canvas-stage" id="canvasStage">
+          <canvas id="bgCanvasOutput"></canvas>
+        </div>
+
+        <div class="editor-dock">
+          <div class="dock-tabs">
+            <button type="button" class="dock-btn active" data-panel="panel-bg">Latar</button>
+            <button type="button" class="dock-btn" data-panel="panel-cutout">Kuas</button>
+            <button type="button" class="dock-btn" data-panel="panel-effects">Efek</button>
+            <button type="button" class="dock-btn" data-panel="panel-text">Teks</button>
+          </div>
+
+          <div id="panel-bg" class="dock-panel">
+            <div class="color-swatches">
+              <button type="button" class="swatch transparent" data-bg="transparent" title="Transparan"></button>
+              <button type="button" class="swatch" style="background:#ffffff" data-bg="#ffffff"></button>
+              <button type="button" class="swatch" style="background:#09090b" data-bg="#09090b"></button>
+              <button type="button" class="swatch" style="background:#ef4444" data-bg="#ef4444"></button>
+              <button type="button" class="swatch" style="background:#3b82f6" data-bg="#3b82f6"></button>
+              <button type="button" class="swatch" style="background:#10b981" data-bg="#10b981"></button>
+              <input type="color" id="bgColorPicker" value="#18181b" title="Warna Kustom" />
+              <label class="btn-ghost-sm">
+                Foto Latar
+                <input type="file" id="bgCustomPhoto" accept="image/jpeg,image/png,image/webp" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div id="panel-cutout" class="dock-panel hidden">
+            <div class="brush-controls">
+              <button type="button" id="btnBrushErase" class="btn-ghost-sm active">Hapus</button>
+              <button type="button" id="btnBrushRestore" class="btn-ghost-sm">Pulihkan</button>
+              <label class="slider-label">Ukuran Kuas:
+                <input type="range" id="brushSizeRange" min="5" max="60" value="20" />
+              </label>
+            </div>
+          </div>
+
+          <div id="panel-effects" class="dock-panel hidden">
+            <div class="effect-controls">
+              <label class="slider-label">Blur Latar:
+                <input type="range" id="bgBlurRange" min="0" max="20" value="0" />
+              </label>
+              <label class="slider-label">Bayangan:
+                <input type="range" id="bgShadowRange" min="0" max="35" value="0" />
+              </label>
+            </div>
+          </div>
+
+          <div id="panel-text" class="dock-panel hidden">
+            <div class="input-group compact">
+              <input type="text" id="bgTextInput" placeholder="Teks pada gambar..." maxlength="40" />
+              <input type="color" id="bgTextColor" value="#ffffff" />
+              <button type="button" id="btnBgAddText" class="btn-emerald-sm">Terapkan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 3: QR STUDIO -->
+    <section id="tab-qrstudio" class="workspace-card hidden">
+      <div class="card-header">
+        <h1>QR Studio</h1>
+        <p>Buat kode QR dari teks, tautan URL, atau unggahan foto sementara.</p>
+      </div>
+      <div class="sub-pills">
+        <button type="button" class="sub-pill active" data-qrmode="text">Text / URL</button>
+        <button type="button" class="sub-pill" data-qrmode="photo">Photo to QR</button>
+      </div>
+
+      <div id="qrTextMode">
+        <div class="input-group">
+          <input type="text" id="qrTextInput" placeholder="Masukkan URL atau teks..." maxlength="500" />
+          <button type="button" id="btnQrGenerate" class="btn-emerald">Buat QR</button>
+        </div>
+      </div>
+
+      <div id="qrPhotoMode" class="hidden">
+        <label for="qrPhotoInput" class="upload-dropzone compact">
+          <input type="file" id="qrPhotoInput" accept="image/jpeg,image/png,image/webp" hidden />
+          <span class="drop-title">Pilih foto untuk dijadikan QR (maks. 5 MB)</span>
+          <span class="drop-sub">Tautan foto kedaluwarsa otomatis dalam 24 jam</span>
+        </label>
+      </div>
+
+      <div id="qrPreviewWrap" class="qr-output hidden">
+        <div id="qrCanvasContainer" class="qr-box"></div>
+        <div class="qr-actions">
+          <button type="button" id="btnQrDlPng" class="btn-emerald-sm">Unduh PNG</button>
+          <button type="button" id="btnQrDlSvg" class="btn-ghost-sm">Unduh SVG</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 4: BRAT MAKER -->
+    <section id="tab-brat" class="workspace-card hidden">
+      <div class="card-header">
+        <h1>Brat Maker</h1>
+        <p>Generator teks rata penuh dengan efek blur untuk stiker WhatsApp.</p>
+      </div>
+      <div class="brat-layout">
+        <div class="brat-controls">
+          <textarea id="bratTextInput" rows="4" maxlength="140" placeholder="Ketik teks stiker...">ketik teks stiker...</textarea>
+          <div class="brat-themes">
+            <button type="button" class="brat-theme-btn active" data-btheme="white">Putih</button>
+            <button type="button" class="brat-theme-btn" data-btheme="green">Hijau</button>
+            <button type="button" class="brat-theme-btn" data-btheme="black">Hitam</button>
+          </div>
+          <div class="qr-actions">
+            <button type="button" id="btnBratPng" class="btn-emerald">Unduh PNG</button>
+            <button type="button" id="btnBratWebp" class="btn-ghost-sm">Stiker WebP</button>
+          </div>
+        </div>
+        <div class="brat-preview-box">
+          <canvas id="bratCanvas" width="512" height="512"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 5: TOOLS (KOMPRES, RESIZE, PDF) -->
+    <!-- WORKSPACE 5: KOMPRES FOTO -->
+    <section id="tab-kompres" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>Kompres Foto</h1>
+        <p>Kecilkan ukuran &amp; resolusi foto langsung di browser tanpa upload ke server.</p>
+      </div>
+      <div id="sub-compress" class="tools-panel">
+        <input type="file" id="toolCompInput" accept="image/*" class="tl-file-hidden" />
+        <div id="compEmpty" class="tl-dropzone">
+          <button type="button" id="compPickBtn" class="tl-cta-pick">Pilih Foto</button>
+          <p class="tl-hint">JPG, PNG, atau WebP • Diproses lokal di perangkat</p>
+        </div>
+
+        <div id="compStage" class="tl-stage is-hidden">
+          <div class="tl-preview-card">
+            <div class="tl-preview-box">
+              <span id="compBadge" class="tl-badge">Asli</span>
+              <img id="toolCompPreview" class="tl-thumb" alt="Preview foto" />
+            </div>
+            <div class="tl-file-caption">
+              <strong id="compFileName">foto.jpg</strong>
+              <span id="compFileMeta">-</span>
+            </div>
+            <div class="tl-preview-actions">
+              <button type="button" id="compToggleOrig" class="tl-link-btn is-hidden">Lihat Asli</button>
+              <button type="button" id="compChangeBtn" class="tl-link-btn">Ganti Foto</button>
+            </div>
+          </div>
+
+          <div class="tl-controls">
+            <div class="tl-field">
+              <div class="tl-label"><span>Kualitas Kompres</span><strong id="toolCompQualityVal">60%</strong></div>
+              <input type="range" id="toolCompQuality" min="1" max="100" value="60" class="tl-range" />
+            </div>
+
+            <div class="tl-field">
+              <div class="tl-label"><span>Preset Resolusi</span><strong id="compTargetDim">-</strong></div>
+              <div class="tl-chips tl-chips-4" id="compScaleChips" role="group" aria-label="Pilih Resolusi">
+                <button type="button" class="tl-chip active" data-scale="1">100%</button>
+                <button type="button" class="tl-chip" data-scale="0.5">50%</button>
+                <button type="button" class="tl-chip" data-scale="0.25">25%</button>
+                <button type="button" class="tl-chip" data-scale="0.1">10%</button>
+              </div>
+            </div>
+
+            <div class="tl-field">
+              <div class="tl-label"><span>Format Output</span></div>
+              <div class="tl-chips tl-chips-2" id="compFormatChips" role="group" aria-label="Pilih Format">
+                <button type="button" class="tl-chip active" data-format="image/jpeg">JPEG</button>
+                <button type="button" class="tl-chip" data-format="image/webp">WebP</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" id="toolCompBtn" class="tl-cta">Kompres Foto</button>
+          <p id="toolCompInfo" class="tl-result-info"></p>
+          <a id="toolCompDownload" class="tl-cta-outline is-hidden">Unduh Hasil</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKSPACE 6: GABUNG PDF -->
+    <section id="tab-pdf" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>Gabung PDF</h1>
+        <p>Gabungkan beberapa file PDF sekaligus atau satu per satu langsung di browser.</p>
+      </div>
+      <div id="sub-pdf" class="tools-panel">
+        <input type="file" id="toolPdfInput" accept="application/pdf" multiple class="tl-file-hidden" />
+        <div id="pdfEmpty" class="tl-dropzone">
+          <button type="button" id="pdfPickBtn" class="tl-cta-pick">Pilih File PDF</button>
+          <p class="tl-hint">Bisa tambah satu per satu atau sekaligus (maks. 25 MB)</p>
+        </div>
+
+        <div id="pdfStage" class="tl-stage is-hidden">
+          <div id="pdfFileList" class="tl-pdf-list"></div>
+          <button type="button" id="pdfAddMoreBtn" class="tl-cta-outline">+ Tambah PDF Lain</button>
+          <button type="button" id="toolPdfBtn" class="tl-cta" disabled>Gabung &amp; Unduh PDF</button>
+          <p id="toolPdfInfo" class="tl-result-info"></p>
+        </div>
+      </div>
+    </section>
+
+
+    <div id="adSlot2" class="ad-container empty" data-ad-zone="mid-banner"></div>
+
+    <section id="adFooterGrid" class="bento-footer-grid empty">
+      <div id="adSlot3" class="ad-container empty" data-ad-zone="bottom-left"></div>
+      <div id="adSlot4" class="ad-container empty" data-ad-zone="bottom-right"></div>
+    </section>
+
+    <!-- INFORMASI SINGKAT (RINGKAS & PADAT) -->
+    <section class="faq-section" style="margin-top: 24px;">
+      <h2 style="text-align: left; font-size: 1rem; margin-bottom: 12px;">Informasi &amp; Pertanyaan Umum</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Apakah foto di Kompres Foto dikirim ke server?</summary>
+          <p>Tidak. Seluruh proses kompresi foto berjalan langsung di browser perangkat kamu tanpa upload ke server, jadi aman untuk foto pribadi.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Format apa saja yang didukung untuk output kompres?</summary>
+          <p>Kamu bisa memilih output JPEG atau WebP, mengatur kualitas dari 1% sampai 100%, serta menurunkan preset resolusi hingga 10%.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 6px;">7Downloader</div>
+    <p style="margin: 0 auto 16px; max-width: 440px; font-size: 0.78rem; opacity: 0.65; line-height: 1.55;">
+      Alat utilitas independen dan tidak berafiliasi dengan TikTok, ByteDance, maupun Meta. Gunakan hanya untuk mengunduh konten dengan izin penggunaan pribadi.
+    </p>
+
+    <div style="display: flex; justify-content: center; align-items: center; gap: 12px; margin-bottom: 14px;">
+      <a href="https://instagram.com/alzai7_tech" target="_blank" rel="noopener noreferrer" aria-label="Instagram Alzai7"
+         style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.25); background: rgba(128, 128, 128, 0.06); color: inherit; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+
+      <a href="mailto:alzaidev7@gmail.com" aria-label="Email Kontak"
+         style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.25); background: rgba(128, 128, 128, 0.06); color: inherit; display: inline-flex; align-items: center; justify-content: center; text-decoration: none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div style="font-size: 0.78rem; opacity: 0.65;">
+      &copy; 2026 7Downloader &bull; Alzai7
+    </div>
+  </footer>
+
+  <!-- MODAL HD AD-GATE -->
+  <div id="hdGateModal" class="modal-backdrop hidden">
+    <div class="modal-box center">
+      <h3>Buka Kualitas HD</h3>
+      <p id="hdGateDesc">Unduh tautan resolusi tertinggi <strong>MP4 HD Tanpa Watermark</strong>.</p>
+      <button type="button" id="btnTriggerHdAd" class="btn-emerald full">Unduh MP4 HD</button>
+      <button type="button" id="btnCloseHdGate" class="btn-ghost-sm" style="margin-top:10px; width:100%;">Batal</button>
+    </div>
+  </div>
+
+  <!-- PANEL RIWAYAT LOKAL -->
+  <div id="historyModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Riwayat Lokal</h3>
+        <button type="button" id="btnHistoryClose" class="btn-icon" aria-label="Tutup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <ul id="historyList" class="history-list"></ul>
+    </div>
+  </div>
+
+  <!-- MODAL ANTI-ADBLOCK -->
+  <div id="adblockModal" class="modal-backdrop hidden">
+    <div class="modal-box center">
+      <h3>AdBlock Terdeteksi</h3>
+      <p>Mohon nonaktifkan AdBlock atau DNS pemblokir pada situs ini, lalu muat ulang halaman.</p>
+      <button type="button" id="btnReloadPage" class="btn-emerald full">Muat Ulang Halaman</button>
+    </div>
+  </div>
+
+  <script src="ads.js?v=4"></script>
+  <script type="module" src="/js/app.js?v=11"></script>
+  <script defer src="/js/liquid-nav.js?v=12"></script>
+  <script defer src="/js/modules/tools.js?v=7"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", function () {
+      if (typeof window.__7dActivateTab === "function") {
+        window.__7dActivateTab("kompres", false);
+      }
+    });
+  </script>
+</body>
+</html>

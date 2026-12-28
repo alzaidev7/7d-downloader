@@ -1,6 +1,5 @@
 (function () {
-  const root = document.getElementById("tab-tools");
-  if (!root) return;
+  const root = document.getElementById("tab-kompres") || document.getElementById("tab-pdf") || document;
 
   const fmtSize = (bytes) => {
     if (bytes < 1024) return bytes + " B";
@@ -8,16 +7,7 @@
     return (bytes / (1024 * 1024)).toFixed(2) + " MB";
   };
 
-  // === SUB-TAB SWITCHER (Kompres / Resize / PDF) ===
-  const subBtns = root.querySelectorAll(".tools-subtab");
-  const panels = root.querySelectorAll(".tools-panel");
-  subBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.subtab;
-      subBtns.forEach((b) => b.classList.toggle("active", b === btn));
-      panels.forEach((p) => {
-        p.classList.toggle("is-hidden", p.id !== "sub-" + target);
-      });
+  // Sub-tab switcher dihapus: Kompres Foto & Gabung PDF kini halaman terpisah.
     });
   });
 

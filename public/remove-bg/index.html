@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="/logo.png?v=2" />
   <link rel="stylesheet" href="/css/style.css?v=22" />
   <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
-  <link rel="stylesheet" href="/css/theme-nbl.css?v=16" />
+  <link rel="stylesheet" href="/css/theme-nbl.css?v=18" />
   <link rel="canonical" href="https://7d-downloader.pages.dev/remove-bg/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Remove BG Gratis — Hapus Background Foto Otomatis | 7Downloader" />
@@ -39,7 +39,7 @@
       <button type="button" class="tab-pill" data-tab="removebg" role="tab" aria-selected="false">Remove BG</button>
       <button type="button" class="tab-pill" data-tab="qrstudio" role="tab" aria-selected="false">QR Studio</button>
       <button type="button" class="tab-pill" data-tab="brat" role="tab" aria-selected="false">Brat Maker</button>
-      <button type="button" class="tab-pill" data-tab="tools" role="tab" aria-selected="false">Tools</button>
+      <button type="button" class="tab-pill" data-tab="more" aria-expanded="false" aria-controls="moreSheet">Lainnya</button>
     </nav>
 
     <div id="adSlot1" class="ad-container empty" data-ad-zone="top-banner"></div>
@@ -212,18 +212,12 @@
     </section>
 
     <!-- WORKSPACE 5: TOOLS (KOMPRES, RESIZE, PDF) -->
-    <section id="tab-tools" class="workspace-card hidden">
+    <!-- WORKSPACE 5: KOMPRES FOTO -->
+    <section id="tab-kompres" class="workspace-card tools-standalone hidden">
       <div class="card-header">
-        <h1>Tools Media &amp; PDF</h1>
-        <p>Kompres foto dan gabung PDF langsung di browser tanpa upload.</p>
+        <h1>Kompres Foto</h1>
+        <p>Kecilkan ukuran &amp; resolusi foto langsung di browser tanpa upload ke server.</p>
       </div>
-
-      <div class="tools-subtabs" role="tablist">
-        <button type="button" class="tools-subtab active" data-subtab="compress">Kompres Foto</button>
-        <button type="button" class="tools-subtab" data-subtab="pdf">Gabung PDF</button>
-      </div>
-
-      <!-- 1. KOMPRES FOTO -->
       <div id="sub-compress" class="tools-panel">
         <input type="file" id="toolCompInput" accept="image/*" class="tl-file-hidden" />
         <div id="compEmpty" class="tl-dropzone">
@@ -277,9 +271,15 @@
           <a id="toolCompDownload" class="tl-cta-outline is-hidden">Unduh Hasil</a>
         </div>
       </div>
+    </section>
 
-      <!-- 3. GABUNG PDF -->
-      <div id="sub-pdf" class="tools-panel is-hidden">
+    <!-- WORKSPACE 6: GABUNG PDF -->
+    <section id="tab-pdf" class="workspace-card tools-standalone hidden">
+      <div class="card-header">
+        <h1>Gabung PDF</h1>
+        <p>Gabungkan beberapa file PDF sekaligus atau satu per satu langsung di browser.</p>
+      </div>
+      <div id="sub-pdf" class="tools-panel">
         <input type="file" id="toolPdfInput" accept="application/pdf" multiple class="tl-file-hidden" />
         <div id="pdfEmpty" class="tl-dropzone">
           <button type="button" id="pdfPickBtn" class="tl-cta-pick">Pilih File PDF</button>
@@ -308,33 +308,13 @@
       <h2 style="text-align: left; font-size: 1rem; margin-bottom: 12px;">Informasi &amp; Pertanyaan Umum</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Platform apa saja yang didukung Media Downloader?</summary>
-          <p>Mendukung tautan publik dari TikTok (video MP4 tanpa watermark, slideshow foto, dan audio MP3), Instagram (Reels, Post, Carousel), serta video publik Facebook.</p>
-        </details>
-        <details class="faq-item">
           <summary>Apakah foto di Remove BG dikirim ke server?</summary>
           <p>Tidak. Pemrosesan penghapusan latar berjalan langsung di browser perangkatmu sehingga privasi foto terjaga dan tidak disimpan di server.</p>
         </details>
         <details class="faq-item">
-          <summary>Berapa lama masa aktif tautan Photo-to-QR?</summary>
-          <p>Foto yang diunggah pada fitur Photo-to-QR disimpan sementara selama 24 jam dan dihapus otomatis setelah masa berlaku habis.</p>
+          <summary>Format apa hasil unduhan dari Remove BG?</summary>
+          <p>Hasil penghapusan latar belakang dapat diunduh sebagai gambar PNG transparan langsung ke perangkat kamu.</p>
         </details>
-      <details class="faq-item">
-        <summary>Apa bedanya tombol Download MP4 HD dan Standar?</summary>
-        <p>Keduanya sama-sama tanpa watermark. Bedanya, tombol MP4 HD memberikan tautan resolusi tertinggi dengan dukungan iklan singkat sebelum mengunduh.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Apakah file di fitur Kompres Foto &amp; Gabung PDF dikirim ke server?</summary>
-        <p>Tidak. Seluruh proses kompresi foto dan penggabungan PDF berjalan langsung di browser perangkat kamu tanpa upload ke server, jadi aman untuk file pribadi.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Berapa batas ukuran dan jumlah file di Gabung PDF?</summary>
-        <p>Kamu bisa menambahkan beberapa file PDF sekaligus maupun satu per satu lewat tombol tambah, dengan batas total ukuran 25 MB agar tetap ringan di HP.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Apakah Brat Maker &amp; Tools gratis dipakai tanpa login?</summary>
-        <p>Ya, semua alat di 7Downloader gratis digunakan tanpa perlu membuat akun atau login, baik lewat browser HP maupun komputer.</p>
-      </details>
       </div>
     </section>
   </main>
@@ -403,12 +383,13 @@
 
   <script src="ads.js?v=4"></script>
   <script type="module" src="/js/app.js?v=11"></script>
-  <script defer src="/js/liquid-nav.js?v=10"></script>
-  <script defer src="/js/modules/tools.js?v=6"></script>
+  <script defer src="/js/liquid-nav.js?v=12"></script>
+  <script defer src="/js/modules/tools.js?v=7"></script>
   <script>
     window.addEventListener("DOMContentLoaded", function () {
-      var btn = document.querySelector('.tab-pill[data-tab="removebg"]');
-      if (btn && !btn.classList.contains("active")) btn.click();
+      if (typeof window.__7dActivateTab === "function") {
+        window.__7dActivateTab("removebg", false);
+      }
     });
   </script>
 </body>

@@ -586,7 +586,7 @@ details:first-of-type { border-top: 1px solid var(--border) !important; }
 }
 
 /* === TAB TOOLS (NEO-BRUTALISM) === */
-#tab-tools {
+:is(#tab-kompres, #tab-pdf) {
   --tl-ink: #111827;
   --tl-bg: #ffffff;
   --tl-bg-soft: #f3f4f6;
@@ -596,7 +596,7 @@ details:first-of-type { border-top: 1px solid var(--border) !important; }
   --tl-shadow: 3px 3px 0 #111827;
   --tl-shadow-sm: 2px 2px 0 #111827;
 }
-html[data-theme="dark"] #tab-tools {
+html[data-theme="dark"] :is(#tab-kompres, #tab-pdf) {
   --tl-ink: #f3f4f6;
   --tl-bg: #111827;
   --tl-bg-soft: #1f2937;
@@ -607,19 +607,19 @@ html[data-theme="dark"] #tab-tools {
   --tl-shadow-sm: 2px 2px 0 #000000;
 }
 
-#tab-tools .is-hidden,
-#tab-tools .tl-file-hidden {
+:is(#tab-kompres, #tab-pdf) .is-hidden,
+:is(#tab-kompres, #tab-pdf) .tl-file-hidden {
   display: none !important;
 }
 
 /* Sub-tab brutalism */
-#tab-tools .tools-subtabs {
+:is(#tab-kompres, #tab-pdf) .tools-subtabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin: 16px 0 20px;
 }
-#tab-tools .tools-subtab {
+:is(#tab-kompres, #tab-pdf) .tools-subtab {
   min-width: 0;
   padding: 10px 6px;
   border: var(--tl-border);
@@ -633,7 +633,7 @@ html[data-theme="dark"] #tab-tools {
   box-shadow: var(--tl-shadow-sm);
   transition: transform 100ms ease, box-shadow 100ms ease, background 120ms ease;
 }
-#tab-tools .tools-subtab.active {
+:is(#tab-kompres, #tab-pdf) .tools-subtab.active {
   background: var(--tl-accent);
   color: var(--tl-accent-text);
   transform: translate(1px, 1px);
@@ -641,7 +641,7 @@ html[data-theme="dark"] #tab-tools {
 }
 
 /* Dropzone awal */
-#tab-tools .tl-dropzone {
+:is(#tab-kompres, #tab-pdf) .tl-dropzone {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -653,7 +653,7 @@ html[data-theme="dark"] #tab-tools {
   border: 2px dashed var(--tl-ink);
   background: var(--tl-bg-soft);
 }
-#tab-tools .tl-cta-pick {
+:is(#tab-kompres, #tab-pdf) .tl-cta-pick {
   min-width: 210px;
   padding: 14px 26px;
   border: var(--tl-border);
@@ -665,15 +665,15 @@ html[data-theme="dark"] #tab-tools {
   cursor: pointer;
   box-shadow: var(--tl-shadow);
 }
-#tab-tools .tl-cta-pick:active,
-#tab-tools .tl-cta:active,
-#tab-tools .tl-cta-outline:active,
-#tab-tools .tl-chip:active,
-#tab-tools .tl-link-btn:active {
+:is(#tab-kompres, #tab-pdf) .tl-cta-pick:active,
+:is(#tab-kompres, #tab-pdf) .tl-cta:active,
+:is(#tab-kompres, #tab-pdf) .tl-cta-outline:active,
+:is(#tab-kompres, #tab-pdf) .tl-chip:active,
+:is(#tab-kompres, #tab-pdf) .tl-link-btn:active {
   transform: translate(2px, 2px);
   box-shadow: 0 0 0 var(--tl-ink);
 }
-#tab-tools .tl-hint {
+:is(#tab-kompres, #tab-pdf) .tl-hint {
   margin: 0;
   font-size: 0.82rem;
   font-weight: 600;
@@ -681,12 +681,12 @@ html[data-theme="dark"] #tab-tools {
 }
 
 /* Preview card */
-#tab-tools .tl-stage {
+:is(#tab-kompres, #tab-pdf) .tl-stage {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
-#tab-tools .tl-preview-card {
+:is(#tab-kompres, #tab-pdf) .tl-preview-card {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -697,7 +697,7 @@ html[data-theme="dark"] #tab-tools {
   background: var(--tl-bg-soft);
   box-shadow: var(--tl-shadow);
 }
-#tab-tools .tl-preview-box {
+:is(#tab-kompres, #tab-pdf) .tl-preview-box {
   position: relative;
   width: 100%;
   display: flex;
@@ -709,13 +709,13 @@ html[data-theme="dark"] #tab-tools {
   overflow: hidden;
   background: var(--tl-bg);
 }
-#tab-tools .tl-thumb {
+:is(#tab-kompres, #tab-pdf) .tl-thumb {
   width: 100%;
   max-height: 360px;
   object-fit: contain;
   display: block;
 }
-#tab-tools .tl-badge {
+:is(#tab-kompres, #tab-pdf) .tl-badge {
   position: absolute;
   top: 8px;
   left: 8px;
@@ -728,29 +728,29 @@ html[data-theme="dark"] #tab-tools {
   font-weight: 800;
   text-transform: uppercase;
 }
-#tab-tools .tl-file-caption {
+:is(#tab-kompres, #tab-pdf) .tl-file-caption {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   gap: 2px;
 }
-#tab-tools .tl-file-caption strong {
+:is(#tab-kompres, #tab-pdf) .tl-file-caption strong {
   font-size: 0.9rem;
   word-break: break-all;
 }
-#tab-tools .tl-file-caption span {
+:is(#tab-kompres, #tab-pdf) .tl-file-caption span {
   font-size: 0.8rem;
   font-weight: 600;
   opacity: 0.78;
 }
-#tab-tools .tl-preview-actions {
+:is(#tab-kompres, #tab-pdf) .tl-preview-actions {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
   justify-content: center;
 }
-#tab-tools .tl-link-btn {
+:is(#tab-kompres, #tab-pdf) .tl-link-btn {
   padding: 7px 14px;
   border: var(--tl-border);
   border-radius: 8px;
@@ -763,34 +763,34 @@ html[data-theme="dark"] #tab-tools {
 }
 
 /* Controls & chip selector */
-#tab-tools .tl-controls {
+:is(#tab-kompres, #tab-pdf) .tl-controls {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
-#tab-tools .tl-grid-2 {
+:is(#tab-kompres, #tab-pdf) .tl-grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
-#tab-tools .tl-field {
+:is(#tab-kompres, #tab-pdf) .tl-field {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
-#tab-tools .tl-label {
+:is(#tab-kompres, #tab-pdf) .tl-label {
   display: flex;
   justify-content: space-between;
   font-size: 0.84rem;
   font-weight: 800;
 }
-#tab-tools .tl-chips {
+:is(#tab-kompres, #tab-pdf) .tl-chips {
   display: grid;
   gap: 8px;
 }
-#tab-tools .tl-chips-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-#tab-tools .tl-chips-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#tab-tools .tl-chip {
+:is(#tab-kompres, #tab-pdf) .tl-chips-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+:is(#tab-kompres, #tab-pdf) .tl-chips-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:is(#tab-kompres, #tab-pdf) .tl-chip {
   padding: 10px 4px;
   border: var(--tl-border);
   border-radius: 8px;
@@ -801,13 +801,13 @@ html[data-theme="dark"] #tab-tools {
   cursor: pointer;
   box-shadow: var(--tl-shadow-sm);
 }
-#tab-tools .tl-chip.active {
+:is(#tab-kompres, #tab-pdf) .tl-chip.active {
   background: var(--tl-accent);
   color: var(--tl-accent-text);
   transform: translate(1px, 1px);
   box-shadow: 1px 1px 0 var(--tl-ink);
 }
-#tab-tools .tl-input {
+:is(#tab-kompres, #tab-pdf) .tl-input {
   width: 100%;
   box-sizing: border-box;
   padding: 10px 12px;
@@ -820,12 +820,12 @@ html[data-theme="dark"] #tab-tools {
   outline: none !important;
   box-shadow: var(--tl-shadow-sm) !important;
 }
-#tab-tools .tl-range,
-#tab-tools input[type="checkbox"] {
+:is(#tab-kompres, #tab-pdf) .tl-range,
+:is(#tab-kompres, #tab-pdf) input[type="checkbox"] {
   accent-color: var(--tl-accent);
   cursor: pointer;
 }
-#tab-tools .tl-check {
+:is(#tab-kompres, #tab-pdf) .tl-check {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -834,8 +834,8 @@ html[data-theme="dark"] #tab-tools {
 }
 
 /* Tombol aksi */
-#tab-tools .tl-cta,
-#tab-tools .tl-cta-outline {
+:is(#tab-kompres, #tab-pdf) .tl-cta,
+:is(#tab-kompres, #tab-pdf) .tl-cta-outline {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -851,34 +851,34 @@ html[data-theme="dark"] #tab-tools {
   cursor: pointer;
   box-shadow: var(--tl-shadow);
 }
-#tab-tools .tl-cta {
+:is(#tab-kompres, #tab-pdf) .tl-cta {
   background: var(--tl-accent);
   color: var(--tl-accent-text);
 }
-#tab-tools .tl-cta:disabled {
+:is(#tab-kompres, #tab-pdf) .tl-cta:disabled {
   opacity: 0.45;
   cursor: not-allowed;
   box-shadow: none;
 }
-#tab-tools .tl-cta-outline {
+:is(#tab-kompres, #tab-pdf) .tl-cta-outline {
   background: var(--tl-bg);
   color: var(--tl-ink);
 }
-#tab-tools .tl-result-info {
+:is(#tab-kompres, #tab-pdf) .tl-result-info {
   margin: 0;
   text-align: center;
   font-size: 0.86rem;
   font-weight: 800;
 }
-#tab-tools .tl-result-info:empty { display: none; }
+:is(#tab-kompres, #tab-pdf) .tl-result-info:empty { display: none; }
 
 /* PDF list brutalism */
-#tab-tools .tl-pdf-list {
+:is(#tab-kompres, #tab-pdf) .tl-pdf-list {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
-#tab-tools .tl-pdf-row {
+:is(#tab-kompres, #tab-pdf) .tl-pdf-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -889,23 +889,23 @@ html[data-theme="dark"] #tab-tools {
   background: var(--tl-bg-soft);
   box-shadow: var(--tl-shadow-sm);
 }
-#tab-tools .tl-pdf-meta {
+:is(#tab-kompres, #tab-pdf) .tl-pdf-meta {
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
-#tab-tools .tl-pdf-meta strong {
+:is(#tab-kompres, #tab-pdf) .tl-pdf-meta strong {
   font-size: 0.86rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-#tab-tools .tl-pdf-meta span {
+:is(#tab-kompres, #tab-pdf) .tl-pdf-meta span {
   font-size: 0.78rem;
   font-weight: 600;
   opacity: 0.75;
 }
-#tab-tools .tl-pdf-del {
+:is(#tab-kompres, #tab-pdf) .tl-pdf-del {
   flex-shrink: 0;
   width: 30px;
   height: 30px;
@@ -927,16 +927,240 @@ html[data-theme="dark"] .tab-pill[data-tab="tools"].active { color: #60a5fa !imp
 }
 
 /* === FIX PREVIEW BOX OVERFLOW === */
-#tab-tools .tl-preview-box {
+:is(#tab-kompres, #tab-pdf) .tl-preview-box {
   height: 320px !important;
   padding: 8px;
   box-sizing: border-box;
   overflow: hidden !important;
 }
-#tab-tools .tl-thumb {
+:is(#tab-kompres, #tab-pdf) .tl-thumb {
   width: auto !important;
   height: auto !important;
   max-width: 100% !important;
   max-height: 100% !important;
   object-fit: contain !important;
+}
+
+/* === V2 UI: LOGO 56PX, MORE SHEET, SAFE AREA 360PX === */
+/* 1. Logo header 56px tanpa gepeng */
+.brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.brand-logo {
+  width: 56px !important;
+  height: 56px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  border-radius: 12px;
+}
+.topbar-inner {
+  min-height: 70px !important;
+  align-items: center !important;
+}
+
+/* 2. Navbar 5 tombol rapi di 360px + safe-area */
+body {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important;
+}
+.nbl-dock-wrap {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+  display: flex !important;
+  justify-content: center !important;
+  pointer-events: none;
+  z-index: 50 !important;
+}
+.nbl-dock-pill {
+  pointer-events: auto;
+  width: 100% !important;
+  max-width: 480px !important;
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 2px !important;
+  padding: 4px !important;
+}
+.nbl-dock-pill .tab-pill {
+  min-width: 0 !important;
+  width: 100% !important;
+  padding: 7px 2px !important;
+  gap: 3px !important;
+  font-size: 0.65rem !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  justify-content: center !important;
+}
+.nbl-dock-pill .nbl-tab-txt {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 390px) {
+  .nbl-dock-pill .tab-pill {
+    font-size: 0.61rem !important;
+  }
+}
+
+/* 3. Tombol panah ke atas DI ATAS navbar */
+.nbl-dock-fab.nbl-fab-above {
+  position: fixed !important;
+  right: 14px !important;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 60 !important;
+  margin: 0 !important;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px) scale(0.92);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.nbl-dock-fab.nbl-fab-above.is-visible {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* 4. Bottom sheet menu "Lainnya" */
+.nbl-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 70;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+.nbl-sheet-backdrop.is-open { opacity: 1; }
+
+.nbl-more-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0 auto;
+  max-width: 480px;
+  z-index: 75;
+  background: #ffffff;
+  color: #111827;
+  border-top: 2px solid #111827;
+  border-left: 2px solid #111827;
+  border-right: 2px solid #111827;
+  border-radius: 20px 20px 0 0;
+  padding: 10px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+  transform: translateY(100%);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-theme="dark"] .nbl-more-sheet {
+  background: #111827;
+  color: #f3f4f6;
+  border-color: #e5e7eb;
+}
+.nbl-more-sheet.is-open { transform: translateY(0); }
+
+.nbl-sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(128, 128, 128, 0.45);
+  margin: 0 auto 12px;
+}
+.nbl-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 1rem;
+}
+.nbl-sheet-close {
+  width: 34px;
+  height: 34px;
+  border: 2px solid currentColor;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+.nbl-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.nbl-sheet-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 14px;
+  border: 2px solid currentColor;
+  border-radius: 14px;
+  background: rgba(128, 128, 128, 0.06);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 currentColor;
+  transition: transform 100ms ease, box-shadow 100ms ease;
+}
+.nbl-sheet-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 currentColor;
+}
+.nbl-sheet-card.is-active {
+  border-color: #2563eb;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  box-shadow: 3px 3px 0 #2563eb;
+}
+html[data-theme="dark"] .nbl-sheet-card.is-active {
+  border-color: #60a5fa;
+  background: rgba(96, 165, 250, 0.15);
+  color: #60a5fa;
+  box-shadow: 3px 3px 0 #60a5fa;
+}
+.nbl-sheet-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.nbl-sheet-label {
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+.nbl-sheet-desc {
+  font-size: 0.76rem;
+  opacity: 0.78;
+}
+
+/* 5. Pastikan style #tab-tools berlaku juga ke #tab-kompres & #tab-pdf */
+#tab-kompres, #tab-pdf {
+  --tl-ink: #111827;
+  --tl-bg: #ffffff;
+  --tl-bg-soft: #f3f4f6;
+  --tl-accent: #2563eb;
+  --tl-accent-text: #ffffff;
+  --tl-border: 2px solid #111827;
+  --tl-shadow: 3px 3px 0 #111827;
+  --tl-shadow-sm: 2px 2px 0 #111827;
+}
+html[data-theme="dark"] #tab-kompres,
+html[data-theme="dark"] #tab-pdf {
+  --tl-ink: #f3f4f6;
+  --tl-bg: #111827;
+  --tl-bg-soft: #1f2937;
+  --tl-accent: #60a5fa;
+  --tl-accent-text: #0f172a;
+  --tl-border: 2px solid #e5e7eb;
+  --tl-shadow: 3px 3px 0 #000000;
+  --tl-shadow-sm: 2px 2px 0 #000000;
 }
