@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="/logo.png" />
   <link rel="stylesheet" href="/css/style.css?v=22" />
   <script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.6.0-rc.1/lib/qr-code-styling.js"></script>
-  <link rel="stylesheet" href="/css/theme-nbl.css?v=12" />
+  <link rel="stylesheet" href="/css/theme-nbl.css?v=13" />
   <link rel="canonical" href="https://7d-downloader.pages.dev/remove-bg/" />
   <meta name="robots" content="index, follow" />
   <meta property="og:title" content="Remove BG Gratis — Hapus Background Foto Otomatis | 7Downloader" />
@@ -234,12 +234,18 @@
 
         <div id="compStage" class="tl-stage is-hidden">
           <div class="tl-preview-card">
-            <img id="toolCompPreview" class="tl-thumb" alt="Preview foto" />
+            <div class="tl-preview-box">
+              <span id="compBadge" class="tl-badge">Asli</span>
+              <img id="toolCompPreview" class="tl-thumb" alt="Preview foto" />
+            </div>
             <div class="tl-file-caption">
               <strong id="compFileName">foto.jpg</strong>
               <span id="compFileMeta">-</span>
             </div>
-            <button type="button" id="compChangeBtn" class="tl-link-btn">Ganti Foto</button>
+            <div class="tl-preview-actions">
+              <button type="button" id="compToggleOrig" class="tl-link-btn is-hidden">Lihat Asli</button>
+              <button type="button" id="compChangeBtn" class="tl-link-btn">Ganti Foto</button>
+            </div>
           </div>
 
           <div class="tl-controls">
@@ -247,22 +253,22 @@
               <div class="tl-label"><span>Kualitas</span><strong id="toolCompQualityVal">60%</strong></div>
               <input type="range" id="toolCompQuality" min="5" max="100" value="60" class="tl-range" />
             </div>
-            <div class="tl-grid-2">
-              <div class="tl-field">
-                <label class="tl-label" for="toolCompScale">Resolusi</label>
-                <select id="toolCompScale" class="tl-select">
-                  <option value="1">Asli (100%)</option>
-                  <option value="0.75">Sedang (75%)</option>
-                  <option value="0.5">Kecil (50%)</option>
-                  <option value="0.35">Burik (35%)</option>
-                </select>
+
+            <div class="tl-field">
+              <div class="tl-label"><span>Resolusi</span><strong id="compTargetDim">-</strong></div>
+              <div class="tl-chips tl-chips-4" id="compScaleChips" role="group" aria-label="Pilih Resolusi">
+                <button type="button" class="tl-chip active" data-scale="1">100%</button>
+                <button type="button" class="tl-chip" data-scale="0.75">75%</button>
+                <button type="button" class="tl-chip" data-scale="0.5">50%</button>
+                <button type="button" class="tl-chip" data-scale="0.35">35%</button>
               </div>
-              <div class="tl-field">
-                <label class="tl-label" for="toolCompFormat">Format</label>
-                <select id="toolCompFormat" class="tl-select">
-                  <option value="image/jpeg">JPEG</option>
-                  <option value="image/webp">WebP</option>
-                </select>
+            </div>
+
+            <div class="tl-field">
+              <div class="tl-label"><span>Format Output</span></div>
+              <div class="tl-chips tl-chips-2" id="compFormatChips" role="group" aria-label="Pilih Format">
+                <button type="button" class="tl-chip active" data-format="image/jpeg">JPEG</button>
+                <button type="button" class="tl-chip" data-format="image/webp">WebP</button>
               </div>
             </div>
           </div>
@@ -421,7 +427,7 @@
   <script src="ads.js?v=4"></script>
   <script type="module" src="/js/app.js?v=11"></script>
   <script defer src="/js/liquid-nav.js?v=10"></script>
-  <script defer src="/js/modules/tools.js?v=2"></script>
+  <script defer src="/js/modules/tools.js?v=3"></script>
   <script>
     window.addEventListener("DOMContentLoaded", function () {
       var btn = document.querySelector('.tab-pill[data-tab="removebg"]');

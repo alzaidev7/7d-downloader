@@ -21,18 +21,19 @@
     });
   });
 
-  // === 1. KOMPRES FOTO (gaya iLoveIMG: preview + atur size & resolusi) ===
+  // === 1. KOMPRES FOTO (chip custom, preview besar + bandingkan Asli/Hasil) ===
   const compInput = document.getElementById("toolCompInput");
   const compEmpty = document.getElementById("compEmpty");
   const compStage = document.getElementById("compStage");
   const compThumb = document.getElementById("toolCompPreview");
+  const compBadge = document.getElementById("compBadge");
   const compName = document.getElementById("compFileName");
   const compMeta = document.getElementById("compFileMeta");
+  const compTargetDim = document.getElementById("compTargetDim");
+  const compToggleOrig = document.getElementById("compToggleOrig");
   const compChange = document.getElementById("compChangeBtn");
   const compQuality = document.getElementById("toolCompQuality");
   const compQualityVal = document.getElementById("toolCompQualityVal");
-  const compScale = document.getElementById("toolCompScale");
-  const compFormat = document.getElementById("toolCompFormat");
   const compBtn = document.getElementById("toolCompBtn");
   const compInfo = document.getElementById("toolCompInfo");
   const compDownload = document.getElementById("toolCompDownload");
@@ -41,6 +42,33 @@
   let compImg = null;
   let compResultUrl = null;
   let compOrigUrl = null;
+  let compScale = 1;
+  let compFormat = "image/jpeg";
+  let showingOrig = true;
+
+  function updateTargetDim() {
+    if (!compImg || !compTargetDim) return;
+    const w = Math.max(1, Math.round(compImg.width * compScale));
+    const h = Math.max(1, Math.round(compImg.height * compScale));
+    compTargetDim.textContent = `${w}×${h} px`;
+  }
+
+  document.querySelectorAll("#compScaleChips .tl-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#compScaleChips .tl-chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      compScale = Number(btn.dataset.scale) || 1;
+      updateTargetDim();
+    });
+  });
+
+  document.querySelectorAll("#compFormatChips .tl-chip").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#compFormatChips .tl-chip").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      compFormat = btn.dataset.format || "image/jpeg";
+    });
+  });
 
   function loadCompFile(file) {
     if (!file) return;
@@ -53,8 +81,12 @@
         if (compOrigUrl) URL.revokeObjectURL(compOrigUrl);
         compOrigUrl = URL.createObjectURL(file);
         compThumb.src = compOrigUrl;
+        showingOrig = true;
+        if (compBadge) compBadge.textContent = "Asli";
+        compToggleOrig?.classList.add("is-hidden");
         compName.textContent = file.name;
         compMeta.textContent = `${img.width}×${img.height} px • ${fmtSize(file.size)}`;
+        updateTargetDim();
         compEmpty.classList.add("is-hidden");
         compStage.classList.remove("is-hidden");
         compDownload.classList.add("is-hidden");
@@ -64,6 +96,14 @@
     };
     reader.readAsDataURL(file);
   }
+
+  compToggleOrig?.addEventListener("click", () => {
+    if (!compOrigUrl || !compResultUrl) return;
+    showingOrig = !showingOrig;
+    compThumb.src = showingOrig ? compOrigUrl : compResultUrl;
+    if (compBadge) compBadge.textContent = showingOrig ? "Asli" : "Hasil";
+    compToggleOrig.textContent = showingOrig ? "Lihat Hasil" : "Lihat Asli";
+  });
 
   compInput?.addEventListener("change", () => {
     loadCompFile(compInput.files[0]);
@@ -78,10 +118,8 @@
   compBtn?.addEventListener("click", () => {
     if (!compImg || !compFile) return;
     const q = Number(compQuality.value) / 100;
-    const scale = Number(compScale.value) || 1;
-    const mime = compFormat.value;
-    const w = Math.max(1, Math.round(compImg.width * scale));
-    const h = Math.max(1, Math.round(compImg.height * scale));
+    const w = Math.max(1, Math.round(compImg.width * compScale));
+    const h = Math.max(1, Math.round(compImg.height * compScale));
 
     const canvas = document.createElement("canvas");
     canvas.width = w;
@@ -94,15 +132,21 @@
         if (compResultUrl) URL.revokeObjectURL(compResultUrl);
         compResultUrl = URL.createObjectURL(blob);
         compThumb.src = compResultUrl;
+        showingOrig = false;
+        if (compBadge) compBadge.textContent = "Hasil";
+        if (compToggleOrig) {
+          compToggleOrig.textContent = "Lihat Asli";
+          compToggleOrig.classList.remove("is-hidden");
+        }
         const diff = Math.round((1 - blob.size / compFile.size) * 100);
         const badge = diff > 0 ? `-${diff}% lebih kecil` : `+${Math.abs(diff)}%`;
         compInfo.textContent = `Hasil: ${w}×${h} px • ${fmtSize(blob.size)} (${badge})`;
         compDownload.href = compResultUrl;
-        const ext = mime === "image/webp" ? "webp" : "jpg";
+        const ext = compFormat === "image/webp" ? "webp" : "jpg";
         compDownload.download = `kompres-${compQuality.value}pct.${ext}`;
         compDownload.classList.remove("is-hidden");
       },
-      mime,
+      compFormat,
       q
     );
   });

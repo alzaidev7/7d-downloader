@@ -871,3 +871,65 @@ html[data-theme="dark"] .tab-pill[data-tab="tools"].active { color: #60a5fa !imp
   border-color: rgba(37, 99, 235, 0.45) !important;
   box-shadow: 0 0 16px rgba(37, 99, 235, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
 }
+
+/* === TOOLS CHIPS & PREVIEW === */
+#tab-tools .tl-preview-box {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 160px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: rgba(15, 23, 42, 0.06);
+}
+html[data-theme="dark"] #tab-tools .tl-preview-box {
+  background: rgba(0, 0, 0, 0.25);
+}
+#tab-tools .tl-thumb {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+}
+#tab-tools .tl-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+#tab-tools .tl-preview-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+#tab-tools .tl-chips {
+  display: grid;
+  gap: 8px;
+}
+#tab-tools .tl-chips-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#tab-tools .tl-chips-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#tab-tools .tl-chip {
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--tl-border);
+  background: var(--tl-bg-soft);
+  color: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+#tab-tools .tl-chip.active {
+  border-color: var(--tl-accent);
+  background: var(--tl-accent-soft);
+  color: var(--tl-accent);
+}
