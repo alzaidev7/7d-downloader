@@ -642,16 +642,72 @@
     renderCanvas(false);
   });
 
-  canvas.addEventListener("click", (e) => {
-    if (!baseImg) return;
+  let dragState = null;
+  function getCanvasPos(e) {
     const rect = canvas.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * canvas.width;
-    const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
-    const hit = items.find((it) => x >= it.bbox.x0 && x <= it.bbox.x1 && y >= it.bbox.y0 && y <= it.bbox.y1);
-    selectedId = hit ? hit.id : null;
-    if (hit) inspectorTab = "text";
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+      y: ((e.clientY - rect.top) / rect.height) * canvas.height,
+    };
+  }
+
+  canvas.addEventListener("pointerdown", (e) => {
+    if (!baseImg) return;
+    const { x, y } = getCanvasPos(e);
+    // Prioritaskan item yang sedang dipilih, atau cari dari atas (terbaru)
+    let hit = items.find((it) => it.id === selectedId && x >= it.bbox.x0 && x <= it.bbox.x1 && y >= it.bbox.y0 && y <= it.bbox.y1);
+    if (!hit) {
+      hit = [...items].reverse().find((it) => x >= it.bbox.x0 && x <= it.bbox.x1 && y >= it.bbox.y0 && y <= it.bbox.y1);
+    }
+    if (!hit) {
+      selectedId = null;
+      renderAll();
+      return;
+    }
+    selectedId = hit.id;
+    inspectorTab = "text";
+    dragState = {
+      id: hit.id,
+      startX: x,
+      startY: y,
+      orig: { ...hit.bbox },
+      moved: false,
+    };
+    canvas.setPointerCapture(e.pointerId);
     renderAll();
   });
+
+  canvas.addEventListener("pointermove", (e) => {
+    if (!dragState || !baseImg) return;
+    e.preventDefault();
+    const { x, y } = getCanvasPos(e);
+    const dx = x - dragState.startX;
+    const dy = y - dragState.startY;
+    if (!dragState.moved && Math.hypot(dx, dy) > 3) {
+      pushHistory();
+      dragState.moved = true;
+    }
+    if (!dragState.moved) return;
+    const it = items.find((item) => item.id === dragState.id);
+    if (!it) return;
+    const w = dragState.orig.x1 - dragState.orig.x0;
+    const h = dragState.orig.y1 - dragState.orig.y0;
+    const nx0 = Math.max(0, Math.min(canvas.width - w, dragState.orig.x0 + dx));
+    const ny0 = Math.max(0, Math.min(canvas.height - h, dragState.orig.y0 + dy));
+    it.bbox.x0 = Math.round(nx0);
+    it.bbox.y0 = Math.round(ny0);
+    it.bbox.x1 = Math.round(nx0 + w);
+    it.bbox.y1 = Math.round(ny0 + h);
+    renderCanvas(false);
+  });
+
+  function endDrag(e) {
+    if (!dragState) return;
+    if (canvas.hasPointerCapture(e.pointerId)) canvas.releasePointerCapture(e.pointerId);
+    dragState = null;
+  }
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
 
   document.querySelectorAll(".tt-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
