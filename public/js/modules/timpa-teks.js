@@ -376,7 +376,7 @@
 
     const subtabs = document.createElement("div");
     subtabs.className = "tt-subtabs";
-    [["text", "Teks"], ["style", "Gaya"], ["color", "Warna"]].forEach(([key, label]) => {
+    [["text", "Teks"], ["style", "Gaya"], ["color", "Warna"], ["pos", "Posisi"]].forEach(([key, label]) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "tt-subtab" + (inspectorTab === key ? " active" : "");
@@ -463,6 +463,87 @@
         mkRange("Baris", 0.8, 2.5, 0.1, it.lineHeight, (v) => v.toFixed(1), (v) => { it.lineHeight = v; })
       );
       panel.appendChild(g2);
+    } else if (inspectorTab === "pos") {
+      const w = it.bbox.x1 - it.bbox.x0;
+      const bh = it.bbox.y1 - it.bbox.y0;
+      const coordRow = document.createElement("div");
+      coordRow.className = "tt-coord-row";
+
+      const xWrap = document.createElement("label");
+      xWrap.className = "tt-field";
+      xWrap.innerHTML = "<span>X (px)</span>";
+      const xInp = document.createElement("input");
+      xInp.type = "number"; xInp.className = "tt-input"; xInp.style.padding = "8px 10px";
+      xInp.value = Math.round(it.bbox.x0);
+      xWrap.appendChild(xInp);
+
+      const yWrap = document.createElement("label");
+      yWrap.className = "tt-field";
+      yWrap.innerHTML = "<span>Y (px)</span>";
+      const yInp = document.createElement("input");
+      yInp.type = "number"; yInp.className = "tt-input"; yInp.style.padding = "8px 10px";
+      yInp.value = Math.round(it.bbox.y0);
+      yWrap.appendChild(yInp);
+
+      const centerBtn = document.createElement("button");
+      centerBtn.type = "button";
+      centerBtn.className = "tt-mini-btn";
+      centerBtn.style.minHeight = "38px";
+      centerBtn.textContent = "Tengah";
+
+      function applyXY(nx, ny, record = false) {
+        if (record) pushHistory();
+        const cx = Math.max(0, Math.min(Math.max(0, canvas.width - w), nx));
+        const cy = Math.max(0, Math.min(Math.max(0, canvas.height - bh), ny));
+        it.bbox.x0 = Math.round(cx);
+        it.bbox.y0 = Math.round(cy);
+        it.bbox.x1 = Math.round(cx + w);
+        it.bbox.y1 = Math.round(cy + bh);
+        xInp.value = it.bbox.x0;
+        yInp.value = it.bbox.y0;
+        renderCanvas(false);
+      }
+
+      xInp.addEventListener("focus", pushHistory);
+      yInp.addEventListener("focus", pushHistory);
+      xInp.addEventListener("input", () => applyXY(Number(xInp.value) || 0, it.bbox.y0));
+      yInp.addEventListener("input", () => applyXY(it.bbox.x0, Number(yInp.value) || 0));
+      centerBtn.addEventListener("click", () => applyXY((canvas.width - w) / 2, (canvas.height - bh) / 2, true));
+
+      coordRow.append(xWrap, yWrap, centerBtn);
+      panel.appendChild(coordRow);
+
+      const padEl = document.createElement("div");
+      padEl.className = "tt-trackpad";
+      padEl.textContent = "Geser di sini untuk memindahkan teks";
+      let padDrag = null;
+      padEl.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        padDrag = { sx: e.clientX, sy: e.clientY, ox: it.bbox.x0, oy: it.bbox.y0, moved: false };
+        padEl.setPointerCapture(e.pointerId);
+      });
+      padEl.addEventListener("pointermove", (e) => {
+        if (!padDrag) return;
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = rect.width ? canvas.width / rect.width : 1;
+        const scaleY = rect.height ? canvas.height / rect.height : 1;
+        const dx = (e.clientX - padDrag.sx) * scaleX;
+        const dy = (e.clientY - padDrag.sy) * scaleY;
+        if (!padDrag.moved && Math.hypot(dx, dy) > 2) {
+          pushHistory();
+          padDrag.moved = true;
+        }
+        applyXY(padDrag.ox + dx, padDrag.oy + dy);
+      });
+      const stopPad = (e) => {
+        if (!padDrag) return;
+        if (padEl.hasPointerCapture(e.pointerId)) padEl.releasePointerCapture(e.pointerId);
+        padDrag = null;
+      };
+      padEl.addEventListener("pointerup", stopPad);
+      padEl.addEventListener("pointercancel", stopPad);
+      panel.appendChild(padEl);
     } else {
       const g = document.createElement("div");
       g.className = "tt-grid-2";
