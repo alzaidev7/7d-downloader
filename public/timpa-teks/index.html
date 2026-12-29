@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timpa Teks Online Gratis — Edit & Ganti Teks di Gambar | 7Downloader</title>
+  <meta name="description" content="Deteksi teks pada gambar dan timpa atau ganti tulisan langsung di browser dengan OCR Tesseract.js. Pilihan font lengkap, warna latar adaptif, gratis tanpa login." />
+  <link rel="icon" type="image/png" href="/logo.png?v=2" />
+  <link rel="apple-touch-icon" href="/logo.png?v=2" />
+  <script id="7d-theme-boot">
+    (function () {
+      try {
+        var t = localStorage.getItem("7d_theme") || localStorage.getItem("theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Comic+Neue:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css?v=22" />
+  <link rel="stylesheet" href="/css/theme-nbl.css?v=34" />
+  <link rel="canonical" href="https://7downloader.pages.dev/timpa-teks/" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Timpa Teks Online Gratis — Edit Teks di Gambar | 7Downloader" />
+  <meta property="og:description" content="Deteksi otomatis dan timpa tulisan pada gambar langsung di browser tanpa upload ke server." />
+  <meta property="og:url" content="https://7downloader.pages.dev/timpa-teks/" />
+  <meta property="og:image" content="https://7downloader.pages.dev/logo.png?v=2" />
+  <style>
+    .tt-wrap { display: flex; flex-direction: column; gap: 12px; }
+    .tt-upload-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .tt-btn {
+      padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(148,163,184,0.35);
+      background: var(--card-bg, rgba(15,23,42,0.06)); color: inherit; font-weight: 600;
+      font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .tt-btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .tt-btn-danger { color: #ef4444; border-color: rgba(239,68,68,0.4); }
+    .tt-canvas-stage {
+      position: relative; width: 100%; background: rgba(15,23,42,0.08); border-radius: 14px;
+      border: 1px dashed rgba(148,163,184,0.4); overflow: hidden; display: flex;
+      justify-content: center; align-items: center; min-height: 220px; padding: 8px;
+    }
+    .tt-canvas-stage canvas { max-width: 100%; height: auto; border-radius: 8px; touch-action: manipulation; }
+    .tt-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tt-ocr-details {
+      border: 1px solid rgba(148,163,184,0.3); border-radius: 12px; padding: 10px 12px;
+      background: var(--card-bg, rgba(255,255,255,0.04));
+    }
+    .tt-ocr-details summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .tt-ocr-settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .tt-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+    .tt-field select, .tt-field input[type="text"], .tt-field input[type="number"] {
+      width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.4);
+      background: var(--input-bg, rgba(255,255,255,0.9)); color: #0f172a; font-size: 14px;
+    }
+    [data-theme="dark"] .tt-field select,
+    [data-theme="dark"] .tt-field input[type="text"],
+    [data-theme="dark"] .tt-field input[type="number"] {
+      background: #0f172a; color: #f8fafc; border-color: rgba(148,163,184,0.35);
+    }
+    .tt-list-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
+    .tt-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 6px; align-items: center; }
+    .tt-tab {
+      padding: 8px 6px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.35);
+      background: transparent; color: inherit; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .tt-tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .tt-list { display: flex; flex-direction: column; gap: 8px; max-height: 440px; overflow-y: auto; }
+    .tt-item {
+      border: 1px solid rgba(148,163,184,0.3); border-radius: 12px; padding: 10px 12px;
+      background: var(--card-bg, rgba(255,255,255,0.04)); cursor: pointer;
+    }
+    .tt-item.selected { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.22); cursor: default; }
+    .tt-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tt-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; color: #0f172a; background: #bbf7d0; }
+    .tt-badge.mid { background: #fde68a; }
+    .tt-badge.low { background: #fecaca; }
+    .tt-editor { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+    .tt-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tt-editor-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tt-group { display: inline-flex; gap: 4px; align-items: center; }
+    .tt-mini-btn {
+      padding: 6px 9px; border-radius: 7px; border: 1px solid rgba(148,163,184,0.35);
+      background: transparent; color: inherit; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .tt-mini-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .tt-empty { text-align: center; opacity: 0.72; padding: 18px 12px; font-size: 13px; }
+    .tt-modal {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.58); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; z-index: 1200; padding: 16px;
+    }
+    .tt-modal.show { display: flex; }
+    .tt-modal-box {
+      width: 100%; max-width: 340px; border-radius: 16px; padding: 18px;
+      background: var(--surface, #ffffff); color: var(--text, #0f172a);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    [data-theme="dark"] .tt-modal-box { background: #0f172a; color: #f8fafc; border: 1px solid rgba(148,163,184,0.25); }
+    .tt-progress-bar { width: 100%; height: 8px; border-radius: 999px; background: rgba(148,163,184,0.3); overflow: hidden; margin: 10px 0 14px; }
+    .tt-progress-fill { height: 100%; width: 0%; background: #2563eb; transition: width 0.2s ease; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <img src="/logo.png?v=2" alt="Logo 7D" width="30" height="30" class="brand-logo" />
+        <span class="brand-name">7Downloader</span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="btnThemeToggle" class="btn-icon" title="Ganti Tema" aria-label="Ganti Tema">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l1.41 1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <div id="adSlot1" class="ad-container empty"></div>
+
+    <section class="tool-card">
+      <h1>Timpa Teks Online</h1>
+      <p class="subtitle">Deteksi tulisan di gambar otomatis dan ganti teksnya langsung di browser tanpa upload ke server.</p>
+
+      <div class="tt-wrap">
+        <div class="tt-upload-row">
+          <input type="file" id="ttFileInput" accept="image/*" hidden />
+          <button type="button" id="ttBtnPick" class="tt-btn tt-btn-primary">Pilih Gambar</button>
+          <button type="button" id="ttBtnDownload" class="tt-btn" disabled>Unduh Gambar</button>
+        </div>
+
+        <div class="tt-canvas-stage" id="ttStage">
+          <span id="ttPlaceholder" class="tt-empty">Belum ada gambar. Ketuk "Pilih Gambar" untuk mulai mendeteksi & menimpa teks.</span>
+          <canvas id="ttCanvas" hidden></canvas>
+        </div>
+
+        <div class="tt-actions-row">
+          <button type="button" id="ttBtnRerun" class="tt-btn" disabled>Re-run OCR</button>
+          <button type="button" id="ttBtnClear" class="tt-btn tt-btn-danger" disabled>Hapus deteksi</button>
+        </div>
+
+        <details class="tt-ocr-details">
+          <summary>
+            <span>Pengaturan OCR</span>
+            <small id="ttSettingsSummary">English + Indonesian · min 0%</small>
+          </summary>
+          <div class="tt-ocr-settings-grid">
+            <label class="tt-field">
+              <span>Bahasa</span>
+              <select id="ttLang">
+                <option value="eng+ind" selected>English + Indonesian</option>
+                <option value="ind">Indonesian</option>
+                <option value="eng">English</option>
+              </select>
+            </label>
+            <label class="tt-field">
+              <span>Min. Akurasi (<span id="ttMinConfVal">0%</span>)</span>
+              <input type="range" id="ttMinConf" min="0" max="90" step="5" value="0" />
+            </label>
+          </div>
+        </details>
+
+        <div class="tt-list-head">
+          <span>Terdeteksi <span id="ttCount">0</span></span>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;cursor:pointer;">
+            <input type="checkbox" id="ttShowBoxes" checked /> Kotak
+          </label>
+        </div>
+
+        <div class="tt-tabs">
+          <button type="button" class="tt-tab active" data-mode="words">Kata</button>
+          <button type="button" class="tt-tab" data-mode="lines">Baris</button>
+          <button type="button" class="tt-tab" data-mode="blocks">Blok</button>
+          <button type="button" class="tt-btn" id="ttBtnAdd" style="padding:7px 10px;">T Tambah</button>
+        </div>
+
+        <div id="ttList" class="tt-list">
+          <div class="tt-empty">Belum ada teks terdeteksi. Unggah gambar lalu jalankan OCR.</div>
+        </div>
+      </div>
+    </section>
+
+    <div id="adSlot2" class="ad-container empty"></div>
+
+    <section class="faq-section">
+      <h2>Informasi &amp; Pertanyaan Umum</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Apakah gambar saya dikirim ke server?</summary>
+          <p>Tidak. Deteksi OCR (Tesseract.js) dan pengeditan teks berjalan sepenuhnya di browser HP atau PC kamu.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Bagaimana cara mengganti font dan warna agar menyatu?</summary>
+          <p>Ketuk teks di daftar atau langsung di gambar, isi teks pengganti, pilih salah satu dari 12 font, lalu biarkan Warna kotak di mode Adapt agar latar otomatis menyesuaikan.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Bagaimana jika ada tulisan yang tidak terdeteksi?</summary>
+          <p>Tekan tombol "T Tambah" untuk membuat kotak teks manual, lalu atur posisinya atau turunkan batas minimum akurasi di Pengaturan OCR.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div id="ttModal" class="tt-modal" role="dialog" aria-modal="true" aria-labelledby="ttModalTitle">
+    <div class="tt-modal-box">
+      <h3 id="ttModalTitle" style="margin:0 0 6px;">Mendeteksi teks...</h3>
+      <p style="margin:0 0 12px;font-size:13px;opacity:0.8;">Model bahasa diunduh sekali saat pertama dipakai.</p>
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;">
+        <span>Progres</span>
+        <span id="ttProgressText">0%</span>
+      </div>
+      <div class="tt-progress-bar"><div id="ttProgressFill" class="tt-progress-fill"></div></div>
+      <button type="button" id="ttBtnCancel" class="tt-btn" style="width:100%;">Batal</button>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/liquid-nav.js"></script>
+  <script src="/js/modules/timpa-teks.js?v=1"></script>
+  <script src="/ads.js?v=11"></script>
+</body>
+</html>
