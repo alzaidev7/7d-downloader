@@ -122,23 +122,78 @@
     }
   }
 
-  function mountBottomStickyBanner() {
-    if (document.getElementById("adStickyBar")) return;
+  function findBottomNavbar() {
+    const candidates = Array.from(document.querySelectorAll("nav, .bottom-nav, .mobile-nav"));
+    return candidates.find((el) => {
+      if (el.id === "adStickyBar" || el.id === "adStickyUnderNav") return false;
+      const st = getComputedStyle(el);
+      if (st.position !== "fixed") return false;
+      const rect = el.getBoundingClientRect();
+      return rect.height > 30 && window.innerHeight - rect.bottom <= 40;
+    }) || null;
+  }
 
-    if (document.body) {
-      document.body.style.paddingBottom = "140px";
-    }
+  function mountBottomStickyBanners() {
+    if (document.getElementById("adStickyBar") || document.getElementById("adStickyUnderNav")) return;
 
-    const bar = document.createElement("div");
-    bar.id = "adStickyBar";
-    bar.style.cssText =
-      "position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom,0px));" +
-      "z-index:900;background:rgba(15,23,42,0.92);backdrop-filter:blur(6px);" +
+    const navbar = findBottomNavbar();
+    const origNavBottom = navbar ? getComputedStyle(navbar).bottom : "12px";
+    const origNavBottomPx = parseFloat(origNavBottom) || 0;
+    const underHeight = 60; // tinggi banner 320x50 + padding tipis
+
+    // Banner tepat di bawah navbar bawah (nempel di dasar layar)
+    const underBar = document.createElement("div");
+    underBar.id = "adStickyUnderNav";
+    underBar.style.cssText =
+      "position:fixed;left:0;right:0;bottom:env(safe-area-inset-bottom,0px);z-index:910;" +
+      "display:flex;justify-content:center;align-items:center;padding:4px 26px 4px 6px;" +
+      "background:rgba(15,23,42,0.94);backdrop-filter:blur(6px);" +
+      "box-shadow:0 -3px 12px rgba(0,0,0,0.24);";
+
+    // Banner tepat di atas navbar bawah
+    const aboveBar = document.createElement("div");
+    aboveBar.id = "adStickyBar";
+    aboveBar.style.cssText =
+      "position:fixed;left:50%;transform:translateX(-50%);z-index:900;" +
+      "background:rgba(15,23,42,0.92);backdrop-filter:blur(6px);" +
       "border-radius:10px;padding:4px 26px 4px 6px;box-shadow:0 4px 16px rgba(0,0,0,0.28);max-width:calc(100vw - 12px);";
 
-    bar.appendChild(makeCloseBtn(() => bar.remove()));
-    bar.appendChild(createBannerIframe(BANNER_320_KEY, 320, 50, BANNER_320_SRC));
-    document.body.appendChild(bar);
+    function syncPositions() {
+      const hasUnder = document.body.contains(underBar);
+      const offset = hasUnder ? underHeight : 0;
+
+      if (navbar) {
+        navbar.style.transition = "bottom 0.2s ease";
+        navbar.style.bottom = hasUnder
+          ? `calc(${origNavBottomPx + offset}px + env(safe-area-inset-bottom,0px))`
+          : origNavBottom;
+      }
+
+      const navH = navbar ? Math.ceil(navbar.getBoundingClientRect().height) : 64;
+      aboveBar.style.bottom = `calc(${origNavBottomPx + offset + navH + 8}px + env(safe-area-inset-bottom,0px))`;
+
+      if (document.body) {
+        const hasAbove = document.body.contains(aboveBar);
+        document.body.style.paddingBottom = `${origNavBottomPx + offset + navH + (hasAbove ? 72 : 16)}px`;
+      }
+    }
+
+    underBar.appendChild(makeCloseBtn(() => {
+      underBar.remove();
+      syncPositions();
+    }));
+    underBar.appendChild(createBannerIframe(BANNER_320_KEY, 320, 50, BANNER_320_SRC));
+
+    aboveBar.appendChild(makeCloseBtn(() => {
+      aboveBar.remove();
+      syncPositions();
+    }));
+    aboveBar.appendChild(createBannerIframe(BANNER_320_KEY, 320, 50, BANNER_320_SRC));
+
+    document.body.appendChild(underBar);
+    document.body.appendChild(aboveBar);
+    syncPositions();
+    window.addEventListener("resize", syncPositions, { passive: true });
   }
 
   function initBanners() {
@@ -147,7 +202,7 @@
     clearSlot("adSlot3");
     clearSlot("adSlot4");
     mountFaqBanners();
-    mountBottomStickyBanner();
+    mountBottomStickyBanners();
   }
 
   function loadPopunderOnce() {
