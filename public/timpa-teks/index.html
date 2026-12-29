@@ -239,6 +239,13 @@
     [data-theme="dark"] .tt-modal-box { background: rgba(15,23,42,0.95); color: #f8fafc; border-color: #475569; box-shadow: 5px 5px 0 #020617; }
     .tt-progress-bar { width: 100%; height: 10px; border-radius: 999px; background: rgba(148,163,184,0.3); overflow: hidden; margin: 10px 0 14px; border: 1.5px solid #0f172a; }
     .tt-progress-fill { height: 100%; width: 0%; background: #059669; transition: width 0.2s ease; }
+    .tt-canvas-stage {
+      position: sticky; top: 8px; z-index: 25;
+      max-height: 44vh;
+    }
+    .tt-canvas-stage canvas {
+      max-height: calc(44vh - 20px); width: auto; max-width: 100%; object-fit: contain;
+    }
   </style>
 </head>
 <body>
@@ -827,6 +834,9 @@
             <canvas id="ttCanvas"></canvas>
           </div>
 
+          <!-- Inspector Fokus (muncul saat kata/baris dipilih) -->
+          <div id="ttInspector" class="tt-inspector tt-hidden"></div>
+
           <div class="tt-action-bar">
             <label for="ttFileInput" class="tt-btn">Ganti Foto</label>
             <button type="button" id="ttBtnDownload" class="tt-btn tt-btn-primary" disabled>Unduh Gambar</button>
@@ -836,9 +846,6 @@
             <button type="button" id="ttBtnRerun" class="tt-btn" disabled>Deteksi Ulang</button>
             <button type="button" id="ttBtnClear" class="tt-btn tt-btn-danger" disabled>Hapus Deteksi</button>
           </div>
-
-          <!-- Inspector Fokus (muncul saat kata/baris dipilih) -->
-          <div id="ttInspector" class="tt-inspector tt-hidden"></div>
 
           <details class="tt-ocr-details">
             <summary>
