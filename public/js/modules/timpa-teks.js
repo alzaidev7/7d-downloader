@@ -123,7 +123,7 @@
       font: "Open Sans",
       weight: "400",
       size: 0,
-      padding: 2,
+      padding: 4,
       letterSpacing: 0,
       lineHeight: 1.2,
       boxMode: "adapt",
@@ -154,11 +154,17 @@
     off.width = canvas.width; off.height = canvas.height;
     const octx = off.getContext("2d");
     octx.drawImage(baseImg, 0, 0, off.width, off.height);
+    const midX = (bbox.x0 + bbox.x1) / 2;
+    const midY = (bbox.y0 + bbox.y1) / 2;
     const pts = [
-      [Math.max(0, bbox.x0 - 2), Math.max(0, bbox.y0 - 2)],
-      [Math.min(off.width - 1, bbox.x1 + 2), Math.max(0, bbox.y0 - 2)],
-      [Math.max(0, bbox.x0 - 2), Math.min(off.height - 1, bbox.y1 + 2)],
-      [Math.min(off.width - 1, bbox.x1 + 2), Math.min(off.height - 1, bbox.y1 + 2)],
+      [Math.max(0, bbox.x0 - 3), Math.max(0, bbox.y0 - 3)],
+      [Math.min(off.width - 1, midX), Math.max(0, bbox.y0 - 3)],
+      [Math.min(off.width - 1, bbox.x1 + 3), Math.max(0, bbox.y0 - 3)],
+      [Math.max(0, bbox.x0 - 3), Math.min(off.height - 1, midY)],
+      [Math.min(off.width - 1, bbox.x1 + 3), Math.min(off.height - 1, midY)],
+      [Math.max(0, bbox.x0 - 3), Math.min(off.height - 1, bbox.y1 + 3)],
+      [Math.min(off.width - 1, midX), Math.min(off.height - 1, bbox.y1 + 3)],
+      [Math.min(off.width - 1, bbox.x1 + 3), Math.min(off.height - 1, bbox.y1 + 3)],
     ];
     let r = 0, g = 0, b = 0;
     for (const [x, y] of pts) {
@@ -188,22 +194,43 @@
       const text = (it.replacement || "").trim();
 
       if (text) {
-        const bg = sampleBgColor(it.bbox);
-        if (it.boxMode === "adapt") {
-          ctx.fillStyle = bg.hex;
-          ctx.fillRect(x0 - pad, y0 - pad, w + pad * 2, h + pad * 2);
-        } else if (it.boxMode === "custom") {
-          ctx.fillStyle = it.boxColor;
-          ctx.fillRect(x0 - pad, y0 - pad, w + pad * 2, h + pad * 2);
+        const displayText = it.upper ? text.toUpperCase() : text;
+        const fontFam = it.font === "System UI" ? "system-ui, -apple-system, sans-serif" : `'${it.font}', sans-serif`;
+
+        // Hitung ukuran font otomatis agar tinggi huruf pas dengan tinggi teks asli
+        let fontSize = it.size > 0 ? it.size : Math.max(11, Math.round(h * 1.05));
+        ctx.font = `${it.weight} ${fontSize}px ${fontFam}`;
+        if (it.size === 0) {
+          const probe = ctx.measureText("Hg");
+          const actualH = (probe.actualBoundingBoxAscent || 0) + (probe.actualBoundingBoxDescent || 0);
+          if (actualH > 0) {
+            fontSize = Math.max(11, Math.round(fontSize * (h / actualH) * 0.96));
+            ctx.font = `${it.weight} ${fontSize}px ${fontFam}`;
+          }
         }
 
-        const displayText = it.upper ? text.toUpperCase() : text;
-        const fontSize = it.size > 0 ? it.size : Math.max(10, Math.round(h * 0.82));
-        const fontFam = it.font === "System UI" ? "system-ui, -apple-system, sans-serif" : `'${it.font}', sans-serif`;
-        ctx.font = `${it.weight} ${fontSize}px ${fontFam}`;
         ctx.textBaseline = "middle";
         ctx.textAlign = it.align;
         if ("letterSpacing" in ctx) ctx.letterSpacing = `${it.letterSpacing}px`;
+
+        const lines = displayText.split("\n");
+        const maxLineW = Math.max(...lines.map((ln) => ctx.measureText(ln).width), w);
+        const drawBoxW = Math.max(w, maxLineW) + pad * 2;
+        const drawBoxX = it.align === "left"
+          ? x0 - pad
+          : it.align === "right"
+            ? x1 + pad - drawBoxW
+            : (x0 + w / 2) - drawBoxW / 2;
+
+        // Tutup teks asli + area teks baru dengan rapi agar tidak terlihat menumpuk
+        const bg = sampleBgColor(it.bbox);
+        if (it.boxMode === "adapt") {
+          ctx.fillStyle = bg.hex;
+          ctx.fillRect(drawBoxX, y0 - pad, drawBoxW, h + pad * 2);
+        } else if (it.boxMode === "custom") {
+          ctx.fillStyle = it.boxColor;
+          ctx.fillRect(drawBoxX, y0 - pad, drawBoxW, h + pad * 2);
+        }
 
         const fill = it.textMode === "auto"
           ? contrastColor(it.boxMode === "custom"
@@ -215,7 +242,6 @@
             : bg)
           : it.textColor;
 
-        const lines = displayText.split("\n");
         const step = fontSize * (it.lineHeight || 1.2);
         const totalH = step * lines.length;
         let startY = y0 + h / 2 - totalH / 2 + step / 2;

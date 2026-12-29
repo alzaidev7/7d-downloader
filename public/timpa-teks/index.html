@@ -1070,16 +1070,24 @@
       <h2 style="text-align: left; font-size: 1rem; margin-bottom: 12px;">Informasi &amp; Pertanyaan Umum</h2>
       <div class="faq-list">
         <details class="faq-item">
-          <summary>Bahasa apa saja yang didukung fitur OCR?</summary>
-          <p>Mendukung Bahasa Indonesia, Bahasa Inggris, atau gabungan keduanya (Indonesia + Inggris) menggunakan Tesseract.js.</p>
+          <summary>Apa itu deteksi teks otomatis (OCR) di halaman ini?</summary>
+          <p>OCR adalah teknologi yang membaca tulisan di dalam foto agar bisa langsung dipilih dan diganti. Semua prosesnya berjalan lokal di browser HP atau PC kamu, jadi foto tidak dikirim ke server mana pun.</p>
         </details>
         <details class="faq-item">
-          <summary>Mengapa proses pertama kali terasa agak lama?</summary>
-          <p>Library Tesseract.js dan model bahasa hanya dimuat dari CDN saat kamu menekan tombol Baca Teks di halaman ini agar halaman lain tetap ringan.</p>
+          <summary>Cara mengganti teks dan font di gambar bagaimana?</summary>
+          <p>Pilih foto, lalu ketuk kata atau baris yang ingin diubah (bisa langsung di gambar atau lewat daftar di bawah). Di tab <strong>Teks</strong>, ketik tulisan pengganti. Di tab <strong>Gaya</strong>, kamu bisa memilih 12 jenis font, ketebalan huruf, ukuran, spasi, dan jarak baris.</p>
         </details>
         <details class="faq-item">
-          <summary>Apakah foto dikirim ke server untuk dibaca?</summary>
-          <p>Tidak. Pengenalan teks dijalankan langsung di browser perangkat kamu dengan batas ukuran foto maksimal 10 MB.</p>
+          <summary>Apa itu Padding, Ukuran (px), Spasi, dan Baris?</summary>
+          <p><strong>Padding</strong> mengatur luas area penutup di sekeliling teks lama—naikkan nilainya jika masih ada sisa huruf asli yang kelihatan. <strong>Ukuran (px)</strong> adalah tinggi huruf dalam satuan piksel (biarkan di posisi <em>auto</em> agar otomatis menyesuaikan teks gambar). <strong>Spasi</strong> mengatur jarak antar huruf, sedangkan <strong>Baris</strong> mengatur jarak antar baris jika teks lebih dari satu baris.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Apa fungsi Warna Kotak (Adapt) dan Warna Teks (Auto)?</summary>
+          <p>Mode <strong>Adapt</strong> otomatis mengambil warna latar di sekitar tulisan supaya teks asli tertutup mulus tanpa belang. Mode <strong>Auto</strong> otomatis memilih warna teks yang kontras (gelap atau terang) agar tetap jelas terbaca. Kamu juga bisa memilih <strong>Warna Kustom</strong> jika ingin menentukan sendiri.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Bagaimana jika ada tulisan di gambar yang tidak terdeteksi?</summary>
+          <p>Buka bagian <strong>Pengaturan Deteksi</strong> lalu sesuaikan bahasa atau turunkan <em>Min. Akurasi</em>, kemudian tekan <strong>Deteksi Ulang</strong>. Kamu juga bisa menekan tombol <strong>+ Teks</strong> untuk menambahkan kotak teks secara manual.</p>
         </details>
       </div>
     </section>
@@ -1185,6 +1193,6 @@
       <button type="button" id="ttBtnCancel" class="tt-btn" style="width:100%;">Batal</button>
     </div>
   </div>
-  <script defer src="/js/modules/timpa-teks.js?v=6"></script>
+  <script defer src="/js/modules/timpa-teks.js?v=7"></script>
 </body>
 </html>
