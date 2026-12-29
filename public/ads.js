@@ -123,22 +123,23 @@
   }
 
   function findBottomNavbar() {
-    const candidates = Array.from(document.querySelectorAll("nav, .bottom-nav, .mobile-nav"));
+    const candidates = Array.from(document.querySelectorAll("nav, [class*='nav'], [id*='nav']"));
     return candidates.find((el) => {
       if (el.id === "adStickyBar" || el.id === "adStickyUnderNav") return false;
+      if (el.closest("#adStickyBar, #adStickyUnderNav, header")) return false;
       const st = getComputedStyle(el);
       if (st.position !== "fixed") return false;
       const rect = el.getBoundingClientRect();
-      return rect.height > 30 && window.innerHeight - rect.bottom <= 40;
+      return rect.width >= 200 && rect.height >= 36 && rect.height <= 120 && window.innerHeight - rect.bottom <= 48;
     }) || null;
   }
 
   function mountBottomStickyBanners() {
     if (document.getElementById("adStickyBar") || document.getElementById("adStickyUnderNav")) return;
 
-    const navbar = findBottomNavbar();
-    const origNavBottom = navbar ? getComputedStyle(navbar).bottom : "12px";
-    const origNavBottomPx = parseFloat(origNavBottom) || 0;
+    let navbar = findBottomNavbar();
+    let origNavBottom = navbar ? getComputedStyle(navbar).bottom : "12px";
+    let origNavBottomPx = parseFloat(origNavBottom) || 0;
     const underHeight = 60; // tinggi banner 320x50 + padding tipis
 
     // Banner tepat di bawah navbar bawah (nempel di dasar layar)
@@ -159,6 +160,14 @@
       "border-radius:10px;padding:4px 26px 4px 6px;box-shadow:0 4px 16px rgba(0,0,0,0.28);max-width:calc(100vw - 12px);";
 
     function syncPositions() {
+      if (!navbar || !document.body.contains(navbar)) {
+        navbar = findBottomNavbar();
+        if (navbar) {
+          origNavBottom = navbar.dataset.origBottom || getComputedStyle(navbar).bottom;
+          navbar.dataset.origBottom = origNavBottom;
+          origNavBottomPx = parseFloat(origNavBottom) || 0;
+        }
+      }
       const hasUnder = document.body.contains(underBar);
       const offset = hasUnder ? underHeight : 0;
 
@@ -194,6 +203,9 @@
     document.body.appendChild(aboveBar);
     syncPositions();
     window.addEventListener("resize", syncPositions, { passive: true });
+    window.addEventListener("load", syncPositions, { once: true });
+    setTimeout(syncPositions, 300);
+    setTimeout(syncPositions, 900);
   }
 
   function initBanners() {

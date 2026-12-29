@@ -40,8 +40,9 @@
           icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4"/><rect x="13" y="7" width="4" height="4"/><rect x="7" y="13" width="4" height="4"/><path d="M13 13h4v4h-4z"/></svg>` },
         { tab: "penjernih-suara", label: "Penjernih Suara", desc: "Hapus noise audio", href: "/penjernih-suara/",
           icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>` },
-        { tab: "ocr", label: "OCR Teks", desc: "Foto ke teks ID/EN", href: "/ocr/",
+        { tab: "ocr", label: "Foto ke Teks", desc: "Salin tulisan dari foto", href: "/ocr/",
           icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>` },
+        { tab: "timpa-teks", label: "Timpa Teks", desc: "Ganti tulisan di foto", href: "/timpa-teks/", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>` },
       ],
     },
   ];
@@ -70,6 +71,7 @@
     "pas-foto": "/pas-foto/",
     "link-wa": "/link-wa/",
     ocr: "/ocr/",
+    "timpa-teks": "/timpa-teks/",
     "penjernih-suara": "/penjernih-suara/",
     "spin-wheel": "/spin-wheel/",
     "scan-qr": "/scan-qr/",
