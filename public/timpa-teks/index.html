@@ -153,6 +153,7 @@
           <button type="button" id="ttBtnDownload" class="tt-btn tt-btn-primary" disabled>Unduh Gambar</button>
         </div>
 
+        <div id="ttEditorWrap" style="display:none;flex-direction:column;gap:12px;">
         <div class="tt-actions-row">
           <button type="button" id="ttBtnRerun" class="tt-btn" disabled>Re-run OCR</button>
           <button type="button" id="ttBtnClear" class="tt-btn tt-btn-danger" disabled>Hapus deteksi</button>
@@ -196,6 +197,7 @@
         <div id="ttList" class="tt-list">
           <div class="tt-empty">Belum ada teks terdeteksi. Unggah gambar lalu jalankan OCR.</div>
         </div>
+        </div>
       </div>
     </section>
 
@@ -235,7 +237,7 @@
 
   <script type="module" src="/js/app.js?v=11"></script>
   <script defer src="/js/liquid-nav.js?v=21"></script>
-  <script src="/js/modules/timpa-teks.js?v=3"></script>
+  <script src="/js/modules/timpa-teks.js?v=4"></script>
   <script src="/ads.js?v=13"></script>
   <script>
     window.addEventListener("DOMContentLoaded", function () {

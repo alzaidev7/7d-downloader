@@ -428,6 +428,7 @@
   const dropzone = document.getElementById("ttDropzone");
   const stageEl = document.getElementById("ttStage");
   const loadedActions = document.getElementById("ttLoadedActions");
+  const editorWrap = document.getElementById("ttEditorWrap");
   fileInput.addEventListener("change", () => {
     const file = fileInput.files?.[0];
     if (!file) return;
@@ -444,6 +445,7 @@
       if (dropzone) dropzone.style.display = "none";
       if (stageEl) stageEl.style.display = "flex";
       if (loadedActions) loadedActions.style.display = "flex";
+      if (editorWrap) editorWrap.style.display = "flex";
       btnDownload.disabled = false;
       btnRerun.disabled = false;
       btnClear.disabled = false;
