@@ -42,7 +42,8 @@
           icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>` },
         { tab: "ocr", label: "Foto ke Teks", desc: "Salin tulisan dari foto", href: "/ocr/",
           icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>` },
-        { tab: "timpa-teks", label: "Timpa Teks", desc: "Ganti tulisan di foto", href: "/timpa-teks/", icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>` },
+        { tab: "timpa-teks", label: "Timpa Teks", desc: "Ganti tulisan di foto", href: "/timpa-teks/", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>` },
+        { tab: "donasi", label: "Donasi", desc: "QRIS & Saweria", href: "/donasi/", icon: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>` },
       ],
     },
   ];
@@ -72,6 +73,7 @@
     "link-wa": "/link-wa/",
     ocr: "/ocr/",
     "timpa-teks": "/timpa-teks/",
+    "donasi": "/donasi/",
     "penjernih-suara": "/penjernih-suara/",
     "spin-wheel": "/spin-wheel/",
     "scan-qr": "/scan-qr/",
@@ -474,6 +476,16 @@
       e.preventDefault();
       e.stopPropagation();
       window.location.href = "/timpa-teks/";
+    }
+  }, true);
+
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest('[data-tab="donasi"], a[href="/donasi/"]');
+    if (!el) return;
+    if (!document.getElementById("tab-donasi")) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = "/donasi/";
     }
   }, true);
 
