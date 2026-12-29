@@ -255,22 +255,26 @@
         if ("letterSpacing" in ctx) ctx.letterSpacing = `${it.letterSpacing}px`;
 
         const lines = displayText.split("\n");
-        const maxLineW = Math.max(...lines.map((ln) => ctx.measureText(ln).width), w);
-        const drawBoxW = Math.max(w, maxLineW) + pad * 2;
+        const isManual = String(it.id).startsWith("m_");
+        const measuredW = Math.max(...lines.map((ln) => ctx.measureText(ln).width), 12);
+        const measuredH = Math.max(fontSize, fontSize * (it.lineHeight || 1.2) * lines.length);
+        const drawBoxW = (isManual ? measuredW : Math.max(w, measuredW)) + pad * 2;
+        const drawBoxH = (isManual ? measuredH : Math.max(h, measuredH)) + pad * 2;
         const drawBoxX = it.align === "left"
           ? x0 - pad
           : it.align === "right"
             ? x1 + pad - drawBoxW
             : (x0 + w / 2) - drawBoxW / 2;
+        const drawBoxY = (y0 + h / 2) - drawBoxH / 2;
 
-        // Tutup teks asli + area teks baru dengan rapi agar tidak terlihat menumpuk
+        // Tutup teks asli (OCR) atau sesuaikan rapat ke ukuran teks (manual)
         const bg = sampleBgColor(it.bbox);
         if (it.boxMode === "adapt") {
           ctx.fillStyle = bg.hex;
-          ctx.fillRect(drawBoxX, y0 - pad, drawBoxW, h + pad * 2);
+          ctx.fillRect(drawBoxX, drawBoxY, drawBoxW, drawBoxH);
         } else if (it.boxMode === "custom") {
           ctx.fillStyle = it.boxColor;
-          ctx.fillRect(drawBoxX, y0 - pad, drawBoxW, h + pad * 2);
+          ctx.fillRect(drawBoxX, drawBoxY, drawBoxW, drawBoxH);
         }
 
         const fill = it.textMode === "auto"
@@ -580,13 +584,29 @@
       g.append(bField, tField);
       panel.appendChild(g);
 
+      const toggleRow = document.createElement("div");
+      toggleRow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;";
+
+      const bgToggle = document.createElement("button");
+      bgToggle.type = "button";
+      const hasBg = it.boxMode !== "transparent";
+      bgToggle.className = "tt-toggle-pill" + (hasBg ? " active" : "");
+      bgToggle.textContent = hasBg ? "Background: Ada" : "Background: Tidak ada";
+      bgToggle.addEventListener("click", () => {
+        pushHistory();
+        it.boxMode = hasBg ? "transparent" : "adapt";
+        renderCanvas();
+        renderInspector();
+      });
+
       const outBtn = document.createElement("button");
       outBtn.type = "button";
       outBtn.className = "tt-toggle-pill" + (it.outline ? " active" : "");
-      outBtn.style.alignSelf = "flex-start";
       outBtn.textContent = it.outline ? "Outline Teks: Aktif" : "Outline Teks: Nonaktif";
       outBtn.addEventListener("click", () => { pushHistory(); it.outline = !it.outline; renderCanvas(); renderInspector(); });
-      panel.appendChild(outBtn);
+
+      toggleRow.append(bgToggle, outBtn);
+      panel.appendChild(toggleRow);
     }
 
     inspectorEl.appendChild(panel);
@@ -708,6 +728,7 @@
       bbox: { x0: Math.round(cw * 0.2), y0: Math.round(ch * 0.42), x1: Math.round(cw * 0.8), y1: Math.round(ch * 0.52) },
     }, `m_${nextManualId++}`);
     it.replacement = "Teks Baru";
+    it.boxMode = "transparent";
     items.push(it);
     selectedId = it.id;
     inspectorTab = "text";
