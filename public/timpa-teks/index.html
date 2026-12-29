@@ -36,7 +36,7 @@
       background: var(--card-bg, rgba(15,23,42,0.06)); color: inherit; font-weight: 600;
       font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .tt-btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .tt-btn-primary { background: #059669; color: #fff; border-color: #059669; }
     .tt-btn-danger { color: #ef4444; border-color: rgba(239,68,68,0.4); }
     .tt-canvas-stage {
       position: relative; width: 100%; background: rgba(15,23,42,0.08); border-radius: 14px;
@@ -67,13 +67,13 @@
       padding: 8px 6px; border-radius: 8px; border: 1px solid rgba(148,163,184,0.35);
       background: transparent; color: inherit; font-weight: 600; font-size: 13px; cursor: pointer;
     }
-    .tt-tab.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .tt-tab.active { background: #059669; color: #fff; border-color: #059669; }
     .tt-list { display: flex; flex-direction: column; gap: 8px; max-height: 440px; overflow-y: auto; }
     .tt-item {
       border: 1px solid rgba(148,163,184,0.3); border-radius: 12px; padding: 10px 12px;
       background: var(--card-bg, rgba(255,255,255,0.04)); cursor: pointer;
     }
-    .tt-item.selected { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.22); cursor: default; }
+    .tt-item.selected { border-color: #059669; box-shadow: 0 0 0 2px rgba(5,150,105,0.22); cursor: default; }
     .tt-item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .tt-badge { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; color: #0f172a; background: #bbf7d0; }
     .tt-badge.mid { background: #fde68a; }
@@ -86,7 +86,7 @@
       padding: 6px 9px; border-radius: 7px; border: 1px solid rgba(148,163,184,0.35);
       background: transparent; color: inherit; font-weight: 700; font-size: 13px; cursor: pointer;
     }
-    .tt-mini-btn.active { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .tt-mini-btn.active { background: #059669; color: #fff; border-color: #059669; }
     .tt-empty { text-align: center; opacity: 0.72; padding: 18px 12px; font-size: 13px; }
     .tt-modal {
       position: fixed; inset: 0; background: rgba(15,23,42,0.58); backdrop-filter: blur(4px);
@@ -100,7 +100,18 @@
     }
     [data-theme="dark"] .tt-modal-box { background: #0f172a; color: #f8fafc; border: 1px solid rgba(148,163,184,0.25); }
     .tt-progress-bar { width: 100%; height: 8px; border-radius: 999px; background: rgba(148,163,184,0.3); overflow: hidden; margin: 10px 0 14px; }
-    .tt-progress-fill { height: 100%; width: 0%; background: #2563eb; transition: width 0.2s ease; }
+    .tt-progress-fill { height: 100%; width: 0%; background: #059669; transition: width 0.2s ease; }
+      .tt-dropzone {
+      border: 2px dashed rgba(148,163,184,0.55); border-radius: 16px;
+      padding: 28px 18px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 12px; text-align: center;
+      background: rgba(148,163,184,0.06);
+    }
+    .tt-dropzone .tt-pick-full {
+      width: 100%; max-width: 320px; padding: 14px 18px; border-radius: 12px;
+      font-size: 16px; font-weight: 700;
+    }
+    .tt-dropzone small { opacity: 0.78; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -126,15 +137,19 @@
       <p class="subtitle">Deteksi tulisan di gambar otomatis dan ganti teksnya langsung di browser tanpa upload ke server.</p>
 
       <div class="tt-wrap">
-        <div class="tt-upload-row">
-          <input type="file" id="ttFileInput" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;" />
-          <label for="ttFileInput" id="ttBtnPick" class="tt-btn tt-btn-primary" style="user-select:none;">Pilih Gambar</label>
-          <button type="button" id="ttBtnDownload" class="tt-btn" disabled>Unduh Gambar</button>
+        <input type="file" id="ttFileInput" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;" />
+        <div id="ttDropzone" class="tt-dropzone">
+          <label for="ttFileInput" id="ttBtnPick" class="tt-btn tt-btn-primary tt-pick-full" style="user-select:none;">Pilih Foto</label>
+          <small>JPG, PNG, WebP &bull; Proses lokal di browser</small>
         </div>
 
-        <div class="tt-canvas-stage" id="ttStage">
-          <span id="ttPlaceholder" class="tt-empty">Belum ada gambar. Ketuk "Pilih Gambar" untuk mulai mendeteksi & menimpa teks.</span>
-          <canvas id="ttCanvas" hidden></canvas>
+        <div class="tt-canvas-stage" id="ttStage" style="display:none;">
+          <canvas id="ttCanvas"></canvas>
+        </div>
+
+        <div class="tt-upload-row" id="ttLoadedActions" style="display:none;">
+          <label for="ttFileInput" class="tt-btn">Ganti Foto</label>
+          <button type="button" id="ttBtnDownload" class="tt-btn tt-btn-primary" disabled>Unduh Gambar</button>
         </div>
 
         <div class="tt-actions-row">
@@ -219,7 +234,7 @@
 
   <script src="/js/app.js"></script>
   <script src="/js/liquid-nav.js"></script>
-  <script src="/js/modules/timpa-teks.js?v=2"></script>
+  <script src="/js/modules/timpa-teks.js?v=3"></script>
   <script src="/ads.js?v=13"></script>
 </body>
 </html>

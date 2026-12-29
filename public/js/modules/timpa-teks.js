@@ -200,7 +200,7 @@
       }
 
       if (!exportMode && showBoxesEl.checked) {
-        ctx.strokeStyle = it.id === selectedId ? "#2563eb" : "rgba(239,68,68,0.85)";
+        ctx.strokeStyle = it.id === selectedId ? "#059669" : "rgba(239,68,68,0.85)";
         ctx.lineWidth = it.id === selectedId ? 2.5 : 1.5;
         ctx.strokeRect(x0, y0, w, h);
       }
@@ -425,8 +425,9 @@
     }
   }
 
-  placeholder.style.cursor = "pointer";
-  placeholder.addEventListener("click", () => fileInput.click());
+  const dropzone = document.getElementById("ttDropzone");
+  const stageEl = document.getElementById("ttStage");
+  const loadedActions = document.getElementById("ttLoadedActions");
   fileInput.addEventListener("change", () => {
     const file = fileInput.files?.[0];
     if (!file) return;
@@ -439,7 +440,10 @@
       canvas.width = Math.round(img.width * scale);
       canvas.height = Math.round(img.height * scale);
       canvas.hidden = false;
-      placeholder.hidden = true;
+      if (placeholder) placeholder.hidden = true;
+      if (dropzone) dropzone.style.display = "none";
+      if (stageEl) stageEl.style.display = "flex";
+      if (loadedActions) loadedActions.style.display = "flex";
       btnDownload.disabled = false;
       btnRerun.disabled = false;
       btnClear.disabled = false;
