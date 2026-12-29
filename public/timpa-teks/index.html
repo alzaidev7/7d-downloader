@@ -29,222 +29,342 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Comic+Neue:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <style id="tt-custom-style">
-    .tt-wrap { display: flex; flex-direction: column; gap: 14px; }
+  <style id="tt-redesign-style">
+    :root {
+      --tt-bg: #eef2f1;
+      --tt-surface: #f7faf9;
+      --tt-surface-2: #e6ecea;
+      --tt-ink: #0f172a;
+      --tt-muted: #475569;
+      --tt-border: #0f172a;
+      --tt-border-soft: rgba(15, 23, 42, 0.14);
+      --tt-emerald: #059669;
+      --tt-emerald-dark: #064e3b;
+      --tt-shadow-soft: 6px 6px 14px rgba(15, 23, 42, 0.08), -4px -4px 10px rgba(255, 255, 255, 0.85);
+      --tt-shadow-inset: inset 2px 2px 5px rgba(15, 23, 42, 0.09), inset -2px -2px 5px rgba(255, 255, 255, 0.85);
+      --tt-shadow-brutal: 3px 3px 0 #0f172a;
+      --tt-radius: 14px;
+      --tt-radius-sm: 10px;
+    }
+    [data-theme="dark"] {
+      --tt-bg: #0b1120;
+      --tt-surface: #111827;
+      --tt-surface-2: #0f172a;
+      --tt-ink: #f1f5f9;
+      --tt-muted: #94a3b8;
+      --tt-border: #334155;
+      --tt-border-soft: rgba(148, 163, 184, 0.18);
+      --tt-emerald: #10b981;
+      --tt-emerald-dark: #065f46;
+      --tt-shadow-soft: 6px 6px 16px rgba(0, 0, 0, 0.45), -3px -3px 8px rgba(255, 255, 255, 0.03);
+      --tt-shadow-inset: inset 2px 2px 6px rgba(0, 0, 0, 0.45), inset -1px -1px 3px rgba(255, 255, 255, 0.03);
+      --tt-shadow-brutal: 3px 3px 0 #020617;
+    }
+
+    /* Pastikan position:sticky di dalam editor TIDAK terpotong overflow:hidden */
+    #tab-timpa-teks,
+    #tab-timpa-teks .tools-panel {
+      overflow: visible !important;
+    }
+
     .tt-hidden { display: none !important; }
+    .tt-wrap { display: flex; flex-direction: column; gap: 12px; }
 
-    /* Surfaces & Neumorphic-Brutalist primitives */
-    .tt-canvas-stage {
-      position: relative; width: 100%; border-radius: 16px;
-      border: 2px solid #0f172a; background: #e8eef0;
-      box-shadow: 4px 4px 0 #0f172a, inset 2px 2px 6px rgba(255,255,255,0.7), inset -2px -2px 6px rgba(15,23,42,0.08);
-      overflow: hidden; display: flex; justify-content: center; align-items: center;
-      min-height: 180px; padding: 10px;
+    /* Sticky Live Preview Frame */
+    .tt-preview-shell {
+      position: sticky;
+      top: 6px;
+      z-index: 30;
+      background: rgba(247, 250, 249, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid var(--tt-border);
+      border-radius: var(--tt-radius);
+      padding: 8px;
+      box-shadow: var(--tt-shadow-brutal), var(--tt-shadow-soft);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-height: 44vh;
     }
-    [data-theme="dark"] .tt-canvas-stage {
-      border-color: #334155; background: #0f172a;
-      box-shadow: 4px 4px 0 #020617, inset 1px 1px 4px rgba(255,255,255,0.05);
+    [data-theme="dark"] .tt-preview-shell {
+      background: rgba(17, 24, 39, 0.88);
     }
-    .tt-canvas-stage canvas { max-width: 100%; height: auto; border-radius: 10px; touch-action: manipulation; }
+    .tt-preview-shell canvas {
+      display: block;
+      max-width: 100%;
+      max-height: calc(44vh - 20px);
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      touch-action: manipulation;
+      background: var(--tt-surface-2);
+    }
 
+    /* Compact Quick Actions Toolbar */
+    .tt-toolbar {
+      display: grid;
+      grid-template-columns: repeat(2, auto) 1fr 1.25fr;
+      gap: 8px;
+      align-items: center;
+    }
     .tt-btn {
-      padding: 10px 12px; border-radius: 12px; border: 2px solid #0f172a;
-      background: #f4f7f6; color: #0f172a; font-weight: 700; font-size: 13px;
-      box-shadow: 2px 2px 0 #0f172a; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      min-height: 40px;
+      padding: 8px 11px;
+      border-radius: var(--tt-radius-sm);
+      border: 1.5px solid var(--tt-border);
+      background: var(--tt-surface);
+      color: var(--tt-ink);
+      font-weight: 700;
+      font-size: 12.5px;
+      box-shadow: var(--tt-shadow-soft);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
     }
-    .tt-btn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 #0f172a; }
-    [data-theme="dark"] .tt-btn {
-      background: #1e293b; color: #f8fafc; border-color: #475569; box-shadow: 2px 2px 0 #020617;
+    .tt-btn-icon { width: 40px; padding: 0; }
+    .tt-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: var(--tt-shadow-inset); }
+    .tt-btn:focus-visible { outline: 2px solid var(--tt-emerald); outline-offset: 2px; }
+    .tt-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .tt-btn-primary {
+      background: var(--tt-emerald);
+      color: #ffffff;
+      border-color: var(--tt-emerald-dark);
+      box-shadow: 2px 2px 0 var(--tt-emerald-dark);
     }
-    .tt-btn-primary { background: #059669; color: #ffffff; border-color: #064e3b; box-shadow: 2px 2px 0 #064e3b; }
-    [data-theme="dark"] .tt-btn-primary { background: #059669; color: #ffffff; border-color: #10b981; box-shadow: 2px 2px 0 #020617; }
-    .tt-btn-danger { color: #dc2626; border-color: #dc2626; background: #fef2f2; box-shadow: 2px 2px 0 #991b1b; }
-    [data-theme="dark"] .tt-btn-danger { color: #fca5a5; border-color: #ef4444; background: #450a0a; box-shadow: 2px 2px 0 #020617; }
-    .tt-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .tt-btn-danger {
+      color: #dc2626;
+      border-color: #dc2626;
+      background: transparent;
+      box-shadow: none;
+    }
+    [data-theme="dark"] .tt-btn-danger { color: #fca5a5; border-color: #ef4444; }
 
-    .tt-action-bar { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; }
-    .tt-action-sub { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-    /* Dedicated Focused Inspector (beda dari inline accordion web lain) */
+    /* Focused Inspector Dock (Neumorphic + Selective Brutalist) */
     .tt-inspector {
-      border-radius: 16px; border: 2px solid #0f172a; padding: 14px;
-      background: rgba(248, 250, 249, 0.92); backdrop-filter: blur(12px);
-      box-shadow: 4px 4px 0 #0f172a, inset 1px 1px 0 rgba(255,255,255,0.9);
-      display: flex; flex-direction: column; gap: 12px;
+      border: 2px solid var(--tt-border);
+      border-radius: var(--tt-radius);
+      background: var(--tt-surface);
+      box-shadow: var(--tt-shadow-brutal);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 52vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
     }
-    [data-theme="dark"] .tt-inspector {
-      border-color: #475569; background: rgba(15, 23, 42, 0.88);
-      box-shadow: 4px 4px 0 #020617, inset 1px 1px 0 rgba(255,255,255,0.06);
+    .tt-inspector-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--tt-border-soft);
     }
-    .tt-inspector-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .tt-inspector-title { font-weight: 800; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 72%; }
+    .tt-inspector-title {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--tt-ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 65%;
+    }
+
+    /* 3 Tabs: Teks | Gaya | Warna */
     .tt-subtabs {
-      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; padding: 4px;
-      border-radius: 12px; background: rgba(15,23,42,0.06);
-      box-shadow: inset 2px 2px 5px rgba(15,23,42,0.08), inset -2px -2px 5px rgba(255,255,255,0.7);
-    }
-    [data-theme="dark"] .tt-subtabs {
-      background: rgba(2,6,23,0.55); box-shadow: inset 2px 2px 5px rgba(0,0,0,0.45);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      border-radius: var(--tt-radius-sm);
+      background: var(--tt-surface-2);
+      box-shadow: var(--tt-shadow-inset);
     }
     .tt-subtab {
-      padding: 7px 6px; border-radius: 9px; border: 1.5px solid transparent;
-      background: transparent; color: inherit; font-weight: 700; font-size: 12.5px; cursor: pointer;
+      min-height: 34px;
+      border-radius: 8px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--tt-muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
     }
     .tt-subtab.active {
-      background: #059669; color: #ffffff; border-color: #064e3b;
-      box-shadow: 2px 2px 0 #064e3b;
+      background: var(--tt-emerald);
+      color: #ffffff;
+      border-color: var(--tt-emerald-dark);
+      box-shadow: 2px 2px 0 var(--tt-emerald-dark);
     }
-    .tt-panel { display: flex; flex-direction: column; gap: 10px; }
-    .tt-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .tt-field { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 700; }
-    .tt-input {
-      width: 100%; padding: 10px 12px; border-radius: 12px;
-      border: 2px solid #0f172a; background: #ffffff; color: #0f172a;
-      font-size: 14px; font-weight: 600;
-      box-shadow: inset 2px 2px 4px rgba(15,23,42,0.08);
-    }
-    [data-theme="dark"] .tt-input {
-      border-color: #475569; background: #0f172a; color: #f8fafc;
-      box-shadow: inset 2px 2px 4px rgba(0,0,0,0.4);
-    }
+    .tt-subtab:focus-visible { outline: 2px solid var(--tt-emerald); outline-offset: 1px; }
 
-    /* Custom Neumorphic-Brutalist-Liquid Trigger (pengganti <select> bawaan browser) */
+    .tt-panel { display: flex; flex-direction: column; gap: 10px; min-height: 112px; }
+    .tt-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tt-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--tt-muted); }
+
+    .tt-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--tt-radius-sm);
+      border: 1.5px solid var(--tt-border-soft);
+      background: var(--tt-surface-2);
+      color: var(--tt-ink);
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: var(--tt-shadow-inset);
+    }
+    .tt-input:focus { outline: none; border-color: var(--tt-emerald); }
+
     .tt-picker-btn {
-      width: 100%; padding: 9px 11px; border-radius: 12px;
-      border: 2px solid #0f172a; background: #ffffff; color: #0f172a;
-      font-size: 13px; font-weight: 700; cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      box-shadow: 2px 2px 0 #0f172a, inset 1px 1px 3px rgba(255,255,255,0.8);
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      border-radius: var(--tt-radius-sm);
+      border: 1.5px solid var(--tt-border-soft);
+      background: var(--tt-surface);
+      color: var(--tt-ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--tt-shadow-soft);
     }
-    [data-theme="dark"] .tt-picker-btn {
-      border-color: #475569; background: #1e293b; color: #f8fafc;
-      box-shadow: 2px 2px 0 #020617;
-    }
+    .tt-picker-btn:focus-visible { outline: 2px solid var(--tt-emerald); outline-offset: 1px; }
     .tt-picker-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-    /* Custom Liquid Bottom Sheet Picker */
+    .tt-range { width: 100%; accent-color: var(--tt-emerald); height: 6px; cursor: pointer; }
+
+    .tt-toggle-pill {
+      min-height: 32px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--tt-border-soft);
+      background: var(--tt-surface-2);
+      color: var(--tt-ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--tt-shadow-soft);
+    }
+    .tt-toggle-pill.active {
+      background: var(--tt-emerald);
+      color: #ffffff;
+      border-color: var(--tt-emerald-dark);
+      box-shadow: 2px 2px 0 var(--tt-emerald-dark);
+    }
+
+    /* Detection Controls & Chips */
+    .tt-sec-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tt-ocr-details {
+      border: 1.5px solid var(--tt-border-soft);
+      border-radius: var(--tt-radius-sm);
+      padding: 9px 12px;
+      background: var(--tt-surface);
+      box-shadow: var(--tt-shadow-soft);
+    }
+    .tt-ocr-details summary {
+      cursor: pointer; font-weight: 700; font-size: 12.5px; color: var(--tt-ink);
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+
+    .tt-list-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 13px; color: var(--tt-ink); }
+    .tt-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 6px; align-items: center; }
+    .tt-tab {
+      min-height: 34px; padding: 6px; border-radius: 8px;
+      border: 1.5px solid var(--tt-border-soft); background: var(--tt-surface);
+      color: var(--tt-ink); font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .tt-tab.active {
+      background: var(--tt-emerald); color: #ffffff; border-color: var(--tt-emerald-dark);
+      box-shadow: 2px 2px 0 var(--tt-emerald-dark);
+    }
+
+    .tt-chips {
+      display: flex; flex-wrap: wrap; gap: 6px; max-height: 190px; overflow-y: auto; padding: 2px;
+    }
+    .tt-chip {
+      padding: 5px 9px; border-radius: 8px;
+      border: 1px solid var(--tt-border-soft); background: var(--tt-surface);
+      color: var(--tt-ink); font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+    }
+    .tt-chip.selected {
+      background: var(--tt-emerald); color: #ffffff; border-color: var(--tt-emerald-dark);
+      box-shadow: 2px 2px 0 var(--tt-emerald-dark);
+    }
+    .tt-chip.edited { border-color: var(--tt-emerald); }
+    .tt-chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 150px; }
+    .tt-badge { font-size: 10px; font-weight: 800; padding: 1px 5px; border-radius: 999px; color: #0f172a; background: #bbf7d0; }
+    .tt-badge.mid { background: #fde68a; }
+    .tt-badge.low { background: #fecaca; }
+    .tt-empty { text-align: center; color: var(--tt-muted); padding: 14px 10px; font-size: 12.5px; width: 100%; }
+
+    .tt-mini-btn {
+      min-height: 32px; padding: 5px 10px; border-radius: 8px;
+      border: 1.5px solid var(--tt-border-soft); background: var(--tt-surface);
+      color: var(--tt-ink); font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .tt-mini-btn.active { background: var(--tt-emerald); color: #fff; border-color: var(--tt-emerald-dark); }
+
+    /* Liquid Bottom Sheet Picker (No native <select>) */
     .tt-sheet-backdrop {
       position: fixed; inset: 0; z-index: 1400; display: none;
       align-items: flex-end; justify-content: center; padding: 12px;
-      background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(8px);
     }
     .tt-sheet-backdrop.show { display: flex; }
     .tt-sheet {
-      width: 100%; max-width: 440px; max-height: 70vh; overflow-y: auto;
-      border-radius: 20px; border: 2px solid #0f172a; padding: 14px;
-      background: rgba(248, 250, 249, 0.94); backdrop-filter: blur(18px);
-      box-shadow: 0 -4px 28px rgba(0,0,0,0.22), 5px 5px 0 #0f172a;
+      width: 100%; max-width: 440px; max-height: 68vh; overflow-y: auto;
+      border-radius: 18px; border: 2px solid var(--tt-border); padding: 14px;
+      background: rgba(247, 250, 249, 0.95); backdrop-filter: blur(16px);
+      box-shadow: var(--tt-shadow-brutal);
       display: flex; flex-direction: column; gap: 8px;
     }
-    [data-theme="dark"] .tt-sheet {
-      border-color: #475569; background: rgba(15, 23, 42, 0.94); color: #f8fafc;
-      box-shadow: 0 -4px 28px rgba(0,0,0,0.5), 5px 5px 0 #020617;
-    }
-    .tt-sheet-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 4px; }
-    .tt-sheet-title { font-weight: 800; font-size: 15px; }
+    [data-theme="dark"] .tt-sheet { background: rgba(17, 24, 39, 0.95); color: var(--tt-ink); }
+    .tt-sheet-head { display: flex; justify-content: space-between; align-items: center; }
+    .tt-sheet-title { font-weight: 800; font-size: 14.5px; }
     .tt-sheet-close {
-      width: 32px; height: 32px; border-radius: 10px; border: 2px solid #0f172a;
-      background: #ffffff; color: #0f172a; font-weight: 800; cursor: pointer;
-      box-shadow: 2px 2px 0 #0f172a;
-    }
-    [data-theme="dark"] .tt-sheet-close {
-      border-color: #475569; background: #1e293b; color: #f8fafc; box-shadow: 2px 2px 0 #020617;
+      width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid var(--tt-border);
+      background: var(--tt-surface); color: var(--tt-ink); font-weight: 800; cursor: pointer;
     }
     .tt-sheet-opt {
-      width: 100%; text-align: left; padding: 11px 13px; border-radius: 12px;
-      border: 2px solid rgba(15,23,42,0.18); background: rgba(255,255,255,0.85);
-      color: #0f172a; font-size: 14px; font-weight: 700; cursor: pointer;
+      width: 100%; text-align: left; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--tt-border-soft); background: var(--tt-surface);
+      color: var(--tt-ink); font-size: 13.5px; font-weight: 700; cursor: pointer;
       display: flex; justify-content: space-between; align-items: center;
-      box-shadow: 2px 2px 0 rgba(15,23,42,0.14);
-    }
-    [data-theme="dark"] .tt-sheet-opt {
-      border-color: #334155; background: rgba(30,41,59,0.85); color: #f8fafc;
-      box-shadow: 2px 2px 0 #020617;
     }
     .tt-sheet-opt.active {
-      background: #059669; color: #ffffff; border-color: #064e3b;
-      box-shadow: 3px 3px 0 #064e3b;
+      background: var(--tt-emerald); color: #ffffff; border-color: var(--tt-emerald-dark);
+      box-shadow: 2px 2px 0 var(--tt-emerald-dark);
     }
-
-    /* Slider */
-    .tt-range { width: 100%; accent-color: #059669; height: 6px; cursor: pointer; }
-
-    /* Custom Toggle Button pengganti checkbox biru browser */
-    .tt-toggle-pill {
-      padding: 6px 11px; border-radius: 999px; border: 2px solid #0f172a;
-      background: #f1f5f9; color: #0f172a; font-size: 12px; font-weight: 700;
-      box-shadow: 2px 2px 0 #0f172a; cursor: pointer;
-    }
-    .tt-toggle-pill.active { background: #059669; color: #fff; border-color: #064e3b; box-shadow: 2px 2px 0 #064e3b; }
-    [data-theme="dark"] .tt-toggle-pill { background: #1e293b; color: #f8fafc; border-color: #475569; box-shadow: 2px 2px 0 #020617; }
-    [data-theme="dark"] .tt-toggle-pill.active { background: #059669; border-color: #10b981; }
-
-    .tt-ocr-details {
-      border: 2px solid #0f172a; border-radius: 14px; padding: 10px 12px;
-      background: #f8faf9; box-shadow: 2px 2px 0 #0f172a;
-    }
-    [data-theme="dark"] .tt-ocr-details { border-color: #475569; background: #111827; box-shadow: 2px 2px 0 #020617; }
-    .tt-ocr-details summary { cursor: pointer; font-weight: 800; font-size: 13px; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-
-    .tt-list-head { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 13.5px; }
-    .tt-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 6px; align-items: center; }
-    .tt-tab {
-      padding: 8px 6px; border-radius: 10px; border: 2px solid #0f172a;
-      background: #ffffff; color: #0f172a; font-weight: 700; font-size: 12.5px;
-      box-shadow: 2px 2px 0 #0f172a; cursor: pointer;
-    }
-    [data-theme="dark"] .tt-tab { background: #1e293b; color: #f8fafc; border-color: #475569; box-shadow: 2px 2px 0 #020617; }
-    .tt-tab.active { background: #059669; color: #ffffff; border-color: #064e3b; box-shadow: 2px 2px 0 #064e3b; }
-
-    /* Compact chip grid supaya tidak bikin sakit mata */
-    .tt-chips {
-      display: flex; flex-wrap: wrap; gap: 7px; max-height: 220px; overflow-y: auto;
-      padding: 4px 2px;
-    }
-    .tt-chip {
-      padding: 6px 10px; border-radius: 10px; border: 1.5px solid #0f172a;
-      background: #ffffff; color: #0f172a; font-size: 12.5px; font-weight: 600;
-      box-shadow: 2px 2px 0 rgba(15,23,42,0.18); cursor: pointer;
-      display: inline-flex; align-items: center; gap: 6px; max-width: 100%;
-    }
-    [data-theme="dark"] .tt-chip { background: #1e293b; color: #f8fafc; border-color: #475569; box-shadow: 2px 2px 0 #020617; }
-    .tt-chip.selected { background: #059669; color: #ffffff; border-color: #064e3b; box-shadow: 2px 2px 0 #064e3b; }
-    .tt-chip.edited { border-color: #059669; }
-    .tt-chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 160px; }
-    .tt-badge { font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; color: #0f172a; background: #bbf7d0; }
-    .tt-badge.mid { background: #fde68a; }
-    .tt-badge.low { background: #fecaca; }
-    .tt-empty { text-align: center; opacity: 0.72; padding: 14px 10px; font-size: 12.5px; width: 100%; }
-
-    .tt-mini-btn {
-      padding: 7px 11px; border-radius: 10px; border: 2px solid #0f172a;
-      background: #ffffff; color: #0f172a; font-weight: 700; font-size: 12.5px;
-      box-shadow: 2px 2px 0 #0f172a; cursor: pointer;
-    }
-    [data-theme="dark"] .tt-mini-btn { background: #1e293b; color: #f8fafc; border-color: #475569; box-shadow: 2px 2px 0 #020617; }
-    .tt-mini-btn.active { background: #059669; color: #fff; border-color: #064e3b; }
 
     .tt-modal {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.52); backdrop-filter: blur(8px);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; z-index: 1500; padding: 16px;
     }
     .tt-modal.show { display: flex; }
     .tt-modal-box {
-      width: 100%; max-width: 340px; border-radius: 18px; padding: 18px;
-      background: rgba(255,255,255,0.95); color: #0f172a; border: 2px solid #0f172a;
-      box-shadow: 5px 5px 0 #0f172a;
+      width: 100%; max-width: 340px; border-radius: 16px; padding: 18px;
+      background: var(--tt-surface); color: var(--tt-ink);
+      border: 2px solid var(--tt-border); box-shadow: var(--tt-shadow-brutal);
     }
-    [data-theme="dark"] .tt-modal-box { background: rgba(15,23,42,0.95); color: #f8fafc; border-color: #475569; box-shadow: 5px 5px 0 #020617; }
-    .tt-progress-bar { width: 100%; height: 10px; border-radius: 999px; background: rgba(148,163,184,0.3); overflow: hidden; margin: 10px 0 14px; border: 1.5px solid #0f172a; }
-    .tt-progress-fill { height: 100%; width: 0%; background: #059669; transition: width 0.2s ease; }
-    .tt-canvas-stage {
-      position: sticky; top: 8px; z-index: 25;
-      max-height: 44vh;
+    .tt-progress-bar {
+      width: 100%; height: 10px; border-radius: 999px; background: var(--tt-surface-2);
+      overflow: hidden; margin: 10px 0 14px; border: 1.5px solid var(--tt-border);
     }
-    .tt-canvas-stage canvas {
-      max-height: calc(44vh - 20px); width: auto; max-width: 100%; object-fit: contain;
+    .tt-progress-fill { height: 100%; width: 0%; background: var(--tt-emerald); transition: width 0.2s ease; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tt-btn, .tt-subtab, .tt-progress-fill { transition: none !important; }
     }
   </style>
 </head>
@@ -830,19 +950,28 @@
         </div>
 
         <div id="ttEditorWrap" class="tt-wrap tt-hidden">
-          <div class="tt-canvas-stage" id="ttStage">
+          <!-- Sticky Live Preview -->
+          <div class="tt-preview-shell" id="ttStage">
             <canvas id="ttCanvas"></canvas>
           </div>
 
-          <!-- Inspector Fokus (muncul saat kata/baris dipilih) -->
-          <div id="ttInspector" class="tt-inspector tt-hidden"></div>
-
-          <div class="tt-action-bar">
+          <!-- Compact Quick Actions Toolbar -->
+          <div class="tt-toolbar">
+            <button type="button" id="ttBtnUndo" class="tt-btn tt-btn-icon" title="Undo" aria-label="Undo" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+            </button>
+            <button type="button" id="ttBtnRedo" class="tt-btn tt-btn-icon" title="Redo" aria-label="Redo" disabled>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>
+            </button>
             <label for="ttFileInput" class="tt-btn">Ganti Foto</label>
             <button type="button" id="ttBtnDownload" class="tt-btn tt-btn-primary" disabled>Unduh Gambar</button>
           </div>
 
-          <div class="tt-action-sub">
+          <!-- Focused Editing Panel (3 Tabs: Teks | Gaya | Warna) -->
+          <div id="ttInspector" class="tt-inspector tt-hidden"></div>
+
+          <!-- Detection Actions & List -->
+          <div class="tt-sec-actions">
             <button type="button" id="ttBtnRerun" class="tt-btn" disabled>Deteksi Ulang</button>
             <button type="button" id="ttBtnClear" class="tt-btn tt-btn-danger" disabled>Hapus Deteksi</button>
           </div>
@@ -876,7 +1005,7 @@
             <button type="button" class="tt-tab active" data-mode="words">Kata</button>
             <button type="button" class="tt-tab" data-mode="lines">Baris</button>
             <button type="button" class="tt-tab" data-mode="blocks">Blok</button>
-            <button type="button" class="tt-btn" id="ttBtnAdd" style="padding:7px 10px;">+ Teks</button>
+            <button type="button" class="tt-btn" id="ttBtnAdd" style="min-height:34px;padding:6px 10px;">+ Teks</button>
           </div>
 
           <div id="ttList" class="tt-chips">
@@ -1164,7 +1293,7 @@
 
   <script src="/ads.js?v=13"></script>
   <script type="module" src="/js/app.js?v=11"></script>
-  <script defer src="/js/liquid-nav.js?v=22"></script>
+  <script defer src="/js/liquid-nav.js?v=23"></script>
   <script defer src="/js/modules/tools.js?v=8"></script>
   <script defer src="/js/modules/stage1.js?v=3"></script>
   <script defer src="/js/modules/color-wheel.js?v=2"></script>
@@ -1200,6 +1329,6 @@
       <button type="button" id="ttBtnCancel" class="tt-btn" style="width:100%;">Batal</button>
     </div>
   </div>
-  <script defer src="/js/modules/timpa-teks.js?v=7"></script>
+  <script defer src="/js/modules/timpa-teks.js?v=8"></script>
 </body>
 </html>

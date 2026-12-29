@@ -23,6 +23,8 @@
   const canvas = document.getElementById("ttCanvas");
   const ctx = canvas.getContext("2d");
   const btnDownload = document.getElementById("ttBtnDownload");
+  const btnUndo = document.getElementById("ttBtnUndo");
+  const btnRedo = document.getElementById("ttBtnRedo");
   const btnRerun = document.getElementById("ttBtnRerun");
   const btnClear = document.getElementById("ttBtnClear");
   const btnAdd = document.getElementById("ttBtnAdd");
@@ -57,6 +59,45 @@
   let cancelRequested = false;
   let activeWorker = null;
   let nextManualId = 1;
+  let historyStack = [];
+  let redoStack = [];
+  function snapshot() {
+    return JSON.stringify(items);
+  }
+  function pushHistory() {
+    const s = snapshot();
+    if (historyStack[historyStack.length - 1] !== s) {
+      historyStack.push(s);
+      if (historyStack.length > 40) historyStack.shift();
+      redoStack = [];
+      updateUndoRedoUI();
+    }
+  }
+  function updateUndoRedoUI() {
+    if (btnUndo) btnUndo.disabled = historyStack.length === 0;
+    if (btnRedo) btnRedo.disabled = redoStack.length === 0;
+  }
+  if (btnUndo) {
+    btnUndo.addEventListener("click", () => {
+      if (!historyStack.length) return;
+      redoStack.push(snapshot());
+      items = JSON.parse(historyStack.pop());
+      if (!items.some((x) => x.id === selectedId)) selectedId = null;
+      updateUndoRedoUI();
+      renderAll();
+    });
+  }
+  if (btnRedo) {
+    btnRedo.addEventListener("click", () => {
+      if (!redoStack.length) return;
+      historyStack.push(snapshot());
+      items = JSON.parse(redoStack.pop());
+      if (!items.some((x) => x.id === selectedId)) selectedId = null;
+      updateUndoRedoUI();
+      renderAll();
+    });
+  }
+
 
   function openPicker({ title, options, current, onSelect, fontPreview = false }) {
     sheetTitle.textContent = title;
@@ -353,6 +394,7 @@
       inp.type = "text"; inp.className = "tt-input";
       inp.placeholder = "Ketik teks pengganti...";
       inp.value = it.replacement;
+      inp.addEventListener("focus", pushHistory);
       inp.addEventListener("input", () => {
         it.replacement = inp.value;
         title.textContent = it.replacement || it.original || "Teks Manual";
@@ -367,12 +409,13 @@
 
       const btnUp = document.createElement("button");
       btnUp.type = "button"; btnUp.className = "tt-mini-btn" + (it.upper ? " active" : ""); btnUp.textContent = "Aa";
-      btnUp.addEventListener("click", () => { it.upper = !it.upper; btnUp.classList.toggle("active", it.upper); renderCanvas(); });
+      btnUp.addEventListener("click", () => { pushHistory(); it.upper = !it.upper; btnUp.classList.toggle("active", it.upper); renderCanvas(); });
 
       const alignLabel = { left: "Kiri", center: "Tengah", right: "Kanan" };
       const btnAl = document.createElement("button");
       btnAl.type = "button"; btnAl.className = "tt-mini-btn"; btnAl.textContent = alignLabel[it.align];
       btnAl.addEventListener("click", () => {
+        pushHistory();
         it.align = it.align === "left" ? "center" : it.align === "center" ? "right" : "left";
         btnAl.textContent = alignLabel[it.align];
         renderCanvas();
@@ -383,6 +426,7 @@
       btnDel.type = "button"; btnDel.className = "tt-btn tt-btn-danger"; btnDel.style.padding = "7px 11px";
       btnDel.textContent = "Hapus";
       btnDel.addEventListener("click", () => {
+        pushHistory();
         items = items.filter((x) => x.id !== it.id);
         selectedId = null;
         renderAll();
@@ -399,13 +443,13 @@
           options: FONTS.map((f) => [f, f]),
           current: it.font,
           fontPreview: true,
-          onSelect: (val) => { it.font = val; renderCanvas(); renderInspector(); },
+          onSelect: (val) => { pushHistory(); it.font = val; renderCanvas(); renderInspector(); },
         })),
         mkPickerField("Ketebalan", weightLabel, () => openPicker({
           title: "Pilih Ketebalan",
           options: WEIGHTS,
           current: it.weight,
-          onSelect: (val) => { it.weight = val; renderCanvas(); renderInspector(); },
+          onSelect: (val) => { pushHistory(); it.weight = val; renderCanvas(); renderInspector(); },
         }))
       );
       panel.appendChild(g1);
@@ -429,7 +473,7 @@
         title: "Warna Kotak Latar",
         options: BOX_MODES,
         current: it.boxMode,
-        onSelect: (val) => { it.boxMode = val; renderCanvas(); renderInspector(); },
+        onSelect: (val) => { pushHistory(); it.boxMode = val; renderCanvas(); renderInspector(); },
       }));
       if (it.boxMode === "custom") {
         const c = document.createElement("input");
@@ -443,7 +487,7 @@
         title: "Warna Teks",
         options: TEXT_MODES,
         current: it.textMode,
-        onSelect: (val) => { it.textMode = val; renderCanvas(); renderInspector(); },
+        onSelect: (val) => { pushHistory(); it.textMode = val; renderCanvas(); renderInspector(); },
       }));
       if (it.textMode === "custom") {
         const c = document.createElement("input");
@@ -460,7 +504,7 @@
       outBtn.className = "tt-toggle-pill" + (it.outline ? " active" : "");
       outBtn.style.alignSelf = "flex-start";
       outBtn.textContent = it.outline ? "Outline Teks: Aktif" : "Outline Teks: Nonaktif";
-      outBtn.addEventListener("click", () => { it.outline = !it.outline; renderCanvas(); renderInspector(); });
+      outBtn.addEventListener("click", () => { pushHistory(); it.outline = !it.outline; renderCanvas(); renderInspector(); });
       panel.appendChild(outBtn);
     }
 
@@ -562,6 +606,7 @@
 
   btnRerun.addEventListener("click", runOcr);
   btnClear.addEventListener("click", () => {
+    pushHistory();
     ocrData = { words: [], lines: [], blocks: [] };
     items = []; selectedId = null; renderAll();
   });
@@ -575,6 +620,7 @@
   });
   btnAdd.addEventListener("click", () => {
     if (!baseImg) return;
+    pushHistory();
     const cw = canvas.width, ch = canvas.height;
     const it = makeItem({
       text: "Teks Baru", confidence: 100,
