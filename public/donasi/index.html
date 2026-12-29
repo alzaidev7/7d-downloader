@@ -665,10 +665,11 @@
           <div class="dn-qris-card">
             <span class="dn-qris-label">Scan QRIS (Semua Bank &amp; E-Wallet)</span>
             <img src="/img/qris.jpg" alt="QRIS Donasi Alzai7 7Downloader" class="dn-qris-img" />
-            <a href="/img/qris.jpg" download="qris-alzai7.png" class="dn-btn" style="width:100%;">
+            <a href="/img/qris.jpg" id="dnQrisDownload" download="qris-alzai7.jpg" class="dn-btn" style="width:100%;">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>
               Unduh Gambar QRIS
             </a>
+            <p id="dnIntegrityMsg" style="margin:0;font-size:12px;text-align:center;opacity:0.82;line-height:1.45;">Sebelum transfer, pastikan nama penerima di aplikasi bank/e-wallet sesuai dengan QRIS resmi <strong>Alzai7 / 7Downloader</strong>.</p>
           </div>
 
           <div class="dn-saweria-box">
@@ -956,7 +957,6 @@
     </div>
   </div>
 
-  <script src="/ads.js?v=13"></script>
   <script type="module" src="/js/app.js?v=11"></script>
   <script defer src="/js/liquid-nav.js?v=26"></script>
   <script defer src="/js/modules/tools.js?v=8"></script>
@@ -994,6 +994,33 @@
           setTimeout(function () { if (msg) msg.textContent = ""; }, 2500);
         }
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var EXPECTED = "47cf8c34d5a04ac24d0bc34c83d76cd8c7b635128f5a4922fb68df911c11e9ed";
+      var img = document.querySelector(".dn-qris-img");
+      var dl = document.getElementById("dnQrisDownload");
+      var msg = document.getElementById("dnIntegrityMsg");
+      if (!img || !window.crypto || !crypto.subtle) return;
+      fetch("/img/qris.jpg", { cache: "no-store" })
+        .then(function (r) { return r.arrayBuffer(); })
+        .then(function (buf) { return crypto.subtle.digest("SHA-256", buf); })
+        .then(function (hashBuf) {
+          var hex = Array.from(new Uint8Array(hashBuf))
+            .map(function (b) { return b.toString(16).padStart(2, "0"); })
+            .join("");
+          if (hex !== EXPECTED) {
+            img.style.display = "none";
+            if (dl) dl.style.display = "none";
+            if (msg) {
+              msg.style.color = "#dc2626";
+              msg.style.fontWeight = "800";
+              msg.textContent = "Peringatan: gambar QRIS gagal diverifikasi. Gunakan link Saweria resmi.";
+            }
+          }
+        })
+        .catch(function () {});
     })();
   </script>
 </body>
