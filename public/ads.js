@@ -123,14 +123,21 @@
   }
 
   function findBottomNavbar() {
-    const candidates = Array.from(document.querySelectorAll("nav, [class*='nav'], [id*='nav']"));
-    return candidates.find((el) => {
+    const all = Array.from(document.querySelectorAll("nav, footer, div"));
+    return all.find((el) => {
       if (el.id === "adStickyBar" || el.id === "adStickyUnderNav") return false;
       if (el.closest("#adStickyBar, #adStickyUnderNav, header")) return false;
       const st = getComputedStyle(el);
-      if (st.position !== "fixed") return false;
+      if (st.position !== "fixed" && st.position !== "sticky") return false;
+      if (st.display === "none" || st.visibility === "hidden") return false;
       const rect = el.getBoundingClientRect();
-      return rect.width >= 200 && rect.height >= 36 && rect.height <= 120 && window.innerHeight - rect.bottom <= 48;
+      return (
+        rect.width >= Math.min(260, window.innerWidth * 0.7) &&
+        rect.height >= 42 &&
+        rect.height <= 110 &&
+        window.innerHeight - rect.bottom <= 90 &&
+        el.querySelectorAll("a, button").length >= 3
+      );
     }) || null;
   }
 
@@ -173,6 +180,7 @@
 
       if (navbar) {
         navbar.style.transition = "bottom 0.2s ease";
+        navbar.style.zIndex = "920";
         navbar.style.bottom = hasUnder
           ? `calc(${origNavBottomPx + offset}px + env(safe-area-inset-bottom,0px))`
           : origNavBottom;

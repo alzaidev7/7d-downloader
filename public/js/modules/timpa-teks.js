@@ -425,7 +425,8 @@
     }
   }
 
-  btnPick.addEventListener("click", () => fileInput.click());
+  placeholder.style.cursor = "pointer";
+  placeholder.addEventListener("click", () => fileInput.click());
   fileInput.addEventListener("change", () => {
     const file = fileInput.files?.[0];
     if (!file) return;

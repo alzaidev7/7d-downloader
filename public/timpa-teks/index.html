@@ -127,8 +127,8 @@
 
       <div class="tt-wrap">
         <div class="tt-upload-row">
-          <input type="file" id="ttFileInput" accept="image/*" hidden />
-          <button type="button" id="ttBtnPick" class="tt-btn tt-btn-primary">Pilih Gambar</button>
+          <input type="file" id="ttFileInput" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none;" />
+          <label for="ttFileInput" id="ttBtnPick" class="tt-btn tt-btn-primary" style="user-select:none;">Pilih Gambar</label>
           <button type="button" id="ttBtnDownload" class="tt-btn" disabled>Unduh Gambar</button>
         </div>
 
@@ -219,7 +219,7 @@
 
   <script src="/js/app.js"></script>
   <script src="/js/liquid-nav.js"></script>
-  <script src="/js/modules/timpa-teks.js?v=1"></script>
-  <script src="/ads.js?v=12"></script>
+  <script src="/js/modules/timpa-teks.js?v=2"></script>
+  <script src="/ads.js?v=13"></script>
 </body>
 </html>
