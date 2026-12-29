@@ -226,5 +226,37 @@
     initBanners();
   }
 
+    function bindGlobalDownloadAds() {
+    document.addEventListener("click", (e) => {
+      const target = e.target?.closest("a, button");
+      if (!target) return;
+
+      // Abaikan navigasi, modal HD, dan bar iklan
+      if (target.closest("nav, .bottom-nav, .mobile-nav, #adStickyBar, #adStickyUnderNav, #adSlot1, #hdModal")) {
+        return;
+      }
+
+      const rawText = (target.textContent || target.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().toLowerCase();
+
+      // Kecualikan Unduh Standar & tombol HD (HD sudah punya timer sendiri di downloader.js)
+      if (/\b(standar|standard)\b/.test(rawText)) return;
+      if (/\bhd\b/.test(rawText) && /\b(unduh|download|buka|siapkan)\b/.test(rawText)) return;
+
+      // Abaikan tombol submit form utama Media Downloader (belum berupa file unduhan)
+      if (target.type === "submit" && rawText === "download") return;
+      if (rawText === "downloader") return;
+
+      const isDownloadLink = target.tagName === "A" && target.hasAttribute("download");
+      const isDownloadText = /^(unduh|download|simpan|ekspor)\b/.test(rawText);
+
+      if (isDownloadLink || isDownloadText) {
+        if (typeof window.trigger7DAdSlot5 === "function") {
+          window.trigger7DAdSlot5(false);
+        }
+      }
+    }, true);
+  }
+
+  bindGlobalDownloadAds();
   document.addEventListener("pointerdown", loadPopunderOnce, { once: true, passive: true });
 })();
