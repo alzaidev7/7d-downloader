@@ -1,71 +1,114 @@
 (() => {
   const TESSERACT_CDN = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
   const FONTS = [
-    "Open Sans",
-    "Anton",
-    "Roboto",
-    "Poppins",
-    "Montserrat",
-    "Inter",
-    "Plus Jakarta Sans",
-    "Oswald",
-    "Bebas Neue",
-    "Playfair Display",
-    "Comic Neue",
-    "System UI",
+    "Open Sans", "Anton", "Roboto", "Poppins", "Montserrat", "Inter",
+    "Plus Jakarta Sans", "Oswald", "Bebas Neue", "Playfair Display", "Comic Neue", "System UI",
   ];
   const WEIGHTS = [
-    ["400", "Regular"],
-    ["500", "Medium"],
-    ["600", "Semi Bold"],
-    ["700", "Bold"],
-    ["800", "Extra Bold"],
+    ["400", "Regular"], ["500", "Medium"], ["600", "Semi Bold"], ["700", "Bold"], ["800", "Extra Bold"],
+  ];
+  const LANGS = [
+    ["eng+ind", "Indonesia + Inggris"], ["ind", "Indonesia saja"], ["eng", "Inggris saja"],
+  ];
+  const BOX_MODES = [
+    ["adapt", "Adapt (Otomatis)"], ["transparent", "Transparan"], ["custom", "Warna Kustom"],
+  ];
+  const TEXT_MODES = [
+    ["auto", "Auto (Kontras)"], ["custom", "Warna Kustom"],
   ];
 
   const fileInput = document.getElementById("ttFileInput");
-  const btnPick = document.getElementById("ttBtnPick");
+  const dropzone = document.getElementById("ttDropzone");
+  const editorWrap = document.getElementById("ttEditorWrap");
+  const canvas = document.getElementById("ttCanvas");
+  const ctx = canvas.getContext("2d");
   const btnDownload = document.getElementById("ttBtnDownload");
   const btnRerun = document.getElementById("ttBtnRerun");
   const btnClear = document.getElementById("ttBtnClear");
   const btnAdd = document.getElementById("ttBtnAdd");
   const btnCancel = document.getElementById("ttBtnCancel");
-  const placeholder = document.getElementById("ttPlaceholder");
-  const canvas = document.getElementById("ttCanvas");
-  const ctx = canvas.getContext("2d");
-  const langEl = document.getElementById("ttLang");
+  const langBtn = document.getElementById("ttLangBtn");
+  const langLabel = document.getElementById("ttLangLabel");
   const minConfEl = document.getElementById("ttMinConf");
   const minConfVal = document.getElementById("ttMinConfVal");
   const settingsSummary = document.getElementById("ttSettingsSummary");
-  const showBoxesEl = document.getElementById("ttShowBoxes");
+  const toggleBoxesBtn = document.getElementById("ttToggleBoxes");
   const countEl = document.getElementById("ttCount");
   const listEl = document.getElementById("ttList");
+  const inspectorEl = document.getElementById("ttInspector");
   const modalEl = document.getElementById("ttModal");
   const progressText = document.getElementById("ttProgressText");
   const progressFill = document.getElementById("ttProgressFill");
+
+  // Custom Liquid Sheet Picker
+  const sheetBackdrop = document.getElementById("ttSheetBackdrop");
+  const sheetTitle = document.getElementById("ttSheetTitle");
+  const sheetList = document.getElementById("ttSheetList");
+  const sheetClose = document.getElementById("ttSheetClose");
 
   let baseImg = null;
   let ocrData = { words: [], lines: [], blocks: [] };
   let items = [];
   let mode = "words";
   let selectedId = null;
+  let inspectorTab = "text"; // text | style | color
+  let showBoxes = true;
+  let langVal = "eng+ind";
   let cancelRequested = false;
   let activeWorker = null;
   let nextManualId = 1;
+
+  function openPicker({ title, options, current, onSelect, fontPreview = false }) {
+    sheetTitle.textContent = title;
+    sheetList.innerHTML = "";
+    options.forEach(([val, label]) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tt-sheet-opt" + (String(val) === String(current) ? " active" : "");
+      if (fontPreview && val !== "System UI") {
+        btn.style.fontFamily = `'${val}', sans-serif`;
+      }
+      const txt = document.createElement("span");
+      txt.textContent = label;
+      btn.appendChild(txt);
+      if (String(val) === String(current)) {
+        const dot = document.createElement("span");
+        dot.style.fontSize = "12px";
+        dot.textContent = "Aktif";
+        btn.appendChild(dot);
+      }
+      btn.addEventListener("click", () => {
+        onSelect(val, label);
+        closePicker();
+      });
+      sheetList.appendChild(btn);
+    });
+    sheetBackdrop.classList.add("show");
+  }
+
+  function closePicker() {
+    sheetBackdrop.classList.remove("show");
+  }
+  sheetClose.addEventListener("click", closePicker);
+  sheetBackdrop.addEventListener("click", (e) => {
+    if (e.target === sheetBackdrop) closePicker();
+  });
 
   function loadScript(src) {
     return new Promise((resolve, reject) => {
       if (document.querySelector(`script[src="${src}"]`)) return resolve();
       const s = document.createElement("script");
-      s.src = src;
-      s.async = true;
+      s.src = src; s.async = true;
       s.onload = resolve;
-      s.onerror = () => reject(new Error("Gagal memuat Tesseract.js"));
+      s.onerror = () => reject(new Error("Gagal memuat alat deteksi teks"));
       document.head.appendChild(s);
     });
   }
 
   function updateSummary() {
-    const label = langEl.options[langEl.selectedIndex].textContent;
+    const found = LANGS.find(([v]) => v === langVal);
+    const label = found ? found[1] : langVal;
+    langLabel.textContent = label;
     minConfVal.textContent = `${minConfEl.value}%`;
     settingsSummary.textContent = `${label} · min ${minConfEl.value}%`;
   }
@@ -76,22 +119,17 @@
       original: raw.text || "",
       replacement: "",
       conf: Math.round(raw.confidence ?? 100),
-      bbox: {
-        x0: raw.bbox.x0,
-        y0: raw.bbox.y0,
-        x1: raw.bbox.x1,
-        y1: raw.bbox.y1,
-      },
+      bbox: { x0: raw.bbox.x0, y0: raw.bbox.y0, x1: raw.bbox.x1, y1: raw.bbox.y1 },
       font: "Open Sans",
       weight: "400",
-      size: 0, // 0 = auto
+      size: 0,
       padding: 2,
       letterSpacing: 0,
       lineHeight: 1.2,
-      boxMode: "adapt", // adapt | transparent | #hex
+      boxMode: "adapt",
       boxColor: "#ffffff",
-      textMode: "auto", // auto | #hex
-      textColor: "#000000",
+      textMode: "auto",
+      textColor: "#0f172a",
       outline: false,
       align: "center",
       upper: false,
@@ -113,8 +151,7 @@
   function sampleBgColor(bbox) {
     if (!baseImg) return { r: 255, g: 255, b: 255, hex: "#ffffff" };
     const off = document.createElement("canvas");
-    off.width = canvas.width;
-    off.height = canvas.height;
+    off.width = canvas.width; off.height = canvas.height;
     const octx = off.getContext("2d");
     octx.drawImage(baseImg, 0, 0, off.width, off.height);
     const pts = [
@@ -128,9 +165,7 @@
       const d = octx.getImageData(Math.round(x), Math.round(y), 1, 1).data;
       r += d[0]; g += d[1]; b += d[2];
     }
-    r = Math.round(r / pts.length);
-    g = Math.round(g / pts.length);
-    b = Math.round(b / pts.length);
+    r = Math.round(r / pts.length); g = Math.round(g / pts.length); b = Math.round(b / pts.length);
     const hex = "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
     return { r, g, b, hex };
   }
@@ -199,8 +234,8 @@
         if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
       }
 
-      if (!exportMode && showBoxesEl.checked) {
-        ctx.strokeStyle = it.id === selectedId ? "#059669" : "rgba(239,68,68,0.85)";
+      if (!exportMode && showBoxes) {
+        ctx.strokeStyle = it.id === selectedId ? "#059669" : "rgba(239,68,68,0.82)";
         ctx.lineWidth = it.id === selectedId ? 2.5 : 1.5;
         ctx.strokeRect(x0, y0, w, h);
       }
@@ -213,179 +248,226 @@
     return "tt-badge low";
   }
 
+  function mkPickerField(label, valueText, onClick) {
+    const wrap = document.createElement("div");
+    wrap.className = "tt-field";
+    const lbl = document.createElement("span");
+    lbl.textContent = label;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tt-picker-btn";
+    btn.innerHTML = `<span>${valueText}</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>`;
+    btn.addEventListener("click", onClick);
+    wrap.append(lbl, btn);
+    return wrap;
+  }
+
+  function mkRange(labelText, min, max, step, val, fmt, onChange) {
+    const wrap = document.createElement("label");
+    wrap.className = "tt-field";
+    const span = document.createElement("span");
+    span.textContent = `${labelText}: ${fmt(val)}`;
+    const r = document.createElement("input");
+    r.type = "range"; r.className = "tt-range";
+    r.min = min; r.max = max; r.step = step; r.value = val;
+    r.addEventListener("input", () => {
+      const v = Number(r.value);
+      span.textContent = `${labelText}: ${fmt(v)}`;
+      onChange(v);
+      renderCanvas();
+    });
+    wrap.append(span, r);
+    return wrap;
+  }
+
+  function renderInspector() {
+    const it = items.find((x) => x.id === selectedId);
+    if (!it) {
+      inspectorEl.classList.add("tt-hidden");
+      inspectorEl.innerHTML = "";
+      return;
+    }
+    inspectorEl.classList.remove("tt-hidden");
+    inspectorEl.innerHTML = "";
+
+    const head = document.createElement("div");
+    head.className = "tt-inspector-head";
+    const title = document.createElement("span");
+    title.className = "tt-inspector-title";
+    title.textContent = it.replacement || it.original || "Teks Manual";
+    const right = document.createElement("div");
+    right.style.cssText = "display:flex;align-items:center;gap:6px;";
+    const badge = document.createElement("span");
+    badge.className = badgeClass(it.conf);
+    badge.textContent = `${it.conf}%`;
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button"; closeBtn.className = "tt-mini-btn"; closeBtn.textContent = "Selesai";
+    closeBtn.addEventListener("click", () => { selectedId = null; renderAll(); });
+    right.append(badge, closeBtn);
+    head.append(title, right);
+    inspectorEl.appendChild(head);
+
+    const subtabs = document.createElement("div");
+    subtabs.className = "tt-subtabs";
+    [["text", "Teks"], ["style", "Gaya"], ["color", "Warna"]].forEach(([key, label]) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "tt-subtab" + (inspectorTab === key ? " active" : "");
+      b.textContent = label;
+      b.addEventListener("click", () => { inspectorTab = key; renderInspector(); });
+      subtabs.appendChild(b);
+    });
+    inspectorEl.appendChild(subtabs);
+
+    const panel = document.createElement("div");
+    panel.className = "tt-panel";
+
+    if (inspectorTab === "text") {
+      const inp = document.createElement("input");
+      inp.type = "text"; inp.className = "tt-input";
+      inp.placeholder = "Ketik teks pengganti...";
+      inp.value = it.replacement;
+      inp.addEventListener("input", () => {
+        it.replacement = inp.value;
+        title.textContent = it.replacement || it.original || "Teks Manual";
+        renderCanvas();
+      });
+      panel.appendChild(inp);
+
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;";
+      const grp = document.createElement("div");
+      grp.style.cssText = "display:flex;gap:6px;";
+
+      const btnUp = document.createElement("button");
+      btnUp.type = "button"; btnUp.className = "tt-mini-btn" + (it.upper ? " active" : ""); btnUp.textContent = "Aa";
+      btnUp.addEventListener("click", () => { it.upper = !it.upper; btnUp.classList.toggle("active", it.upper); renderCanvas(); });
+
+      const alignLabel = { left: "Kiri", center: "Tengah", right: "Kanan" };
+      const btnAl = document.createElement("button");
+      btnAl.type = "button"; btnAl.className = "tt-mini-btn"; btnAl.textContent = alignLabel[it.align];
+      btnAl.addEventListener("click", () => {
+        it.align = it.align === "left" ? "center" : it.align === "center" ? "right" : "left";
+        btnAl.textContent = alignLabel[it.align];
+        renderCanvas();
+      });
+      grp.append(btnUp, btnAl);
+
+      const btnDel = document.createElement("button");
+      btnDel.type = "button"; btnDel.className = "tt-btn tt-btn-danger"; btnDel.style.padding = "7px 11px";
+      btnDel.textContent = "Hapus";
+      btnDel.addEventListener("click", () => {
+        items = items.filter((x) => x.id !== it.id);
+        selectedId = null;
+        renderAll();
+      });
+      row.append(grp, btnDel);
+      panel.appendChild(row);
+    } else if (inspectorTab === "style") {
+      const g1 = document.createElement("div");
+      g1.className = "tt-grid-2";
+      const weightLabel = (WEIGHTS.find(([v]) => v === it.weight) || WEIGHTS[0])[1];
+      g1.append(
+        mkPickerField("Font", it.font, () => openPicker({
+          title: "Pilih Font",
+          options: FONTS.map((f) => [f, f]),
+          current: it.font,
+          fontPreview: true,
+          onSelect: (val) => { it.font = val; renderCanvas(); renderInspector(); },
+        })),
+        mkPickerField("Ketebalan", weightLabel, () => openPicker({
+          title: "Pilih Ketebalan",
+          options: WEIGHTS,
+          current: it.weight,
+          onSelect: (val) => { it.weight = val; renderCanvas(); renderInspector(); },
+        }))
+      );
+      panel.appendChild(g1);
+
+      const g2 = document.createElement("div");
+      g2.className = "tt-grid-2";
+      g2.append(
+        mkRange("Ukuran", 0, 140, 1, it.size, (v) => (v === 0 ? "auto" : `${v}px`), (v) => { it.size = v; }),
+        mkRange("Padding", 0, 24, 1, it.padding, (v) => `${v}px`, (v) => { it.padding = v; }),
+        mkRange("Spasi", -2, 16, 0.5, it.letterSpacing, (v) => `${v}`, (v) => { it.letterSpacing = v; }),
+        mkRange("Baris", 0.8, 2.5, 0.1, it.lineHeight, (v) => v.toFixed(1), (v) => { it.lineHeight = v; })
+      );
+      panel.appendChild(g2);
+    } else {
+      const g = document.createElement("div");
+      g.className = "tt-grid-2";
+      const boxLbl = (BOX_MODES.find(([v]) => v === it.boxMode) || BOX_MODES[0])[1];
+      const txtLbl = (TEXT_MODES.find(([v]) => v === it.textMode) || TEXT_MODES[0])[1];
+
+      const bField = mkPickerField("Warna Kotak", boxLbl, () => openPicker({
+        title: "Warna Kotak Latar",
+        options: BOX_MODES,
+        current: it.boxMode,
+        onSelect: (val) => { it.boxMode = val; renderCanvas(); renderInspector(); },
+      }));
+      if (it.boxMode === "custom") {
+        const c = document.createElement("input");
+        c.type = "color"; c.value = it.boxColor;
+        c.style.cssText = "width:100%;height:36px;border-radius:10px;border:2px solid #0f172a;cursor:pointer;";
+        c.addEventListener("input", () => { it.boxColor = c.value; renderCanvas(); });
+        bField.appendChild(c);
+      }
+
+      const tField = mkPickerField("Warna Teks", txtLbl, () => openPicker({
+        title: "Warna Teks",
+        options: TEXT_MODES,
+        current: it.textMode,
+        onSelect: (val) => { it.textMode = val; renderCanvas(); renderInspector(); },
+      }));
+      if (it.textMode === "custom") {
+        const c = document.createElement("input");
+        c.type = "color"; c.value = it.textColor;
+        c.style.cssText = "width:100%;height:36px;border-radius:10px;border:2px solid #0f172a;cursor:pointer;";
+        c.addEventListener("input", () => { it.textColor = c.value; renderCanvas(); });
+        tField.appendChild(c);
+      }
+      g.append(bField, tField);
+      panel.appendChild(g);
+
+      const outBtn = document.createElement("button");
+      outBtn.type = "button";
+      outBtn.className = "tt-toggle-pill" + (it.outline ? " active" : "");
+      outBtn.style.alignSelf = "flex-start";
+      outBtn.textContent = it.outline ? "Outline Teks: Aktif" : "Outline Teks: Nonaktif";
+      outBtn.addEventListener("click", () => { it.outline = !it.outline; renderCanvas(); renderInspector(); });
+      panel.appendChild(outBtn);
+    }
+
+    inspectorEl.appendChild(panel);
+  }
+
   function renderList() {
     countEl.textContent = String(items.length);
     if (!items.length) {
-      listEl.innerHTML = `<div class="tt-empty">Belum ada teks terdeteksi. Coba jalankan OCR ulang dengan pengaturan lain.</div>`;
+      listEl.innerHTML = `<div class="tt-empty">Belum ada teks terdeteksi. Coba tekan Deteksi Ulang atau + Teks.</div>`;
       return;
     }
     listEl.innerHTML = "";
     for (const it of items) {
-      const card = document.createElement("div");
-      card.className = "tt-item" + (it.id === selectedId ? " selected" : "");
-
-      const top = document.createElement("div");
-      top.className = "tt-item-top";
-      top.innerHTML = `<span style="font-weight:600;word-break:break-word;">${(it.replacement || it.original || "(Teks manual)").replace(/</g, "&lt;")}</span><span class="${badgeClass(it.conf)}">${it.conf}%</span>`;
-      card.appendChild(top);
-
-      if (it.id === selectedId) {
-        const ed = document.createElement("div");
-        ed.className = "tt-editor";
-
-        const input = document.createElement("input");
-        input.type = "text";
-        input.placeholder = "Tulis teks pengganti";
-        input.value = it.replacement;
-        input.addEventListener("input", () => {
-          it.replacement = input.value;
-          renderCanvas();
-          top.querySelector("span").textContent = it.replacement || it.original || "(Teks manual)";
-        });
-        ed.appendChild(input);
-
-        const g1 = document.createElement("div");
-        g1.className = "tt-grid-2";
-
-        const fontSel = document.createElement("select");
-        for (const f of FONTS) {
-          const o = document.createElement("option");
-          o.value = f; o.textContent = f;
-          if (f === it.font) o.selected = true;
-          fontSel.appendChild(o);
-        }
-        fontSel.addEventListener("change", () => { it.font = fontSel.value; renderCanvas(); });
-        const fWrap = document.createElement("label");
-        fWrap.className = "tt-field";
-        fWrap.innerHTML = "<span>Font</span>";
-        fWrap.appendChild(fontSel);
-
-        const wtSel = document.createElement("select");
-        for (const [val, label] of WEIGHTS) {
-          const o = document.createElement("option");
-          o.value = val; o.textContent = label;
-          if (val === it.weight) o.selected = true;
-          wtSel.appendChild(o);
-        }
-        wtSel.addEventListener("change", () => { it.weight = wtSel.value; renderCanvas(); });
-        const wWrap = document.createElement("label");
-        wWrap.className = "tt-field";
-        wWrap.innerHTML = "<span>Ketebalan</span>";
-        wWrap.appendChild(wtSel);
-        g1.append(fWrap, wWrap);
-        ed.appendChild(g1);
-
-        const g2 = document.createElement("div");
-        g2.className = "tt-grid-2";
-        const mkRange = (labelText, min, max, step, val, fmt, onChange) => {
-          const wrap = document.createElement("label");
-          wrap.className = "tt-field";
-          const span = document.createElement("span");
-          span.textContent = `${labelText} ${fmt(val)}`;
-          const r = document.createElement("input");
-          r.type = "range"; r.min = min; r.max = max; r.step = step; r.value = val;
-          r.addEventListener("input", () => {
-            const v = Number(r.value);
-            span.textContent = `${labelText} ${fmt(v)}`;
-            onChange(v);
-            renderCanvas();
-          });
-          wrap.append(span, r);
-          return wrap;
-        };
-        g2.append(
-          mkRange("Ukuran", 0, 140, 1, it.size, (v) => (v === 0 ? "auto" : `${v}px`), (v) => { it.size = v; }),
-          mkRange("Padding", 0, 24, 1, it.padding, (v) => String(v), (v) => { it.padding = v; }),
-          mkRange("Spasi", -2, 16, 0.5, it.letterSpacing, (v) => String(v), (v) => { it.letterSpacing = v; }),
-          mkRange("Baris", 0.8, 2.5, 0.1, it.lineHeight, (v) => v.toFixed(1), (v) => { it.lineHeight = v; })
-        );
-        ed.appendChild(g2);
-
-        const g3 = document.createElement("div");
-        g3.className = "tt-grid-2";
-        const boxModeSel = document.createElement("select");
-        boxModeSel.innerHTML = `<option value="adapt">Adapt</option><option value="transparent">Transparan</option><option value="custom">Kustom</option>`;
-        boxModeSel.value = it.boxMode;
-        const boxColorInp = document.createElement("input");
-        boxColorInp.type = "color"; boxColorInp.value = it.boxColor;
-        boxColorInp.style.display = it.boxMode === "custom" ? "block" : "none";
-        boxModeSel.addEventListener("change", () => {
-          it.boxMode = boxModeSel.value;
-          boxColorInp.style.display = it.boxMode === "custom" ? "block" : "none";
-          renderCanvas();
-        });
-        boxColorInp.addEventListener("input", () => { it.boxColor = boxColorInp.value; renderCanvas(); });
-        const bWrap = document.createElement("label");
-        bWrap.className = "tt-field";
-        bWrap.innerHTML = "<span>Warna kotak</span>";
-        bWrap.append(boxModeSel, boxColorInp);
-
-        const txtModeSel = document.createElement("select");
-        txtModeSel.innerHTML = `<option value="auto">Auto</option><option value="custom">Kustom</option>`;
-        txtModeSel.value = it.textMode;
-        const txtColorInp = document.createElement("input");
-        txtColorInp.type = "color"; txtColorInp.value = it.textColor;
-        txtColorInp.style.display = it.textMode === "custom" ? "block" : "none";
-        txtModeSel.addEventListener("change", () => {
-          it.textMode = txtModeSel.value;
-          txtColorInp.style.display = it.textMode === "custom" ? "block" : "none";
-          renderCanvas();
-        });
-        txtColorInp.addEventListener("input", () => { it.textColor = txtColorInp.value; renderCanvas(); });
-        const tWrap = document.createElement("label");
-        tWrap.className = "tt-field";
-        tWrap.innerHTML = "<span>Warna teks</span>";
-        tWrap.append(txtModeSel, txtColorInp);
-        g3.append(bWrap, tWrap);
-        ed.appendChild(g3);
-
-        const foot = document.createElement("div");
-        foot.className = "tt-editor-foot";
-        const grp = document.createElement("div");
-        grp.className = "tt-group";
-
-        const btnUp = document.createElement("button");
-        btnUp.type = "button"; btnUp.className = "tt-mini-btn" + (it.upper ? " active" : ""); btnUp.textContent = "Aa";
-        btnUp.addEventListener("click", () => { it.upper = !it.upper; btnUp.classList.toggle("active", it.upper); renderCanvas(); });
-
-        const btnAl = document.createElement("button");
-        btnAl.type = "button"; btnAl.className = "tt-mini-btn"; btnAl.textContent = it.align === "left" ? "L" : it.align === "right" ? "R" : "C";
-        btnAl.addEventListener("click", () => {
-          it.align = it.align === "left" ? "center" : it.align === "center" ? "right" : "left";
-          btnAl.textContent = it.align === "left" ? "L" : it.align === "right" ? "R" : "C";
-          renderCanvas();
-        });
-
-        const btnOut = document.createElement("button");
-        btnOut.type = "button"; btnOut.className = "tt-mini-btn" + (it.outline ? " active" : ""); btnOut.textContent = "Outline";
-        btnOut.addEventListener("click", () => { it.outline = !it.outline; btnOut.classList.toggle("active", it.outline); renderCanvas(); });
-
-        grp.append(btnUp, btnAl, btnOut);
-
-        const btnDel = document.createElement("button");
-        btnDel.type = "button"; btnDel.className = "tt-mini-btn tt-btn-danger"; btnDel.textContent = "Hapus";
-        btnDel.addEventListener("click", () => {
-          items = items.filter((x) => x.id !== it.id);
-          selectedId = null;
-          renderAll();
-        });
-
-        foot.append(grp, btnDel);
-        ed.appendChild(foot);
-        card.appendChild(ed);
-      } else {
-        card.addEventListener("click", () => {
-          selectedId = it.id;
-          renderAll();
-        });
-      }
-
-      listEl.appendChild(card);
+      const chip = document.createElement("button");
+      chip.type = "button";
+      const edited = (it.replacement || "").trim().length > 0;
+      chip.className = "tt-chip" + (it.id === selectedId ? " selected" : "") + (edited ? " edited" : "");
+      const safe = (it.replacement || it.original || "Teks").replace(/</g, "&lt;");
+      chip.innerHTML = `<span class="tt-chip-text">${safe}</span><span class="${badgeClass(it.conf)}">${it.conf}%</span>`;
+      chip.addEventListener("click", () => {
+        selectedId = it.id;
+        inspectorTab = "text";
+        renderAll();
+        inspectorEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+      listEl.appendChild(chip);
     }
   }
 
   function renderAll() {
     renderCanvas(false);
+    renderInspector();
     renderList();
   }
 
@@ -398,7 +480,7 @@
     try {
       await loadScript(TESSERACT_CDN);
       if (cancelRequested) return;
-      const worker = await window.Tesseract.createWorker(langEl.value, 1, {
+      const worker = await window.Tesseract.createWorker(langVal, 1, {
         logger: (m) => {
           if (typeof m.progress === "number") {
             const pct = Math.min(100, Math.round(m.progress * 100));
@@ -412,23 +494,15 @@
       await worker.terminate();
       activeWorker = null;
       if (cancelRequested) return;
-      ocrData = {
-        words: res.data.words || [],
-        lines: res.data.lines || [],
-        blocks: res.data.blocks || [],
-      };
+      ocrData = { words: res.data.words || [], lines: res.data.lines || [], blocks: res.data.blocks || [] };
       applyFilterAndMode();
     } catch (err) {
-      if (!cancelRequested) alert("OCR gagal dijalankan: " + (err?.message || err));
+      if (!cancelRequested) alert("Deteksi teks gagal: " + (err?.message || err));
     } finally {
       modalEl.classList.remove("show");
     }
   }
 
-  const dropzone = document.getElementById("ttDropzone");
-  const stageEl = document.getElementById("ttStage");
-  const loadedActions = document.getElementById("ttLoadedActions");
-  const editorWrap = document.getElementById("ttEditorWrap");
   fileInput.addEventListener("change", () => {
     const file = fileInput.files?.[0];
     if (!file) return;
@@ -440,12 +514,14 @@
       const scale = img.width > maxW ? maxW / img.width : 1;
       canvas.width = Math.round(img.width * scale);
       canvas.height = Math.round(img.height * scale);
-      canvas.hidden = false;
-      if (placeholder) placeholder.hidden = true;
-      if (dropzone) dropzone.style.display = "none";
-      if (stageEl) stageEl.style.display = "flex";
-      if (loadedActions) loadedActions.style.display = "flex";
-      if (editorWrap) editorWrap.style.display = "flex";
+
+      // Sembunyikan paksa kotak Pilih Foto setelah gambar dipilih
+      if (dropzone) {
+        dropzone.classList.add("tt-hidden");
+        dropzone.style.setProperty("display", "none", "important");
+      }
+      if (editorWrap) editorWrap.classList.remove("tt-hidden");
+
       btnDownload.disabled = false;
       btnRerun.disabled = false;
       btnClear.disabled = false;
@@ -461,9 +537,7 @@
   btnRerun.addEventListener("click", runOcr);
   btnClear.addEventListener("click", () => {
     ocrData = { words: [], lines: [], blocks: [] };
-    items = [];
-    selectedId = null;
-    renderAll();
+    items = []; selectedId = null; renderAll();
   });
   btnCancel.addEventListener("click", async () => {
     cancelRequested = true;
@@ -474,16 +548,16 @@
     }
   });
   btnAdd.addEventListener("click", () => {
-    if (!baseImg) return alert("Pilih gambar dulu.");
+    if (!baseImg) return;
     const cw = canvas.width, ch = canvas.height;
     const it = makeItem({
-      text: "Teks Baru",
-      confidence: 100,
+      text: "Teks Baru", confidence: 100,
       bbox: { x0: Math.round(cw * 0.2), y0: Math.round(ch * 0.42), x1: Math.round(cw * 0.8), y1: Math.round(ch * 0.52) },
     }, `m_${nextManualId++}`);
     it.replacement = "Teks Baru";
     items.push(it);
     selectedId = it.id;
+    inspectorTab = "text";
     renderAll();
   });
   btnDownload.addEventListener("click", () => {
@@ -503,6 +577,7 @@
     const y = ((e.clientY - rect.top) / rect.height) * canvas.height;
     const hit = items.find((it) => x >= it.bbox.x0 && x <= it.bbox.x1 && y >= it.bbox.y0 && y <= it.bbox.y1);
     selectedId = hit ? hit.id : null;
+    if (hit) inspectorTab = "text";
     renderAll();
   });
 
@@ -515,8 +590,21 @@
     });
   });
 
-  showBoxesEl.addEventListener("change", () => renderCanvas(false));
-  langEl.addEventListener("change", updateSummary);
+  toggleBoxesBtn.addEventListener("click", () => {
+    showBoxes = !showBoxes;
+    toggleBoxesBtn.classList.toggle("active", showBoxes);
+    toggleBoxesBtn.setAttribute("aria-pressed", String(showBoxes));
+    toggleBoxesBtn.textContent = showBoxes ? "Kotak: Aktif" : "Kotak: Mati";
+    renderCanvas(false);
+  });
+
+  langBtn.addEventListener("click", () => openPicker({
+    title: "Bahasa Deteksi",
+    options: LANGS,
+    current: langVal,
+    onSelect: (val) => { langVal = val; updateSummary(); },
+  }));
+
   minConfEl.addEventListener("input", () => { updateSummary(); applyFilterAndMode(); });
   updateSummary();
 })();
