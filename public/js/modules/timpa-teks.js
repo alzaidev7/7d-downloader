@@ -58,6 +58,7 @@
   let langVal = "eng+ind";
   let cancelRequested = false;
   let activeWorker = null;
+  let workerLang = null;
   let nextManualId = 1;
   let historyStack = [];
   let redoStack = [];
@@ -651,19 +652,33 @@
     try {
       await loadScript(TESSERACT_CDN);
       if (cancelRequested) return;
-      const worker = await window.Tesseract.createWorker(langVal, 1, {
-        logger: (m) => {
-          if (typeof m.progress === "number") {
-            const pct = Math.min(100, Math.round(m.progress * 100));
-            progressFill.style.width = `${pct}%`;
-            progressText.textContent = `${pct}%`;
-          }
-        },
-      });
-      activeWorker = worker;
-      const res = await worker.recognize(canvas.toDataURL("image/png"));
-      await worker.terminate();
-      activeWorker = null;
+      const cacheKey = `7d_tt_ocr_cached_${langVal}`;
+      const isCached = localStorage.getItem(cacheKey) === "1" || (activeWorker && workerLang === langVal);
+      const modalDesc = modalEl.querySelector("p");
+      if (modalDesc) {
+        modalDesc.textContent = isCached
+          ? "Membaca tulisan di gambar menggunakan model yang sudah tersimpan..."
+          : "Model bahasa diunduh sekali saat pertama dipakai.";
+      }
+
+      if (!activeWorker || workerLang !== langVal) {
+        if (activeWorker) {
+          try { await activeWorker.terminate(); } catch {}
+          activeWorker = null;
+        }
+        activeWorker = await window.Tesseract.createWorker(langVal, 1, {
+          logger: (m) => {
+            if (typeof m.progress === "number") {
+              const pct = Math.min(100, Math.round(m.progress * 100));
+              progressFill.style.width = `${pct}%`;
+              progressText.textContent = `${pct}%`;
+            }
+          },
+        });
+        workerLang = langVal;
+      }
+      const res = await activeWorker.recognize(canvas.toDataURL("image/png"));
+      try { localStorage.setItem(cacheKey, "1"); } catch {}
       if (cancelRequested) return;
       ocrData = { words: res.data.words || [], lines: res.data.lines || [], blocks: res.data.blocks || [] };
       applyFilterAndMode();

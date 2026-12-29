@@ -465,3 +465,15 @@
     }
   });
 })();
+
+  // Guard: jika tab-timpa-teks dibuka dari halaman lain (elemen belum ada di DOM), muat halaman penuh
+  document.addEventListener("click", (e) => {
+    const el = e.target.closest('[data-tab="timpa-teks"], a[href="/timpa-teks/"]');
+    if (!el) return;
+    if (!document.getElementById("tab-timpa-teks")) {
+      e.preventDefault();
+      e.stopPropagation();
+      window.location.href = "/timpa-teks/";
+    }
+  }, true);
+
